@@ -12,7 +12,7 @@ import slideInterieur from '../assets/accueil/interieur-uni-k.jpg';
 import slideFlotte from '../assets/accueil/flotte-alignee.jpg';
 import photoLocation from '../assets/accueil/flotte-imavaita.jpg';
 import photoAppel from '../assets/location/changan-hunter-plus-2.jpg';
-import { site, waLink, getVente, getVehicules, marquesVente, adresseComplete, entreprise, messages, infos } from '../lib/site';
+import { site, waLink, getVente, getVehicules, marquesVente, slugMarque, MARQUES_PHARES, adresseComplete, entreprise, messages, infos } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien, trad } from '../i18n';
 
@@ -26,6 +26,12 @@ const info = infos(lang);
 const vente = await getVente();
 const marques = marquesVente(vente);
 const location = await getVehicules();
+// Bandeau : toutes les marques (vente + location), les grandes marques internationales en premier, chacune vers sa page.
+const marquesBandeau = (() => {
+  const toutes = [...new Set([...location.map((v) => v.data.marque).filter((m): m is string => !!m), ...marques])];
+  const rang = (m: string) => (MARQUES_PHARES.includes(m) ? MARQUES_PHARES.indexOf(m) : 100);
+  return toutes.sort((a, b) => rang(a) - rang(b) || a.localeCompare(b));
+})();
 // Règle anti-surcharge : 4 véhicules maximum sur l'accueil (2 en vente + 2 en location), « à la une » d'abord.
 const aLaUne = <T extends { data: { a_la_une: boolean } }>(l: T[]) => [...l].sort((x, y) => Number(y.data.a_la_une) - Number(x.data.a_la_une));
 const uneVente = aLaUne(vente).slice(0, location.length ? 2 : 4);
@@ -80,7 +86,7 @@ const jsonld = await entreprise(Astro.site, lang);
   <div class="marques" aria-label={a.marquesTitre}>
     <div class="conteneur marques__barre">
       <p class="marques__titre">{a.marquesTitre}</p>
-      <ul class="marques__liste">{marques.map((m) => <li>{m}</li>)}</ul>
+      <ul class="marques__liste">{marquesBandeau.map((m) => <li><a href={lien(lang, 'marque', slugMarque(m))} class:list={[MARQUES_PHARES.includes(m) && 'phare']}>{m}</a></li>)}</ul>
     </div>
   </div>
 
@@ -285,11 +291,15 @@ const jsonld = await entreprise(Astro.site, lang);
   .marques__barre { display: flex; align-items: center; gap: 12px 28px; padding-block: 18px; }
   .marques__titre { margin: 0; flex: none; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--texte-doux); }
   .marques__liste { display: flex; flex-wrap: wrap; gap: 6px 26px; list-style: none; margin: 0; padding: 0; }
-  .marques__liste li { font-family: var(--titre); font-weight: 700; font-size: 1.02rem; letter-spacing: .06em; text-transform: uppercase; color: var(--marine-900); opacity: .78; }
+  .marques__liste { gap: 0 4px; }
+  .marques__liste a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; border-radius: 999px; font-family: var(--titre); font-weight: 700; font-size: 1.02rem; letter-spacing: .06em; text-transform: uppercase; color: var(--marine-900); opacity: .62; text-decoration: none; transition: opacity .2s, color .2s, background-color .2s; }
+  .marques__liste a.phare { opacity: 1; font-size: 1.12rem; }
+  .marques__liste a:hover, .marques__liste a:focus-visible { opacity: 1; color: var(--orange-texte); background: rgb(255 140 0 / .08); }
   @media (max-width: 760px) {
     .marques__barre { flex-direction: column; align-items: flex-start; }
-    .marques__liste { gap: 4px 18px; }
-    .marques__liste li { font-size: .88rem; }
+    .marques__liste { gap: 0 2px; margin-inline: -11px; }
+    .marques__liste a { font-size: .88rem; }
+    .marques__liste a.phare { font-size: .96rem; }
   }
 
   .btn--petit { min-height: 44px; padding: .45em 1.1em; font-size: .92rem; }

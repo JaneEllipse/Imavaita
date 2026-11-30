@@ -259,6 +259,17 @@ const en: Dico = {
     google: 'Google privacy policy',
     googleUrl: 'https://policies.google.com/privacy?hl=en',
   },
+  marque: {
+    titreSeo: (m: string) => `${m} in Lomé: cars for sale and for rent`,
+    description: (m: string, nv: number, nl: number) => `IMAVAITA's ${m} vehicles in Lomé: ${[nl && `${nl} for rent`, nv && `${nv} for sale`].filter(Boolean).join(' and ')}. Prices and availability on WhatsApp.`,
+    surtitre: 'Brand',
+    titre: (m: string) => `${m} for sale and for rent`,
+    intro: (m: string) => `All our ${m} vehicles, for rent and for sale. Ask for a price or book directly on WhatsApp.`,
+    location: (m: string) => `${m} for rent`,
+    vente: (m: string) => `${m} for sale`,
+    autres: 'Our other brands',
+    marques: 'Brands',
+  },
   introuvable: { titre: 'Page not found', texte: 'The page you requested does not exist or has been moved.' },
 };
 export default en;

@@ -18,6 +18,12 @@ export async function getVente(): Promise<VehiculeVente[]> {
 }
 
 /** Marques du catalogue de vente, dans l'ordre d'apparition. */
+/** Identifiant d'URL d'une marque : « Kia » → « kia ». */
+export const slugMarque = (m: string) => m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Marques mises en avant sur l'accueil (grandes marques internationales), affichées en premier. */
+export const MARQUES_PHARES = ['Toyota', 'Kia', 'Hyundai', 'Ford'];
+
 export const marquesVente = (liste: VehiculeVente[]) => [...new Set(liste.map((v) => v.data.marque))];
 
 /** Nom affiché d'un véhicule en vente : « Toyota RAV4 2025 ». */
