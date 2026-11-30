@@ -255,6 +255,17 @@ const fr = {
     google: 'Politique de confidentialité de Google',
     googleUrl: 'https://policies.google.com/privacy?hl=fr',
   },
+  marque: {
+    titreSeo: (m: string) => `${m} à Lomé : véhicules à vendre et à louer`,
+    description: (m: string, nv: number, nl: number) => `Les véhicules ${m} d’IMAVAITA à Lomé : ${[nl && `${nl} en location`, nv && `${nv} en vente`].filter(Boolean).join(' et ')}. Prix et disponibilité sur WhatsApp.`,
+    surtitre: 'Marque',
+    titre: (m: string) => `${m} à vendre et à louer`,
+    intro: (m: string) => `Tous nos véhicules ${m}, en location et en vente. Demandez le prix ou réservez directement sur WhatsApp.`,
+    location: (m: string) => `${m} à louer`,
+    vente: (m: string) => `${m} à vendre`,
+    autres: 'Nos autres marques',
+    marques: 'Marques',
+  },
   introuvable: { titre: 'Page introuvable', texte: "La page demandée n'existe pas ou a été déplacée." },
 };
 export default fr;

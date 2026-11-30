@@ -1,0 +1,11 @@
+---
+import Marque from '../../../vues/Marque.astro';
+import { getVehicules, getVente, slugMarque } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const noms = [...(await getVehicules()).map((v) => v.data.marque), ...(await getVente()).map((v) => v.data.marque)].filter((x): x is string => !!x);
+  return [...new Set(noms)].map((marque) => ({ params: { id: slugMarque(marque) }, props: { marque } }));
+}
+const { marque } = Astro.props as { marque: string };
+---
+<Marque lang="en" marque={marque} />

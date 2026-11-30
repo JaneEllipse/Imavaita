@@ -1,12 +1,14 @@
 import type { APIRoute } from 'astro';
-import { getVehicules } from '../lib/site';
+import { getVehicules, getVente, slugMarque } from '../lib/site';
 import { ROUTES, lien, langues } from '../i18n';
 
 /** Plan du site : toutes les pages dans les deux langues, avec leurs équivalents (hreflang). */
 export const GET: APIRoute = async ({ site }) => {
   const vehicules = (await getVehicules()).filter((v) => v.data.statut === 'publie');
+  const marques = [...new Set([...vehicules.map((v) => v.data.marque), ...(await getVente()).filter((v) => v.data.statut === 'publie').map((v) => v.data.marque)].filter((m): m is string => !!m))];
   const paires = [
-    ...Object.values(ROUTES).map((r) => ({ fr: r.fr, en: r.en })),
+    ...Object.entries(ROUTES).filter(([r]) => r !== 'marque').map(([, r]) => ({ fr: r.fr, en: r.en })),
+    ...marques.map((m) => ({ fr: lien('fr', 'marque', slugMarque(m)), en: lien('en', 'marque', slugMarque(m)) })),
     ...vehicules.map((v) => ({ fr: lien('fr', 'location', v.id), en: lien('en', 'location', v.id) })),
   ];
   const abs = (p: string) => new URL(p, site).href;

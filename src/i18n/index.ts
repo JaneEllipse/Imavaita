@@ -17,10 +17,11 @@ export const ROUTES = {
   contact: { fr: '/contact/', en: '/en/contact/' },
   mentions: { fr: '/mentions-legales/', en: '/en/legal-notice/' },
   confidentialite: { fr: '/confidentialite/', en: '/en/privacy/' },
+  marque: { fr: '/marques/', en: '/en/brands/' },
 } as const;
 export type Route = keyof typeof ROUTES;
 
-/** Lien vers une page ; `id` = fiche de location (/vehicules/<id>/ ou /en/car-rental/<id>/). */
+/** Lien vers une page ; `id` = fiche de location (/vehicules/<id>/) ou page d'une marque (/marques/<id>/). */
 export const lien = (lang: Lang, route: Route, id?: string) => `${ROUTES[route][lang]}${id ? `${id}/` : ''}`;
 
 /** Texte en anglais s'il existe, sinon le texte français (contenus administrables). */
