@@ -1,7 +1,9 @@
 ---
 nom: "Toyota RAV4"
 marque: Toyota
-annee: '2025'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0L"

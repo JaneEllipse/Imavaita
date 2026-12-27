@@ -2,12 +2,14 @@
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CarteVente from '../components/CarteVente.astro';
+import LigneVente from '../components/LigneVente.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import BlocCatalogue from '../components/BlocCatalogue.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Icone from '../components/Icone.astro';
 import banniere from '../assets/accueil/banniere-vente.jpg';
-import { site, getVente, marquesVente, filAriane, messages, nomVente } from '../lib/site';
+import { site, getVente, marquesVente, filAriane, messages, nomVente, waLink } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien } from '../i18n';
 
@@ -20,16 +22,22 @@ const msg = messages(lang);
 // Les modèles encore sans photo passent en fin de liste.
 const vehicules = (await getVente()).sort((a, b) => Number(!a.data.photo) - Number(!b.data.photo));
 const marques = marquesVente(vehicules);
+// Page légère : une seule carte avec photo par marque (le premier modèle photographié, selon l'ordre de l'admin).
+// Les autres modèles sont listés sans photo, regroupés par marque ; le catalogue complet se demande sur WhatsApp.
+const vitrine = marques.map((m) => vehicules.find((x) => x.data.marque === m && x.data.photo)).filter((x) => !!x) as typeof vehicules;
+const autres = vehicules.filter((x) => !vitrine.includes(x));
+const groupes = marques.map((m) => ({ marque: m, liste: autres.filter((x) => x.data.marque === m) })).filter((g) => g.liste.length > 0);
 const ordreCat = ['SUV', 'Berline', 'Pick-up', 'Poids lourd', 'Autre'];
 const categories = ordreCat.filter((c) => vehicules.some((x) => x.data.categorie === c));
-// Années : « 2025 » ou une plage « 2017-2025 » ; un modèle correspond à toute année de sa plage.
+// Année précise du client (« 2022 », « 2017-2025 ») ; la gamme (catalogue 2024-2025 ou 2026-2027) se filtre à part.
 const plage = (a?: string): [number, number] | null => {
   const n = (a ?? '').match(/\d{4}/g)?.map(Number);
   return n?.length ? [Math.min(...n), Math.max(...n)] : null;
 };
 const icone = (c: string): NomIcone => ({ SUV: 'suv', Berline: 'berline', 'Pick-up': 'pickup', 'Poids lourd': 'camion' } as Record<string, NomIcone>)[c] ?? 'voiture';
 const compte = (c: string) => vehicules.filter((x) => x.data.categorie === c).length;
-const annees = [...new Set(vehicules.flatMap((x) => plage(x.data.annee) ?? []))].sort((a, b) => b - a);
+const gammes = [...new Set(vehicules.flatMap((x) => x.data.gammes))].sort();
+const fv = d.ficheVente;
 const chemin = lien(lang, 'vente');
 const jsonld = [
   filAriane(Astro.site, [{ nom: v.titre, chemin }], lang),
@@ -37,11 +45,11 @@ const jsonld = [
     '@context': 'https://schema.org', '@type': 'ItemList', name: v.titre, numberOfItems: vehicules.length,
     itemListElement: await Promise.all(vehicules.map(async (x, i) => {
       const p = plage(x.data.annee);
-      const image = x.data.photo ? new URL((await getImage({ src: x.data.photo, width: 640, format: 'jpg' })).src, Astro.site).href : undefined;
+      const image = x.data.photo && vitrine.includes(x) ? new URL((await getImage({ src: x.data.photo, width: 640, format: 'jpg' })).src, Astro.site).href : undefined;
       return {
         '@type': 'ListItem', position: i + 1,
         item: {
-          '@type': 'Car', name: nomVente(x), url: new URL(`${chemin}#${x.id}`, Astro.site).href,
+          '@type': 'Car', name: nomVente(x), url: new URL(lien(lang, "vente", x.id), Astro.site).href,
           brand: { '@type': 'Brand', name: x.data.marque },
           ...(p ? { vehicleModelDate: String(p[1]) } : {}),
           ...(image ? { image } : {}),
@@ -54,12 +62,11 @@ const jsonld = [
 ---
 <Base lang={lang} route="vente" titre={v.titre} titreSeo={v.titreSeo} description={v.description(vehicules.length, marques.join(', '))} image={banniere} jsonld={jsonld}>
   <EntetePage lang={lang} surtitre={d.catalogue.surtitre} titre={v.titre} intro={v.intro} image={banniere} cadrage="60% 55%" fil={[{ label: v.titre }]}>
-    {site.catalogue_pdf && (
-      <div class="ep-actions">
-        <a class="btn btn--orange" href={site.catalogue_pdf} target="_blank" rel="noopener" data-pdf="consulter"><Icone nom="oeil" />{d.bouton.consulterPdf}</a>
-        <a class="btn btn--clair" href={site.catalogue_pdf} download data-pdf="telecharger"><Icone nom="telechargement" />{d.bouton.telechargerPdf}</a>
-      </div>
-    )}
+    <div class="ep-actions">
+      <a class="btn btn--wa" href={waLink(msg.catalogue)} target="_blank" rel="noopener" data-wa="vente-entete-catalogue"><IconeWhatsApp />{d.venteListe.plus.bouton}</a>
+      {site.catalogue_pdf_2026 && <a class="btn btn--clair" href={site.catalogue_pdf_2026} download data-pdf="telecharger-2026"><Icone nom="telechargement" />{d.venteListe.plus.pdf2026}</a>}
+      {site.catalogue_pdf && <a class="btn btn--clair" href={site.catalogue_pdf} download data-pdf="telecharger"><Icone nom="telechargement" />{d.venteListe.plus.pdf}</a>}
+    </div>
   </EntetePage>
 
   <section class="section section--catalogue section--pierre">
@@ -72,16 +79,37 @@ const jsonld = [
         )}
         <div class="filtres__ligne">
           <select name="marque" aria-label={v.marque}><option value="">{v.marque}</option>{marques.map((m) => <option value={m}>{m}</option>)}</select>
-          {annees.length > 1 && <select name="annee" aria-label={v.annee}><option value="">{v.annee}</option>{annees.map((a) => <option value={a}>{a}</option>)}</select>}
+          {gammes.length > 1 && <select name="gamme" aria-label={fv.gamme}><option value="">{fv.toutesGammes}</option>{gammes.map((g) => <option value={g}>{fv.gamme} {g}</option>)}</select>}
           <span class="filtres__bilan"><span class="type-offre type-offre--vente"><Icone nom="etiquette" />{d.typeOffre.vente}</span><output id="nb-vente" data-un={v.nbModeles(1)} data-plusieurs={v.nbModeles(2)} aria-live="polite">{v.nbModeles(vehicules.length)}</output></span>
           <button type="reset" class="filtres__effacer" hidden><Icone nom="croix" />{v.effacer}</button>
         </div>
       </form>
       <div class="liste" id="catalogue-vente">
-        {vehicules.map((x, i) => { const p = plage(x.data.annee); return <div id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-de={p?.[0]} data-a={p?.[1]} class="revele" style={`transition-delay:${(i % 3) * 70}ms`}><CarteVente lang={lang} vehicule={x} prioritaire={i < 3} /></div>; })}
+        {vitrine.map((x, i) => { return <div id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-gammes={x.data.gammes.join(' ')} class="revele" style={`transition-delay:${(i % 3) * 70}ms`}><CarteVente lang={lang} vehicule={x} prioritaire={i < 3} /></div>; })}
       </div>
       <p class="filtres__vide" id="vide-vente" hidden>{v.aucun}</p>
       <p class="mention"><Icone nom="badge" />{v.mentionPhotos}</p>
+
+      {groupes.length > 0 && (
+        <div class="autres" id="autres-vente">
+          <div class="autres__tete">
+            <h2>{d.venteListe.titre}</h2>
+            <p>{d.venteListe.texte}</p>
+          </div>
+          <div class="autres__groupes">
+            {groupes.map((g) => (
+              <section class="groupe" data-groupe aria-label={g.marque}>
+                <h3 class="groupe__marque">{g.marque}</h3>
+                <ul>
+                  {g.liste.map((x) => { return <li id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-gammes={x.data.gammes.join(' ')}><LigneVente lang={lang} vehicule={x} /></li>; })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="bloc-pdf"><BlocCatalogue lang={lang} modeles={vehicules.length} marques={marques.length} whatsapp /></div>
 
       <div class="duo duo--seul">
         <div class="aide revele">
@@ -90,17 +118,17 @@ const jsonld = [
           <BoutonWhatsApp lang={lang} libelle={d.bouton.whatsapp} source="vente-aide" message={msg.achat} />
         </div>
       </div>
-
-      <div class="bloc-pdf"><BlocCatalogue lang={lang} modeles={vehicules.length} marques={marques.length} /></div>
     </div>
   </section>
 </Base>
 
 <script>
-  // Filtres catégorie (onglets, un second clic désactive), marque et année. Sans JavaScript, tout le catalogue reste affiché.
+  // Filtres catégorie (onglets, un second clic désactive), marque et gamme. Sans JavaScript, tout le catalogue reste affiché.
   const f = document.getElementById('filtres-vente') as HTMLFormElement | null;
   if (f) {
-    const cartes = document.querySelectorAll<HTMLElement>('#catalogue-vente > [data-cat]');
+    const cartes = document.querySelectorAll<HTMLElement>('#catalogue-vente > [data-cat], #autres-vente [data-cat]');
+    const groupes = document.querySelectorAll<HTMLElement>('#autres-vente [data-groupe]');
+    const blocAutres = document.getElementById('autres-vente');
     const onglets = f.querySelectorAll<HTMLButtonElement>('.onglets button');
     const nb = document.getElementById('nb-vente')!;
     const vide = document.getElementById('vide-vente')!;
@@ -108,17 +136,19 @@ const jsonld = [
     const val = (n: string) => (f.elements.namedItem(n) as HTMLSelectElement | null)?.value ?? '';
     let cat = '';
     const maj = () => {
-      const marque = val('marque'), an = Number(val('annee'));
+      const marque = val('marque'), gamme = val('gamme');
       let n = 0;
       onglets.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.cat === cat)));
       cartes.forEach((c) => {
         const d = c.dataset;
-        const ok = (!cat || d.cat === cat) && (!marque || d.marque === marque) && (!an || (Number(d.de) <= an && an <= Number(d.a)));
+        const ok = (!cat || d.cat === cat) && (!marque || d.marque === marque) && (!gamme || (d.gammes ?? '').split(' ').includes(gamme));
         c.hidden = !ok; c.classList.add('vu'); if (ok) n++;
       });
+      groupes.forEach((g) => { g.hidden = !g.querySelector('[data-cat]:not([hidden])'); });
+      if (blocAutres) blocAutres.hidden = groupes.length > 0 && [...groupes].every((g) => g.hidden);
       nb.textContent = (n > 1 ? nb.dataset.plusieurs! : nb.dataset.un!).replace(/\d+/, String(n));
       vide.hidden = n > 0;
-      effacer.hidden = !(cat || marque || an);
+      effacer.hidden = !(cat || marque || gamme);
     };
     onglets.forEach((o) => o.addEventListener('click', () => { cat = cat === o.dataset.cat ? '' : o.dataset.cat!; maj(); }));
     f.hidden = false;
@@ -170,4 +200,15 @@ const jsonld = [
   .aide h2 { font-size: 1.15rem; margin-bottom: .2em; }
   .aide p { margin: 0; color: var(--texte-doux); font-size: .93rem; }
   .bloc-pdf { margin-top: 40px; }
+  .autres { margin-top: 44px; }
+  .autres[hidden], .groupe[hidden] { display: none; }
+  .autres__tete h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin-bottom: .25em; }
+  .autres__tete p { margin: 0 0 18px; color: var(--texte-doux); font-size: .93rem; max-width: 62ch; }
+  .autres__groupes { columns: 2 420px; column-gap: 16px; }
+  .groupe { break-inside: avoid; margin: 0 0 16px; background: #fff; border: 1px solid var(--bord); border-radius: 18px; overflow: hidden; }
+  .groupe__marque { margin: 0; padding: 12px 18px; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-texte); background: var(--fond-doux); }
+  .groupe ul { list-style: none; margin: 0; padding: 0; }
+  .groupe li + li { border-top: 1px solid var(--bord); }
+  .groupe li[hidden] { display: none; }
+  .groupe li { scroll-margin-top: 96px; }
 </style>

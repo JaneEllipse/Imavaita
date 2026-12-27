@@ -5,9 +5,10 @@ modele: Hunter Plus
 categorie: Pick-up
 couverture: ../../assets/location/changan-hunter-plus.jpg
 galerie:
-  - ../../assets/location/changan-hunter-plus-2.jpg
-  - ../../assets/location/changan-hunter-plus-3.jpg
   - ../../assets/location/changan-hunter-plus-4.jpg
+  - ../../assets/location/changan-hunter-plus-int-1.jpg
+  - ../../assets/location/changan-hunter-plus-int-2.jpg
+  - ../../assets/location/changan-hunter-plus-int-3.jpg
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: false

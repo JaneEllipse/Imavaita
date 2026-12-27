@@ -54,6 +54,7 @@ export const messages = (lang: Lang) => {
     general: w.general(site.nom),
     achat: w.achat(site.nom),
     prixVente: (modele: string) => w.prixVente(site.nom, modele),
+    catalogue: w.catalogue(site.nom),
     location: w.location(site.nom),
     vehicule: (v: string) => w.vehiculeLocation(site.nom, v),
     longueDuree: w.longueDuree(site.nom),

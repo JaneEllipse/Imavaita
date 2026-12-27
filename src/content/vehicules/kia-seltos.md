@@ -6,8 +6,9 @@ categorie: SUV / 4x4
 couverture: ../../assets/location/kia-seltos.jpg
 galerie:
   - ../../assets/location/kia-seltos-2.jpg
-  - ../../assets/location/kia-seltos-3.jpg
-  - ../../assets/location/kia-seltos-4.jpg
+  - ../../assets/location/kia-seltos-int-1.jpg
+  - ../../assets/location/kia-seltos-int-2.jpg
+  - ../../assets/location/kia-seltos-int-3.jpg
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: true
