@@ -14,6 +14,6 @@ a_la_une: false
 ordre: 58
 resume: "La nouvelle génération du Land Cruiser, pour les délégations et les longs trajets."
 resume_en: "The new-generation Land Cruiser, for delegations and long journeys."
-description_en: "The new Toyota Land Cruiser 250 is available for rent in Lomé, with or without a driver, on request."
+description_en: "The all-new Land Cruiser generation: presence, toughness and comfort for your delegations and long journeys. With or without a driver, on request."
 ---
-Le nouveau Toyota Land Cruiser 250 est disponible à la location à Lomé, avec ou sans chauffeur, sur demande.
+La toute nouvelle génération du Land Cruiser : prestance, robustesse et confort pour vos délégations et vos longs trajets. Avec ou sans chauffeur, sur demande.

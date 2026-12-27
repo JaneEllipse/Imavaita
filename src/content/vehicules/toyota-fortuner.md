@@ -15,6 +15,6 @@ a_la_une: false
 ordre: 70
 resume: "SUV 4x4 fiable pour les longs trajets et les routes exigeantes."
 resume_en: "Reliable 4x4 SUV for long journeys and demanding roads."
-description_en: "The Toyota Fortuner is available for rent in Lomé, with or without a driver. Send us your dates and itinerary."
+description_en: "Long journeys and tough roads: the Toyota Fortuner, a 4x4 known for its reliability, takes you far with peace of mind. With or without a driver, send us your dates and route."
 ---
-Le Toyota Fortuner est disponible à la location à Lomé, avec ou sans chauffeur. Écrivez-nous vos dates et votre itinéraire.
+Longs trajets et routes exigeantes : le Toyota Fortuner, 4x4 à la fiabilité reconnue, vous emmène loin en toute sérénité. Avec ou sans chauffeur, écrivez-nous vos dates et votre itinéraire.
