@@ -8,7 +8,7 @@ import BadgeCaution from '../components/BadgeCaution.astro';
 import photoVente from '../assets/pages/services-vente.jpg';
 import photoLocation from '../assets/pages/services-location.jpg';
 import banniere from '../assets/pages/services-banniere.jpg';
-import { site, filAriane, messages } from '../lib/site';
+import { site, filAriane, messages, catalogueActuel } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien, trad } from '../i18n';
 import faq from '../data/faq.json';
@@ -48,7 +48,7 @@ const jsonld = [
             <p>{s.vente.texte}</p>
             <div class="actions">
               <a class="btn btn--marine" href={lien(lang, 'vente')}>{d.bouton.voirVente}<Icone nom="fleche" /></a>
-              {site.catalogue_pdf && <a class="btn btn--contour" href={site.catalogue_pdf} target="_blank" rel="noopener"><Icone nom="document" />{d.bouton.consulterPdf}</a>}
+              {catalogueActuel && <a class="btn btn--contour" href={catalogueActuel} target="_blank" rel="noopener"><Icone nom="document" />{d.bouton.consulterPdf}</a>}
             </div>
           </div>
         </article>

@@ -5,7 +5,7 @@ import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Icone from '../components/Icone.astro';
 import PastillesGamme from '../components/PastillesGamme.astro';
 import LigneVente from '../components/LigneVente.astro';
-import { site, formatPrix, waLink, messages, nomVente, filAriane, type VehiculeVente } from '../lib/site';
+import { site, formatPrix, waLink, messages, nomVente, filAriane, catalogueActuel, type VehiculeVente } from '../lib/site';
 import { type Lang, t, lien, trad } from '../i18n';
 
 /**
@@ -88,8 +88,7 @@ const jsonld = [
             <a class="btn btn--wa fv__btn" href={waLink(msg.prixVente(nom))} target="_blank" rel="noopener" data-wa={`fiche-vente:${vehicule.id}`} data-masque-bulle>
               <IconeWhatsApp />{d.bouton.demanderPrix}
             </a>
-            <p class="fv__reponse">{f.reponse}</p>
-            <a class="fv__catalogue" href={waLink(msg.catalogue)} target="_blank" rel="noopener" data-wa={`fiche-vente-catalogue:${vehicule.id}`}><Icone nom="document" />{d.venteListe.plus.bouton}</a>
+            {catalogueActuel && <a class="fv__catalogue" href={catalogueActuel} download data-pdf={`fiche-vente:${vehicule.id}`}><Icone nom="telechargement" />{d.venteListe.plus.pdf2026}</a>}
           </div>
         </div>
       </div>
@@ -139,7 +138,6 @@ const jsonld = [
   .fv__prix small { color: var(--texte-doux); }
   .fv__prix strong { font-family: var(--titre); color: var(--orange-texte); font-size: 1.2rem; }
   .fv__btn { width: 100%; min-height: 52px; font-size: 1rem; }
-  .fv__reponse { margin: 0; font-size: .84rem; color: var(--texte-doux); text-align: center; }
   .fv__catalogue { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--marine); }
   .fv__catalogue :global(svg) { width: 18px; height: 18px; }
   .fv__autres { margin-top: 48px; }

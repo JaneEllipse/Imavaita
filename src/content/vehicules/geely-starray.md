@@ -15,6 +15,6 @@ a_la_une: false
 ordre: 45
 resume: "SUV moderne et confortable, du quotidien aux longues distances."
 resume_en: "Modern, comfortable SUV, from everyday driving to long distances."
-description_en: "Modern and comfortable, the Geely Starray makes every trip a pleasure, from everyday driving to long distances. Send us your dates and we confirm availability and the rate."
+description_en: "Modern and comfortable, the Geely Starray makes every trip a pleasure, from everyday driving to long distances."
 ---
-Moderne et confortable, le Geely Starray rend chaque trajet agréable, du quotidien aux longues distances. Envoyez-nous vos dates, on vous confirme la disponibilité et le tarif.
+Moderne et confortable, le Geely Starray rend chaque trajet agréable, du quotidien aux longues distances.

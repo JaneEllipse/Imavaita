@@ -15,6 +15,6 @@ a_la_une: true
 ordre: 10
 resume: "SUV de dernière génération, intérieur cuir, pour tous vos déplacements."
 resume_en: "Latest-generation SUV with a leather interior, for all your journeys."
-description_en: "Sharp lines and a leather interior: the latest-generation Changan UNI-K never goes unnoticed. Send us your dates and we confirm availability and the rate."
+description_en: "Sharp lines and a leather interior: the latest-generation Changan UNI-K never goes unnoticed."
 ---
-Ligne affûtée, intérieur cuir : le Changan UNI-K, SUV de dernière génération, ne passe pas inaperçu. Envoyez-nous vos dates, on vous confirme la disponibilité et le tarif.
+Ligne affûtée, intérieur cuir : le Changan UNI-K, SUV de dernière génération, ne passe pas inaperçu.

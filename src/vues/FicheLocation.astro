@@ -97,7 +97,6 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
         <div class="fiche__entete">
           <span class="fiche__cat">{categorie}</span>
           <h1>{v.nom}</h1>
-          {resume && <p class="fiche__resume">{resume}</p>}
           {caracs.length > 0 && <ul class="tuiles">{caracs.map((c) => <li><Icone nom={c.icone} />{c.val}</li>)}</ul>}
         </div>
 
@@ -187,7 +186,6 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
   /* En-tête de la fiche */
   .fiche__cat { display: inline-block; padding: 4px 12px; border-radius: 8px; background: var(--orange-50); color: var(--orange-texte); font-family: var(--titre); font-weight: 600; font-size: .85rem; }
   .fiche__entete h1 { font-size: clamp(2.12rem, 3.4vw, 2.83rem); margin: 10px 0 .3em; }
-  .fiche__resume { color: var(--texte-doux); font-size: 1.02rem; }
   .tuiles { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
   .tuiles li { display: grid; justify-items: center; gap: 6px; padding: 14px 8px; border: 1px solid var(--bord); border-radius: 14px; background: #fff; font-size: .88rem; font-weight: 600; color: var(--marine-900); text-align: center; }
   .tuiles :global(svg) { width: 28px; height: 28px; color: var(--marine); }
@@ -213,7 +211,7 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
     .fiche { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 20px; }
     .fiche__gauche { display: contents; }
     .galerie, .vignettes { order: 1; }
-    .vignettes { margin-top: -10px; grid-template-columns: repeat(4, 1fr); }
+    .vignettes { display: none; }
     .fiche__entete { order: 2; grid-area: auto; }
     .resa { order: 3; grid-area: auto; position: static; }
     .apropos { order: 4; margin-top: 8px; }

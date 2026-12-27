@@ -7,7 +7,7 @@ import logo from '../assets/logo-imavaita.png';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import BulleWhatsApp from '../components/BulleWhatsApp.astro';
 import Icone from '../components/Icone.astro';
-import { site, waLink, messages, carte, adresseComplete, infos } from '../lib/site';
+import { site, waLink, messages, carte, adresseComplete, infos, catalogueActuel } from '../lib/site';
 import { type Lang, type Route, t, lien } from '../i18n';
 
 /**
@@ -101,7 +101,7 @@ const horaires = infos(lang).horaires;
           <p class="pied__titre">{d.pied.navigation}</p>
           <ul class="pied__liens">
             {navPied.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-            {site.catalogue_pdf && <li><a href={site.catalogue_pdf} target="_blank" rel="noopener" class="pied__pdf"><Icone nom="document" />{d.pied.catalogue}</a></li>}
+            {catalogueActuel && <li><a href={catalogueActuel} target="_blank" rel="noopener" class="pied__pdf"><Icone nom="document" />{d.pied.catalogue}</a></li>}
             <li><a href={lienAutre} hreflang={autre} lang={autre}><Icone nom="globe" />{d.autreLangue.label}</a></li>
           </ul>
         </div>

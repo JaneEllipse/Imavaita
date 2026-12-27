@@ -119,17 +119,23 @@ const jsonld = await entreprise(Astro.site, lang);
       </div>
       <div class="selection">
         {uneLocation.length > 0 && (
-          <div class="selection__groupe">
-            <div class="selection__tete"><h3><Icone nom="cle" />{a.une.location}</h3></div>
+          <div class="vitrine vitrine--location">
+            <div class="vitrine__tete">
+              <span class="vitrine__ico"><Icone nom="cle" /></span>
+              <h3>{a.une.location}</h3>
+            </div>
             <div class="grille--vehicules">{uneLocation.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVehicule lang={lang} vehicule={v} /></div>)}</div>
-            <a href={lien(lang, 'location')} class="btn btn--marine selection__btn"><Icone nom="cle" />{a.une.boutonLocation(location.length)}<Icone nom="fleche" /></a>
+            <a href={lien(lang, 'location')} class="btn btn--orange vitrine__btn">{a.une.boutonLocation(location.length)}<Icone nom="fleche" /></a>
           </div>
         )}
         {uneVente.length > 0 && (
-          <div class="selection__groupe">
-            <div class="selection__tete"><h3><Icone nom="etiquette" />{a.une.vente}</h3></div>
-            <div class="grille--vehicules">{uneVente.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVente lang={lang} vehicule={v} sizes="(max-width: 900px) 72vw, 280px" /></div>)}</div>
-            <a href={lien(lang, 'vente')} class="btn btn--marine selection__btn"><Icone nom="etiquette" />{a.une.boutonVente(vente.length)}<Icone nom="fleche" /></a>
+          <div class="vitrine vitrine--vente">
+            <div class="vitrine__tete">
+              <span class="vitrine__ico"><Icone nom="etiquette" /></span>
+              <h3>{a.une.vente}</h3>
+            </div>
+            <div class="grille--vehicules">{uneVente.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVente lang={lang} vehicule={v} sizes="(max-width: 900px) 72vw, 300px" /></div>)}</div>
+            <a href={lien(lang, 'vente')} class="btn btn--marine vitrine__btn">{a.une.boutonVente(vente.length)}<Icone nom="fleche" /></a>
           </div>
         )}
       </div>
@@ -295,7 +301,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .section--serree { padding-block: clamp(48px, 6vw, 72px); }
   @media (max-width: 600px) {
     /* Accueil mobile : véhicules en bande défilante */
-    .selection .grille--vehicules { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 4px 16px 20px; scrollbar-width: none; }
+    .selection .grille--vehicules { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 4px 16px 8px; scrollbar-width: none; }
     .selection .grille--vehicules > div { flex: 0 0 74%; scroll-snap-align: start; }
   }
 
@@ -343,16 +349,25 @@ const jsonld = await entreprise(Astro.site, lang);
   }
   @media (prefers-reduced-motion: reduce) { .porte, .porte > :global(img) { transition: none; } .porte:hover, .porte:hover > :global(img) { transform: none; } }
 
-  /* Sélection : 2 véhicules en vente + 2 en location */
-  .selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .selection__tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--bord); }
-  .selection__tete h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 1.3rem; }
-  .selection__tete h3 :global(svg) { width: 22px; height: 22px; color: var(--orange-600); }
-  .selection__groupe { display: flex; flex-direction: column; }
-  .selection__btn { align-self: stretch; justify-content: center; margin-top: 16px; min-height: 52px; }
-  .selection__btn :global(svg:last-child) { width: 20px; height: 20px; }
-  @media (min-width: 601px) { .selection .grille--vehicules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-  @media (max-width: 1000px) { .selection { grid-template-columns: minmax(0, 1fr); } }
+  /* Sélection : deux bandeaux bien distincts, location (marine) puis vente (orange clair), 2 véhicules chacun */
+  .selection { display: grid; gap: 24px; }
+  .vitrine { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); grid-template-areas: 'tete cartes' 'btn cartes'; grid-template-rows: 1fr auto; gap: 18px 32px; padding: clamp(20px, 3vw, 32px); border-radius: 24px; }
+  .vitrine--location { background: var(--lignes), linear-gradient(135deg, var(--marine-900), var(--marine)); color: #fff; }
+  .vitrine--vente { background: var(--orange-50); border: 2px solid #ffd29c; }
+  .vitrine__tete { grid-area: tete; align-self: start; display: grid; justify-items: start; gap: 12px; }
+  .vitrine__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--orange); color: #fff; }
+  .vitrine__ico :global(svg) { width: 28px; height: 28px; }
+  .vitrine h3 { margin: 0; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; text-transform: uppercase; }
+  .vitrine--location h3 { color: #fff; }
+  .vitrine .grille--vehicules { grid-area: cartes; }
+  .vitrine__btn { grid-area: btn; align-self: end; justify-content: center; min-height: 52px; }
+  .vitrine__btn :global(svg) { width: 20px; height: 20px; }
+  @media (min-width: 601px) { .vitrine .grille--vehicules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  @media (max-width: 900px) {
+    .vitrine { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'tete' 'cartes' 'btn'; grid-template-rows: auto; }
+    .vitrine__tete { grid-template-columns: auto 1fr; align-items: center; }
+  }
+  @media (max-width: 600px) { .vitrine { padding: 18px 16px; border-radius: 20px; } .vitrine__btn { width: 100%; } }
 
   .etapes { position: relative; display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 36px 0 0; list-style: none; }
   .etapes::before { content: ''; position: absolute; top: 30px; left: 18%; right: 18%; border-top: 2px dashed rgb(255 140 0 / .45); }

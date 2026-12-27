@@ -4,12 +4,12 @@ import { Image } from 'astro:assets';
 import Icone from './Icone.astro';
 import { type Lang, t, lien } from '../i18n';
 
-/** `image` : photo fondue dans le marine sur la droite (comme le héros de l'accueil). */
-interface Props { lang?: Lang; titre: string; surtitre?: string; intro?: string; image?: ImageMetadata; imageAlt?: string; cadrage?: string; fil?: { href?: string; label: string }[] }
-const { lang = 'fr', titre, surtitre, intro, image, imageAlt = '', cadrage, fil } = Astro.props;
+/** `image` : photo fondue dans le marine sur la droite (comme le héros de l'accueil). `vedette` : bandeau plus haut, photo plus large (sur mobile, photo nette au-dessus du texte). */
+interface Props { lang?: Lang; titre: string; surtitre?: string; intro?: string; image?: ImageMetadata; imageAlt?: string; cadrage?: string; vedette?: boolean; fil?: { href?: string; label: string }[] }
+const { lang = 'fr', titre, surtitre, intro, image, imageAlt = '', cadrage, vedette = false, fil } = Astro.props;
 const d = t(lang);
 ---
-<section class:list={['ep', { 'ep--image': image }]}>
+<section class:list={['ep', { 'ep--image': image, 'ep--vedette': image && vedette }]}>
   {image && <div class="ep__photo"><Image src={image} alt={imageAlt} style={cadrage ? `object-position:${cadrage}` : undefined} widths={[640, 1000, 1592]} sizes="(max-width: 800px) 100vw, 60vw" loading="eager" /></div>}
   <div class="conteneur ep__contenu">
     {fil && (
@@ -39,6 +39,17 @@ const d = t(lang);
   .ep__sur { color: #ffb347; }
   .ep h1 { color: #fff; font-size: clamp(2.24rem, 4.5vw, 3.42rem); max-width: 18ch; }
   .ep p { color: #d5e1f2; max-width: 52ch; font-size: 1.05rem; margin: 0; }
+  /* Vedette : la voiture occupe toute la droite, en grand */
+  .ep--vedette { display: flex; align-items: center; min-height: clamp(420px, 40vw, 560px); }
+  .ep--vedette .ep__photo { width: 64%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .ep--vedette .ep__photo::after { background: linear-gradient(90deg, rgb(0 27 64 / .5) 0%, transparent 40%); }
+  .ep--vedette .ep__contenu > :not(.ep__fil) { max-width: 520px; }
+  @media (max-width: 800px) {
+    .ep--vedette { display: block; min-height: 0; padding-top: 0; }
+    .ep--vedette .ep__photo { position: relative; z-index: auto; width: 100%; aspect-ratio: 16 / 10; opacity: 1; margin-bottom: -36px; -webkit-mask-image: none; mask-image: none; }
+    .ep--vedette .ep__photo::after { background: linear-gradient(0deg, var(--marine-900) 0%, transparent 35%); }
+    .ep--vedette .ep__fil { display: none; }
+  }
   @media (max-width: 800px) {
     .ep__photo { width: 100%; opacity: .45; -webkit-mask-image: none; mask-image: none; }
     .ep__photo::after { background: linear-gradient(90deg, var(--marine-900) 10%, rgb(0 27 64 / .5)); }

@@ -3,13 +3,13 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CarteVente from '../components/CarteVente.astro';
 import LigneVente from '../components/LigneVente.astro';
-import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import BlocCatalogue from '../components/BlocCatalogue.astro';
+import LiensCatalogue from '../components/LiensCatalogue.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Icone from '../components/Icone.astro';
 import banniere from '../assets/accueil/banniere-vente.jpg';
-import { site, getVente, marquesVente, filAriane, messages, nomVente, waLink } from '../lib/site';
+import { getVente, marquesVente, filAriane, messages, nomVente } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien } from '../i18n';
 
@@ -61,12 +61,8 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} route="vente" titre={v.titre} titreSeo={v.titreSeo} description={v.description(vehicules.length, marques.join(', '))} image={banniere} jsonld={jsonld}>
-  <EntetePage lang={lang} surtitre={d.catalogue.surtitre} titre={v.titre} intro={v.intro} image={banniere} cadrage="60% 55%" fil={[{ label: v.titre }]}>
-    <div class="ep-actions">
-      <a class="btn btn--wa" href={waLink(msg.catalogue)} target="_blank" rel="noopener" data-wa="vente-entete-catalogue"><IconeWhatsApp />{d.venteListe.plus.bouton}</a>
-      {site.catalogue_pdf_2026 && <a class="btn btn--clair" href={site.catalogue_pdf_2026} download data-pdf="telecharger-2026"><Icone nom="telechargement" />{d.venteListe.plus.pdf2026}</a>}
-      {site.catalogue_pdf && <a class="btn btn--clair" href={site.catalogue_pdf} download data-pdf="telecharger"><Icone nom="telechargement" />{d.venteListe.plus.pdf}</a>}
-    </div>
+  <EntetePage lang={lang} surtitre={d.catalogue.surtitre} titre={v.titre} intro={v.intro} image={banniere} cadrage="62% 60%" vedette fil={[{ label: v.titre }]}>
+    <LiensCatalogue lang={lang} source="vente-entete" />
   </EntetePage>
 
   <section class="section section--catalogue section--pierre">
@@ -158,8 +154,6 @@ const jsonld = [
 </script>
 
 <style>
-  .ep-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  @media (max-width: 600px) { .ep-actions .btn { width: 100%; } }
   .section--catalogue { padding-top: 28px; }
   .filtres { margin: 0 0 28px; }
   .filtres[hidden] { display: none; }
