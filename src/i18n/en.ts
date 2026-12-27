@@ -45,6 +45,7 @@ const en: Dico = {
     general: (nom: string) => `Hello ${nom}, I would like some information.`,
     achat: (nom: string) => `Hello ${nom}, I would like to buy a vehicle.\nModel: …\nBudget: …`,
     prixVente: (nom: string, modele: string) => `Hello ${nom}, I would like to know the price and availability of the “${modele}” from your sales catalogue.`,
+    catalogue: (nom: string) => `Hello ${nom}, I would like to receive your full catalogue of vehicles for sale, with photos.`,
     location: (nom: string) => `Hello ${nom}, I would like to rent a vehicle.\nDates: from … to …\nPick-up location: …\nWith driver: yes / no`,
     vehiculeLocation: (nom: string, v: string) => `Hello ${nom}, I would like to check the availability of the “${v}”.\nDates: from … to …\nPick-up location: …\nWith driver: yes / no`,
     longueDuree: (nom: string) => `Hello ${nom}, I would like a quote for a long-term rental for my organisation.\nNumber of vehicles: …\nContract length: 12 / 24 / 36 months\nWith driver: yes / no`,
@@ -269,6 +270,18 @@ const en: Dico = {
     vente: (m: string) => `${m} for sale`,
     autres: 'Our other brands',
     marques: 'Brands',
+  },
+  caution: { titre: 'Deposit required', texte: 'Refunded when the vehicle is returned' },
+  venteListe: {
+    titre: 'All other models',
+    texte: 'To keep this page fast, these models are listed without photos. Ask us for photos and prices on WhatsApp.',
+    prix: 'Ask',
+    plus: {
+      titre: 'Want to see every model in pictures?',
+      texte: 'Get the full catalogue on WhatsApp, with photos and prices on request. You can also download the PDF.',
+      bouton: 'Get the full catalogue',
+      pdf: 'Download the PDF',
+    },
   },
   introuvable: { titre: 'Page not found', texte: 'The page you requested does not exist or has been moved.' },
 };

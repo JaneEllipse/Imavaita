@@ -1,7 +1,7 @@
 ---
 nom: "Hongqi H9"
 marque: Hongqi
-annee: '2025'
+annee: '2026-2027'
 categorie: Berline
 energie: Essence
 moteur: "3.0T"

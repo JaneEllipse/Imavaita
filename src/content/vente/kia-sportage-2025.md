@@ -1,7 +1,7 @@
 ---
 nom: "Kia Sportage"
 marque: Kia
-annee: '2025'
+annee: '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0T"

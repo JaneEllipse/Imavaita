@@ -1,7 +1,7 @@
 ---
 nom: "Jetour T2"
 marque: Jetour
-annee: '2025'
+annee: '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0L Turbo, 4WD"

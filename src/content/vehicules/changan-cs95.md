@@ -5,8 +5,9 @@ modele: CS95
 categorie: SUV / 4x4
 couverture: ../../assets/location/changan-cs95.jpg
 galerie:
-  - ../../assets/location/changan-cs95-2.jpg
   - ../../assets/location/changan-cs95-3.jpg
+  - ../../assets/location/changan-cs95-int-1.jpg
+  - ../../assets/location/changan-cs95-int-2.jpg
   - ../../assets/location/changan-cs95-4.jpg
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie

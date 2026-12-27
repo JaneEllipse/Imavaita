@@ -78,7 +78,7 @@ collections:
       - { name: transmission, label: Boîte de vitesses, widget: select, required: false, options: [Manuelle, Automatique] }
       - { name: carburant, label: Carburant, widget: select, required: false, options: [Essence, Diesel, Hybride, Électrique] }
       - { name: couverture, label: Photo principale, widget: image, required: false, hint: 'Photo réelle, au format paysage.' }
-      - { name: galerie, label: Photos secondaires (3 max), widget: list, required: false, max: 3, field: { name: image, label: Photo, widget: image } }
+      - { name: galerie, label: Photos secondaires (4 max : extérieur et intérieur), widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image } }
       - { name: prix_jour, label: Prix par jour (FCFA), widget: number, value_type: int, required: false, hint: 'Laisser vide pour afficher « Tarif sur demande ».' }
       - { name: prix_semaine, label: Prix par semaine (FCFA), widget: number, value_type: int, required: false }
       - { name: prix_mois, label: Prix par mois (FCFA), widget: number, value_type: int, required: false }

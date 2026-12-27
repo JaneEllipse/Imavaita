@@ -1,7 +1,7 @@
 ---
 nom: "Tracteur Sinotruk"
 marque: Sinotruk
-annee: '2017-2025'
+annee: '2026-2027'
 categorie: Poids lourd
 photo: ../../assets/vente/sinotruk-tracteur.jpg
 statut: publie

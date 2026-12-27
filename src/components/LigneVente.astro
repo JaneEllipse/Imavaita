@@ -1,0 +1,37 @@
+---
+import type { VehiculeVente } from '../lib/site';
+import { formatPrix, waLink, messages, nomVente } from '../lib/site';
+import { type Lang, t } from '../i18n';
+import IconeWhatsApp from './IconeWhatsApp.astro';
+
+/** Ligne compacte (sans photo) d'un modèle du catalogue de vente : nom, caractéristiques, demande de prix sur WhatsApp. */
+interface Props { lang?: Lang; vehicule: VehiculeVente }
+const { lang = 'fr', vehicule } = Astro.props;
+const v = vehicule.data;
+const d = t(lang);
+const nom = nomVente(vehicule);
+const caracs = [v.annee, v.energie && d.carac.energie[v.energie], v.puissance && d.carac.ch(v.puissance), v.boite && d.carac.boite[v.boite]].filter(Boolean) as string[];
+---
+<div class="lv">
+  <div class="lv__texte">
+    <h4>{v.nom}{v.statut === 'brouillon' && <span class="badge badge--brouillon">{d.location.brouillon}</span>}</h4>
+    {caracs.length > 0 && <p>{caracs.join(' · ')}</p>}
+  </div>
+  <span class="lv__prix">{v.prix ? formatPrix(v.prix, lang) : d.prixSurDemande}</span>
+  <a href={waLink(messages(lang).prixVente(nom))} target="_blank" rel="noopener" class="btn btn--wa lv__btn" data-wa={`vente-liste:${vehicule.id}`} aria-label={`${d.bouton.demanderPrix} : ${nom}`}>
+    <IconeWhatsApp /><span>{d.venteListe.prix}</span>
+  </a>
+</div>
+
+<style>
+  .lv { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 16px; padding: 12px 12px 12px 18px; }
+  .lv h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 1rem; color: var(--marine-900); }
+  .lv p { margin: 2px 0 0; font-size: .82rem; color: var(--texte-doux); }
+  .lv__prix { font-size: .82rem; font-weight: 600; color: var(--orange-texte); white-space: nowrap; }
+  .lv__btn { min-height: 44px; padding: 0 16px; font-size: .88rem; gap: 6px; }
+  .lv__btn :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 560px) {
+    .lv { grid-template-columns: minmax(0, 1fr) auto; padding-left: 14px; }
+    .lv__prix { display: none; }
+  }
+</style>

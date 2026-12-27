@@ -2,16 +2,38 @@
 import { Image } from 'astro:assets';
 import couverture from '../assets/accueil/couverture-catalogue.jpg';
 import Icone from './Icone.astro';
-import { site } from '../lib/site';
+import IconeWhatsApp from './IconeWhatsApp.astro';
+import { site, waLink, messages } from '../lib/site';
 import { type Lang, t } from '../i18n';
 
-/** Encart « catalogue PDF » : consultation dans le navigateur ou téléchargement. Masqué si aucun PDF n'est renseigné. */
-interface Props { lang?: Lang; modeles: number; marques: number }
-const { lang = 'fr', modeles, marques } = Astro.props;
+/**
+ * Encart « catalogue PDF » : consultation dans le navigateur ou téléchargement. Masqué si aucun PDF n'est renseigné.
+ * `whatsapp` (page Vente, « voir plus ») : le bouton principal demande le catalogue complet sur WhatsApp ; le PDF reste en second choix.
+ */
+interface Props { lang?: Lang; modeles: number; marques: number; whatsapp?: boolean }
+const { lang = 'fr', modeles, marques, whatsapp = false } = Astro.props;
 const d = t(lang);
+const plus = d.venteListe.plus;
 const pdf = site.catalogue_pdf;
 ---
-{pdf && (
+{whatsapp && (
+  <div class="bc revele" id="catalogue-complet">
+    <a class="bc__couv" href={waLink(messages(lang).catalogue)} target="_blank" rel="noopener" data-wa="vente-catalogue-couverture" aria-label={plus.bouton} tabindex="-1">
+      <Image src={couverture} alt="" widths={[220, 440]} sizes="220px" loading="lazy" />
+    </a>
+    <div class="bc__texte">
+      <span class="surtitre bc__sur">{d.catalogue.surtitre}</span>
+      <h2>{plus.titre}</h2>
+      <p>{plus.texte}</p>
+      <div class="bc__actions">
+        <a class="btn btn--wa" href={waLink(messages(lang).catalogue)} target="_blank" rel="noopener" data-wa="vente-catalogue"><IconeWhatsApp />{plus.bouton}</a>
+        {pdf && <a class="btn btn--clair" href={pdf} download data-pdf="telecharger"><Icone nom="telechargement" />{plus.pdf}</a>}
+      </div>
+      {pdf && <p class="bc__poids"><Icone nom="document" />{d.catalogue.poids}</p>}
+    </div>
+  </div>
+)}
+{!whatsapp && pdf && (
   <div class="bc revele">
     <a class="bc__couv" href={pdf} target="_blank" rel="noopener" aria-label={d.bouton.consulterPdf} tabindex="-1">
       <Image src={couverture} alt="" widths={[220, 440]} sizes="220px" loading="lazy" />

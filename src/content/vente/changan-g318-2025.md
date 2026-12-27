@@ -1,7 +1,7 @@
 ---
 nom: "Changan G318"
 marque: Changan
-annee: '2025'
+annee: '2026-2027'
 categorie: SUV
 energie: Hybride rechargeable
 puissance: 430

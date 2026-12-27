@@ -40,6 +40,7 @@ const fr = {
     general: (nom: string) => `Bonjour ${nom}, je souhaite avoir des informations.`,
     achat: (nom: string) => `Bonjour ${nom}, je souhaite acheter un véhicule.\nModèle souhaité : …\nBudget : …`,
     prixVente: (nom: string, modele: string) => `Bonjour ${nom}, je souhaite connaître le prix et la disponibilité du « ${modele} » vu dans votre catalogue de vente.`,
+    catalogue: (nom: string) => `Bonjour ${nom}, je souhaite recevoir votre catalogue complet de véhicules en vente, avec les photos.`,
     location: (nom: string) => `Bonjour ${nom}, je souhaite louer un véhicule.\nDates : du … au …\nLieu de prise en charge : …\nAvec chauffeur : oui / non`,
     vehiculeLocation: (nom: string, v: string) => `Bonjour ${nom}, je souhaite connaître la disponibilité du véhicule « ${v} ».\nDates : du … au …\nLieu de prise en charge : …\nAvec chauffeur : oui / non`,
     longueDuree: (nom: string) => `Bonjour ${nom}, je souhaite un devis de location longue durée pour mon organisation.\nNombre de véhicules : …\nDurée du contrat : 12 / 24 / 36 mois\nAvec chauffeur : oui / non`,
@@ -265,6 +266,18 @@ const fr = {
     vente: (m: string) => `${m} à vendre`,
     autres: 'Nos autres marques',
     marques: 'Marques',
+  },
+  caution: { titre: 'Caution demandée', texte: 'Restituée au retour du véhicule' },
+  venteListe: {
+    titre: 'Tous les autres modèles',
+    texte: 'Pour que la page reste rapide, ces modèles sont listés sans photo. Demandez-nous les photos et le prix sur WhatsApp.',
+    prix: 'Demander',
+    plus: {
+      titre: 'Envie de voir tous les modèles en photo ?',
+      texte: 'Recevez le catalogue complet sur WhatsApp, avec photos et prix sur demande. Vous pouvez aussi télécharger le PDF.',
+      bouton: 'Recevoir le catalogue complet',
+      pdf: 'Télécharger le PDF',
+    },
   },
   introuvable: { titre: 'Page introuvable', texte: "La page demandée n'existe pas ou a été déplacée." },
 };

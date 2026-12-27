@@ -1,7 +1,7 @@
 ---
 nom: "Toyota Corolla"
 marque: Toyota
-annee: '2025'
+annee: '2026-2027'
 categorie: Berline
 energie: Essence
 moteur: "1.5T Turbo"

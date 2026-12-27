@@ -17,7 +17,7 @@ const vehicules = defineCollection({
       transmission: z.enum(['Manuelle', 'Automatique']).optional(),
       carburant: z.enum(['Essence', 'Diesel', 'Hybride', 'Électrique']).optional(),
       couverture: image().optional(),
-      galerie: z.array(image()).max(3).default([]),
+      galerie: z.array(image()).max(4).default([]),
       // Tarifs en FCFA. Vide = « Sur devis ». N'afficher que des prix validés par IMAVAITA.
       prix_jour: z.number().positive().optional(),
       prix_semaine: z.number().positive().optional(),
