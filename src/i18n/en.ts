@@ -22,6 +22,8 @@ const en: Dico = {
     mentions: 'Legal notice',
     confidentialite: 'Privacy',
     catalogue: 'Our catalogues',
+    appeler: (n: string) => `Call ${n}`,
+    mail: 'Email us',
   },
   carac: {
     energie: { Essence: 'Petrol', Diesel: 'Diesel', Hybride: 'Hybrid', 'Hybride rechargeable': 'Plug-in hybrid', 'Électrique': 'Electric' },
