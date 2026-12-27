@@ -10,8 +10,8 @@ options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison grat
 statut: publie
 a_la_une: false
 ordre: 60
-resume: "4x4 robuste et prestigieux, pour les missions, les délégations et l'intérieur du pays."
-resume_en: "Rugged, prestigious 4x4 for missions, delegations and trips up-country."
-description_en: "The Toyota Land Cruiser Prado takes you around the city and along the roads of the interior. Available with or without a driver, on request."
+resume: "4x4 robuste et prestigieux, pour les missions, les délégations et les routes exigeantes."
+resume_en: "Rugged, prestigious 4x4 for missions, delegations and demanding roads."
+description_en: "The Toyota Land Cruiser Prado, the benchmark 4x4: rugged, comfortable and at home on the toughest roads. With or without a driver, on request."
 ---
-Le Toyota Land Cruiser Prado vous accompagne en ville comme sur les routes de l'intérieur du pays. Disponible avec ou sans chauffeur, sur demande.
+Le Toyota Land Cruiser Prado, la référence du 4x4 : robuste, confortable et à l'aise sur les routes les plus exigeantes. Avec ou sans chauffeur, sur demande.

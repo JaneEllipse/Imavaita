@@ -53,7 +53,7 @@ const jsonld = [
 // Message prérempli (sans JavaScript) ; le script ci-dessous le complète avec les champs saisis.
 const gabarit = d.wa.reservation(site.nom, v.nom);
 const message = gabarit.replace('{debut}', d.wa.dateVide).replace('{fin}', d.wa.dateVide).replace('{lieu}', site.ville).replace('{chauffeur}', d.wa.aPreciser);
-const description = `${resume ? resume + ' ' : ''}${v.prix_jour ? d.location.tarifJour(formatPrix(v.prix_jour, lang)) + '.' : `${d.location.tarif} ${d.tarifSurDemande}.`} ${site.ville}, Togo.`;
+const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJour(formatPrix(v.prix_jour, lang)) + '.' : `${d.location.tarif} ${d.tarifSurDemande}.`, site.ville);
 ---
 <Base lang={lang} route="location" id={vehicule.id} titre={v.nom} titreSeo={f.titreSeo(v.nom, site.ville)} description={description} image={v.couverture} noindex={v.statut !== 'publie'} vehicule={v.nom} jsonld={jsonld}>
   <section class="section fiche-section section--pierre">

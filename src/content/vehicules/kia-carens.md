@@ -10,8 +10,8 @@ options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison grat
 statut: publie
 a_la_une: false
 ordre: 50
-resume: "Véhicule familial polyvalent pour la ville et les sorties."
-resume_en: "Versatile family vehicle for the city and day trips."
-description_en: "The Kia Carens is available for rent in Lomé. Send us your dates to check availability."
+resume: "Monospace familial polyvalent, pour le quotidien comme pour les escapades."
+resume_en: "Versatile family MPV, for everyday driving and getaways."
+description_en: "The whole family on board: versatile and practical, the Kia Carens is with you every day and every weekend. Send us your dates to book it."
 ---
-Le Kia Carens est disponible à la location à Lomé. Écrivez-nous vos dates pour connaître sa disponibilité.
+Toute la famille à bord : polyvalent et pratique, le Kia Carens vous suit au quotidien comme en week-end. Écrivez-nous vos dates pour le réserver.

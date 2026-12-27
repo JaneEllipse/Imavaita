@@ -91,6 +91,8 @@ export async function entreprise(base: URL | undefined, lang: Lang = 'fr') {
   const logoUrl = new URL((await getImage({ src: logo, format: 'png' })).src, base).href;
   const imageUrl = new URL((await getImage({ src: photoAgence, format: 'jpg' })).src, base).href;
   const [lat, lng] = site.gps.split(',').map((n) => Number(n.trim()));
+  // Marques vendues ou louées : aide Google à associer l'agence aux recherches « Changan Lomé », « Kia Lomé »…
+  const marques = [...new Set([...(await getVehicules()), ...(await getVente())].map((v) => v.data.marque).filter((m): m is string => !!m))];
   return {
     '@context': 'https://schema.org',
     '@type': ['AutoDealer', 'AutoRental'],
@@ -106,6 +108,7 @@ export async function entreprise(base: URL | undefined, lang: Lang = 'fr') {
     address: { '@type': 'PostalAddress', ...(site.adresse ? { streetAddress: site.adresse } : {}), addressLocality: site.ville, addressCountry: 'TG' },
     ...(Number.isFinite(lat) && Number.isFinite(lng) && site.gps ? { geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng } } : {}),
     ...(carte.lien ? { hasMap: carte.lien } : {}),
+    ...(marques.length ? { brand: marques.map((name) => ({ '@type': 'Brand', name })) } : {}),
     areaServed: [{ '@type': 'City', name: site.ville }, { '@type': 'Country', name: 'Togo' }, { '@type': 'Continent', name: lang === 'en' ? 'Africa' : 'Afrique' }],
     ...(site.facebook ? { sameAs: [site.facebook] } : {}),
     currenciesAccepted: 'XOF',

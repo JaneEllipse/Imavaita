@@ -21,6 +21,8 @@ const autres = toutes.filter((x) => x !== marque);
 const image = location.find((v) => v.data.couverture)?.data.couverture ?? vente.find((v) => v.data.photo)?.data.photo;
 const chemin = lien(lang, 'marque', slug);
 const jsonld = [filAriane(Astro.site, [{ nom: marque, chemin }], lang)];
+// Modèles cités dans l'introduction (« Changan Lomé : UNI-K, CS95… ») : location d'abord, sans doublon, 4 au plus.
+const modeles = [...new Map([...location, ...vente].map((v) => v.data.nom.replace(marque, '').trim()).filter(Boolean).map((n) => [n.toLowerCase(), n] as const)).values()].slice(0, 4).join(', ');
 
 async function toutesLesMarques() {
   const noms = [...(await getVehicules()).map((v) => v.data.marque), ...(await getVente()).map((v) => v.data.marque)].filter((x): x is string => !!x);
@@ -30,7 +32,7 @@ async function toutesLesMarques() {
 }
 ---
 <Base lang={lang} route="marque" id={slug} titre={marque} titreSeo={m.titreSeo(marque)} description={m.description(marque, vente.length, location.length)} image={image} jsonld={jsonld}>
-  <EntetePage lang={lang} surtitre={m.surtitre} titre={m.titre(marque)} intro={m.intro(marque)} image={image} fil={[{ label: marque }]}>
+  <EntetePage lang={lang} surtitre={m.surtitre} titre={m.titre(marque)} intro={m.intro(marque, modeles)} image={image} fil={[{ label: marque }]}>
     <ul class="ep-points">
       {location.length > 0 && <li><a href="#location"><Icone nom="cle" />{d.location.nbVehicules(location.length)} · {d.typeOffre.location}</a></li>}
       {vente.length > 0 && <li><a href="#vente"><Icone nom="etiquette" />{d.vente.nbModeles(vente.length)} · {d.typeOffre.vente}</a></li>}

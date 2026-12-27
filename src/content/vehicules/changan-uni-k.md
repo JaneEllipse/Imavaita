@@ -11,8 +11,8 @@ options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison grat
 statut: publie
 a_la_une: true
 ordre: 10
-resume: "SUV récent, intérieur cuir, pour vos déplacements en ville comme sur la route."
-resume_en: "Recent SUV with a leather interior, for city driving and longer trips."
-description_en: "The Changan UNI-K is part of our rental fleet in Lomé. Send us your dates and itinerary: we will confirm availability and the rate."
+resume: "SUV de dernière génération, intérieur cuir, pour tous vos déplacements."
+resume_en: "Latest-generation SUV with a leather interior, for all your journeys."
+description_en: "Sharp lines and a leather interior: the latest-generation Changan UNI-K never goes unnoticed. Send us your dates and we confirm availability and the rate."
 ---
-Le Changan UNI-K fait partie de notre flotte de location à Lomé. Indiquez-nous vos dates et votre itinéraire : nous vous confirmons la disponibilité et le tarif.
+Ligne affûtée, intérieur cuir : le Changan UNI-K, SUV de dernière génération, ne passe pas inaperçu. Envoyez-nous vos dates, on vous confirme la disponibilité et le tarif.

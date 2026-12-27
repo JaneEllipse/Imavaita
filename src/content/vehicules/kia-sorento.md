@@ -14,6 +14,6 @@ a_la_une: true
 ordre: 30
 resume: "SUV familial confortable, pour vos déplacements professionnels ou en famille."
 resume_en: "Comfortable family SUV, for business or family travel."
-description_en: "The Kia Sorento is available for rent in Lomé, with or without a driver. Send us your dates to check availability."
+description_en: "From business meetings to family weekends, the Kia Sorento gives you comfort and space. With or without a driver, send us your dates to book it."
 ---
-Le Kia Sorento est disponible à la location à Lomé, avec ou sans chauffeur. Écrivez-nous vos dates pour connaître sa disponibilité.
+Du rendez-vous d'affaires au week-end en famille, le Kia Sorento vous offre confort et espace. Avec ou sans chauffeur, écrivez-nous vos dates pour le réserver.

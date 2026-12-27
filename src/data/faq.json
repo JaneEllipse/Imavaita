@@ -1,6 +1,18 @@
 {
   "questions": [
     {
+      "question": "Où louer une voiture à Lomé ?",
+      "reponse": "Notre agence se trouve au Carrefour Agoè Plateau, à côté de l'immeuble Queen Store. Pas besoin de vous déplacer : nous livrons et récupérons gratuitement votre voiture de location dans tout le Grand Lomé. Choisissez-la sur le site et réservez sur WhatsApp.",
+      "question_en": "Where can I rent a car in Lomé?",
+      "reponse_en": "Our agency is at Carrefour Agoè Plateau, next to the Queen Store building. No need to come to us: we deliver and collect your rental car free of charge anywhere in Greater Lomé. Choose it on the website and book on WhatsApp."
+    },
+    {
+      "question": "Vendez-vous des Changan à Lomé ?",
+      "reponse": "Oui. Notre catalogue de vente compte de nombreux modèles Changan (UNI-K, UNI-T, UNI-Z, CS35 PLUS, CS75 PLUS, X7 PLUS…) et notre flotte de location en propose aussi. Demandez le prix d'un modèle sur WhatsApp, notre équipe vous répond directement.",
+      "question_en": "Do you sell Changan cars in Lomé?",
+      "reponse_en": "Yes. Our sales catalogue includes many Changan models (UNI-K, UNI-T, UNI-Z, CS35 PLUS, CS75 PLUS, X7 PLUS…) and our rental fleet has some too. Ask for the price of a model on WhatsApp and our team answers you directly."
+    },
+    {
       "question": "Comment connaître le prix d'un véhicule en vente ?",
       "reponse": "Les prix sont communiqués sur devis. Choisissez un modèle dans le catalogue puis cliquez sur « Demander le prix » : votre message WhatsApp est prérempli avec le modèle, notre équipe vous répond directement.",
       "question_en": "How do I find out the price of a vehicle for sale?",
