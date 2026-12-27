@@ -21,7 +21,7 @@ const en: Dico = {
     maps: 'Find us on Google Maps',
     mentions: 'Legal notice',
     confidentialite: 'Privacy',
-    catalogue: 'Sales catalogue (PDF)',
+    catalogue: 'Our catalogues',
   },
   carac: {
     energie: { Essence: 'Petrol', Diesel: 'Diesel', Hybride: 'Hybrid', 'Hybride rechargeable': 'Plug-in hybrid', 'Électrique': 'Electric' },
@@ -266,6 +266,16 @@ const en: Dico = {
     marques: 'Brands',
   },
   caution: { titre: 'Deposit required' },
+  catalogues: {
+    titre: 'Our catalogues',
+    titreSeo: 'IMAVAITA sales catalogues (PDF): 2026-2027 and 2024-2025 models',
+    description: (nom: string) => `Download the ${nom} sales catalogues as PDF: 2026-2027 range and 2024-2025 range, with photos and specifications.`,
+    intro: 'All our models in pictures, to download as PDF.',
+    actuel: 'Current catalogue',
+    ancien: 'Previous catalogue',
+    nom: (g: string) => `${g} vehicles`,
+    telecharger: 'Download (PDF)',
+  },
   venteListe: {
     titre: 'All other models',
     texte: 'Tap a model to see its details, or ask for the price straight away on WhatsApp.',

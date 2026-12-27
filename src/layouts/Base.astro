@@ -7,6 +7,7 @@ import logo from '../assets/logo-imavaita.png';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import BulleWhatsApp from '../components/BulleWhatsApp.astro';
 import Icone from '../components/Icone.astro';
+import Horaires from '../components/Horaires.astro';
 import { site, waLink, messages, carte, adresseComplete, infos, catalogueActuel } from '../lib/site';
 import { type Lang, type Route, t, lien } from '../i18n';
 
@@ -101,7 +102,7 @@ const horaires = infos(lang).horaires;
           <p class="pied__titre">{d.pied.navigation}</p>
           <ul class="pied__liens">
             {navPied.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-            {catalogueActuel && <li><a href={catalogueActuel} target="_blank" rel="noopener" class="pied__pdf"><Icone nom="document" />{d.pied.catalogue}</a></li>}
+            {catalogueActuel && <li><a href={lien(lang, 'catalogues')} class="pied__pdf"><Icone nom="document" />{d.pied.catalogue}</a></li>}
             <li><a href={lienAutre} hreflang={autre} lang={autre}><Icone nom="globe" />{d.autreLangue.label}</a></li>
           </ul>
         </div>
@@ -113,7 +114,7 @@ const horaires = infos(lang).horaires;
             {site.telephone_2 && <li><a href={`tel:${site.telephone_2.replace(/\s/g, '')}`}><Icone nom="telephone" />{site.telephone_2}</a></li>}
             {site.email && <li><a href={`mailto:${site.email}`}><Icone nom="mail" />{site.email}</a></li>}
             {site.facebook && <li><a href={site.facebook} target="_blank" rel="noopener"><Icone nom="facebook" />Facebook</a></li>}
-            {horaires && <li><span><Icone nom="horloge" />{horaires}</span></li>}
+            {horaires && <li class="pied__horaires"><Horaires lang={lang} /></li>}
             <li class="pied__adresse">
               <Icone nom="carte" />
               <span>{adresseComplete}{carte.lien && <a href={carte.lien} target="_blank" rel="noopener" class="pied__maps">{d.pied.maps}</a>}</span>

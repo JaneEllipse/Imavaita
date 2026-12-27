@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Icone from '../components/Icone.astro';
+import couv2026 from '../assets/catalogues/couverture-2026-2027.jpg';
+import couv2024 from '../assets/catalogues/couverture-2024-2025.jpg';
+import { site, filAriane } from '../lib/site';
+import { type Lang, t, lien } from '../i18n';
+
+/** Page « Nos catalogues » : le catalogue du moment en grand, l'ancien en dessous. Un PDF vide dans site.json masque sa carte. */
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).catalogues;
+const liste = [
+  site.catalogue_pdf_2026 && { gamme: '2026-2027', pdf: site.catalogue_pdf_2026, couv: couv2026, etiquette: c.actuel, actuel: true },
+  site.catalogue_pdf && { gamme: '2024-2025', pdf: site.catalogue_pdf, couv: couv2024, etiquette: c.ancien, actuel: !site.catalogue_pdf_2026 },
+].filter(Boolean) as { gamme: string; pdf: string; couv: ImageMetadata; etiquette: string; actuel: boolean }[];
+const jsonld = filAriane(Astro.site, [{ nom: c.titre, chemin: lien(lang, 'catalogues') }], lang);
+---
+<Base lang={lang} route="catalogues" titre={c.titre} titreSeo={c.titreSeo} description={c.description(site.nom)} jsonld={jsonld}>
+  <EntetePage lang={lang} titre={c.titre} intro={c.intro} fil={[{ label: c.titre }]} />
+  <section class="section section--pierre">
+    <div class="conteneur cats">
+      {liste.map((k) => (
+        <a class:list={['cat', { 'cat--actuel': k.actuel }]} href={k.pdf} download data-pdf={`catalogues:${k.gamme}`}>
+          <span class="cat__couv"><Image src={k.couv} alt="" widths={k.actuel ? [320, 560] : [200, 360]} sizes={k.actuel ? '(max-width: 700px) 60vw, 280px' : '160px'} loading={k.actuel ? 'eager' : 'lazy'} /></span>
+          <span class="cat__corps">
+            <span class="cat__etiquette">{k.etiquette}</span>
+            <strong class="cat__nom">{c.nom(k.gamme)}</strong>
+            <span class:list={['btn', k.actuel ? 'btn--orange' : 'btn--contour', 'cat__btn']}><Icone nom="telechargement" />{c.telecharger}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cats { display: grid; gap: 20px; max-width: 860px; }
+  .cat { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; padding: 20px; border: 1px solid var(--bord); border-radius: 20px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgb(0 27 64 / .05); transition: transform .25s ease, box-shadow .25s ease; }
+  .cat:hover { transform: translateY(-3px); box-shadow: var(--ombre-forte); }
+  .cat__couv { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 14px 28px rgb(0 27 64 / .25); }
+  .cat__couv :global(img) { display: block; width: 100%; height: auto; }
+  .cat__corps { display: grid; justify-items: start; gap: 8px; }
+  .cat__etiquette { padding: 3px 12px; border-radius: 999px; background: var(--fond-doux); color: var(--texte-doux); font-family: var(--titre); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .cat__nom { font-family: var(--titre); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.05; text-transform: uppercase; color: var(--marine-900); }
+  .cat__btn { margin-top: 6px; }
+  .cat--actuel { grid-template-columns: 260px 1fr; padding: clamp(20px, 3vw, 32px); border: 2px solid #ffd29c; background: linear-gradient(135deg, #fff, var(--orange-50)); }
+  .cat--actuel .cat__etiquette { background: var(--orange); color: #fff; }
+  .cat--actuel .cat__nom { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  @media (max-width: 700px) {
+    .cat { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; }
+    .cat--actuel { grid-template-columns: 1fr; }
+    .cat--actuel .cat__couv { width: 60%; max-width: 240px; }
+    .cat--actuel .cat__btn { width: 100%; }
+    .cat:not(.cat--actuel) .cat__nom { font-size: 1.45rem; white-space: nowrap; }
+    .cat:not(.cat--actuel) .cat__btn { min-height: 44px; padding: .4em 1em; font-size: .95rem; white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cat, .cat:hover { transition: none; transform: none; } }
+</style>

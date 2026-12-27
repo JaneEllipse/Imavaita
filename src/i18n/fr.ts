@@ -22,7 +22,7 @@ const fr = {
     maps: 'Nous trouver sur Google Maps',
     mentions: 'Mentions légales',
     confidentialite: 'Confidentialité',
-    catalogue: 'Catalogue de ventes (PDF)',
+    catalogue: 'Nos catalogues',
   },
   carac: {
     energie: { Essence: 'Essence', Diesel: 'Diesel', Hybride: 'Hybride', 'Hybride rechargeable': 'Hybride rechargeable', 'Électrique': 'Électrique' } as Record<string, string>,
@@ -261,6 +261,16 @@ const fr = {
     marques: 'Marques',
   },
   caution: { titre: 'Caution demandée' },
+  catalogues: {
+    titre: 'Nos catalogues',
+    titreSeo: 'Catalogues de vente IMAVAITA en PDF : modèles 2026-2027 et 2024-2025',
+    description: (nom: string) => `Téléchargez les catalogues de vente ${nom} en PDF : gamme 2026-2027 et gamme 2024-2025, avec photos et fiches techniques.`,
+    intro: 'Tous nos modèles en photo, à télécharger en PDF.',
+    actuel: 'Catalogue du moment',
+    ancien: 'Ancien catalogue',
+    nom: (g: string) => `Véhicules ${g}`,
+    telecharger: 'Télécharger (PDF)',
+  },
   venteListe: {
     titre: 'Tous les autres modèles',
     texte: 'Touchez un modèle pour voir sa fiche, ou demandez directement le prix sur WhatsApp.',

@@ -6,6 +6,7 @@ import CarteVehicule from '../components/CarteVehicule.astro';
 import BlocCatalogue from '../components/BlocCatalogue.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import Icone from '../components/Icone.astro';
+import Horaires from '../components/Horaires.astro';
 import slideVente from '../assets/accueil/tiggo-8-pro.jpg';
 import slideInterieur from '../assets/accueil/interieur-uni-k.jpg';
 import slideFlotte from '../assets/accueil/flotte-alignee.jpg';
@@ -210,7 +211,7 @@ const jsonld = await entreprise(Astro.site, lang);
           <BoutonWhatsApp lang={lang} source="bandeau" />
           {site.telephone && <a class="appel__info" href={`tel:${site.telephone.replace(/\s/g, '')}`}><Icone nom="telephone" />{site.telephone}</a>}
           <span class="appel__info"><Icone nom="carte" />{adresseComplete}</span>
-          {info.horaires && <span class="appel__info"><Icone nom="horloge" />{info.horaires}</span>}
+          {info.horaires && <span class="appel__info appel__horaires"><Horaires lang={lang} /></span>}
         </div>
       </div>
       <div class="appel__photo">
@@ -353,7 +354,8 @@ const jsonld = await entreprise(Astro.site, lang);
   .selection { display: grid; gap: 24px; }
   .vitrine { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); grid-template-areas: 'tete cartes' 'btn cartes'; grid-template-rows: 1fr auto; gap: 18px 32px; padding: clamp(20px, 3vw, 32px); border-radius: 24px; }
   .vitrine--location { background: var(--lignes), linear-gradient(135deg, var(--marine-900), var(--marine)); color: #fff; }
-  .vitrine--vente { background: var(--orange-50); border: 2px solid #ffd29c; }
+  .vitrine--vente { background: var(--grain), linear-gradient(135deg, #ff9d1f, #ffb347); }
+  .vitrine--vente .vitrine__ico { background: var(--marine-900); }
   .vitrine__tete { grid-area: tete; align-self: start; display: grid; justify-items: start; gap: 12px; }
   .vitrine__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--orange); color: #fff; }
   .vitrine__ico :global(svg) { width: 28px; height: 28px; }

@@ -104,10 +104,10 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
           {tarifs.length > 0
             ? <ul class="tarifs">{tarifs.map(([l, p]) => <li><small>{l}</small><strong>{formatPrix(p, lang)}</strong></li>)}</ul>
             : <p class="tarif-devis">{`${d.location.tarif} `}<strong>{d.tarifSurDemande}</strong></p>}
-          <BadgeCaution lang={lang} />
           <a class="btn btn--wa resa__btn" href={waLink(message)} target="_blank" rel="noopener" data-wa={`fiche:${vehicule.id}`} data-masque-bulle>
             <IconeWhatsApp />{d.bouton.reserver}
           </a>
+          <BadgeCaution lang={lang} />
         </aside>
       </div>
 

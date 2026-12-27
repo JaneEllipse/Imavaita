@@ -15,6 +15,7 @@ export const ROUTES = {
   services: { fr: '/tarifs-services/', en: '/en/services/' },
   apropos: { fr: '/a-propos/', en: '/en/about/' },
   contact: { fr: '/contact/', en: '/en/contact/' },
+  catalogues: { fr: '/catalogues/', en: '/en/catalogues/' },
   mentions: { fr: '/mentions-legales/', en: '/en/legal-notice/' },
   confidentialite: { fr: '/confidentialite/', en: '/en/privacy/' },
   marque: { fr: '/marques/', en: '/en/brands/' },
