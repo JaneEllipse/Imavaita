@@ -59,7 +59,7 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
   .cvv__brouillon { position: absolute; right: 12px; top: 12px; }
   .cvv__corps { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
   .cvv__marque { margin: 0 0 2px; font-family: var(--titre); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-texte); }
-  .cvv h3 { font-size: 1.12rem; margin: 0 0 10px; }
+  .cvv h3 { font-size: 1.32rem; margin: 0 0 10px; }
   .cvv__caracs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 8px; }
   .cvv__caracs li { display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 600; color: var(--marine); background: var(--fond-doux); padding: 4px 9px; border-radius: 999px; }
   .cvv__caracs :global(svg) { width: 15px; height: 15px; }
@@ -71,7 +71,7 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
   .cvv__actions { display: flex; gap: 8px; width: 100%; }
   .cvv__wa { flex: none; width: 44px; min-height: 44px; padding: 0; box-shadow: none; }
   .cvv__wa :global(svg) { width: 20px; height: 20px; }
-  .cvv__btn { flex: 1 0 auto; min-height: 44px; padding: .4em 1em; font-size: .86rem; box-shadow: none; white-space: nowrap; }
+  .cvv__btn { flex: 1 0 auto; min-height: 44px; padding: .4em 1em; font-size: .95rem; box-shadow: none; white-space: nowrap; }
   .cvv__btn :global(svg) { width: 1.2em; height: 1.2em; }
   /* Mobile : cartes compactes en deux colonnes pour parcourir tout le catalogue sans défilement interminable */
   @media (max-width: 560px) {
@@ -80,13 +80,13 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
     .cvv__annee :global(.pg) { gap: 4px; }
     .cvv__annee :global(.pg li) { padding: 2px 6px; font-size: .68rem; }
     .cvv__corps { padding: 10px 10px 12px; }
-    .cvv h3 { font-size: .95rem; margin-bottom: 6px; }
+    .cvv h3 { font-size: 1.12rem; margin-bottom: 6px; }
     .cvv__caracs { gap: 4px; margin-bottom: 6px; }
     .cvv__caracs li { font-size: .7rem; padding: 3px 7px; }
     .cvv__caracs li:nth-child(3), .cvv__details { display: none; }
     .cvv__pied { padding-top: 8px; gap: 6px; }
     .cvv__prix { font-size: .78rem; }
-    .cvv__btn { flex: 1 1 auto; padding: .4em .5em; font-size: .78rem; gap: .35em; }
+    .cvv__btn { flex: 1 1 auto; padding: .4em .5em; font-size: .86rem; gap: .35em; }
     .cvv__wa { display: none; }
   }
 </style>
