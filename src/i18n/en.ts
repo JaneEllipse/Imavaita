@@ -80,7 +80,7 @@ const en: Dico = {
     ouvrir: 'Chat with us on WhatsApp',
   },
   catalogue: {
-    surtitre: 'Sales catalogue 2024-2025',
+    surtitre: 'Sales catalogue 2026-2027',
     titre: 'Our full catalogue in one document',
     texte: (n: number, m: number) => `${n} models, ${m} brands, from family SUVs to trucks. Flip through it online or keep it on your phone to share (document in French).`,
     poids: 'PDF · 2.3 MB',
@@ -92,7 +92,7 @@ const en: Dico = {
     h1: 'Buy or rent your car in Lomé',
     actions: { vente: 'Cars for sale', location: 'Cars for rent' },
     atouts: [
-      ['Sales', '2024-2025 catalogue'],
+      ['Sales', '2026-2027 catalogue'],
       ['Rental', 'with or without a driver'],
       ['Quick answer', 'on WhatsApp'],
     ],
@@ -101,7 +101,7 @@ const en: Dico = {
     vente: { surtitre: 'Sales catalogue', titre: 'Cars for sale', tous: (n: number) => `See all ${n} models` },
     poles: {
       surtitre: 'What we do', titre: 'Buy or rent: your choice',
-      vente: { titre: 'Buy a vehicle', texte: (n: number, m: number) => `${n} models, ${m} brands: SUVs, saloons, pick-ups and trucks. One message is all it takes to get the price.`, points: ['2024-2025 catalogue online and as a PDF', 'Changan, Chery, Jetour, Toyota, Kia, Hyundai…', 'Price and availability on WhatsApp'] },
+      vente: { titre: 'Buy a vehicle', texte: (n: number, m: number) => `${n} models, ${m} brands: SUVs, saloons, pick-ups and trucks. One message is all it takes to get the price.`, points: ['2026-2027 catalogue online and as a PDF', 'Changan, Chery, Jetour, Toyota, Kia, Hyundai…', 'Price and availability on WhatsApp'] },
       location: { titre: 'Rent a vehicle', texte: 'An SUV for the weekend, a 4x4 for the mission, a minibus for the group: for a few days or several months, with or without a driver.', points: ['Free delivery in Greater Lomé', 'Unlimited mileage in Togo', 'Short and long-term'] },
     },
     une: { surtitre: 'Featured', titre: 'Our vehicles of the moment', vente: 'For sale', location: 'For rent', tousVente: 'Full sales catalogue', tousLocation: 'Whole rental fleet' },
@@ -133,7 +133,7 @@ const en: Dico = {
   vente: {
     titre: 'Cars for sale',
     titreSeo: 'Cars for sale in Lomé: SUVs, saloons, pick-ups',
-    description: (n: number, marques: string) => `${n} vehicles for sale in Lomé: ${marques}. 2024-2025 catalogue online and as a PDF, prices on request via WhatsApp.`,
+    description: (n: number, marques: string) => `${n} vehicles for sale in Lomé: ${marques}. 2026-2027 catalogue online and as a PDF, prices on request via WhatsApp.`,
     intro: 'Spot the model you like and ask for its price on WhatsApp.',
     filtres: 'Filter the catalogue',
     categorie: 'Category',
