@@ -1,7 +1,7 @@
 ---
 import Icone from './Icone.astro';
 import { catalogueActuel, catalogueAncien } from '../lib/site';
-import { type Lang, t } from '../i18n';
+import { type Lang, t, lien } from '../i18n';
 
 /** Catalogue du moment en téléchargement direct (gros bouton), ancien catalogue en petit lien. Rien si aucun PDF. */
 interface Props { lang?: Lang; source: string }
@@ -11,7 +11,7 @@ const c = t(lang).venteListe.plus;
 {catalogueActuel && (
   <div class="lc">
     <a class="btn btn--orange" href={catalogueActuel} download data-pdf={`${source}:actuel`}><Icone nom="telechargement" />{catalogueAncien ? c.pdf2026 : c.pdfSeul}</a>
-    {catalogueAncien && <a class="lc__ancien" href={catalogueAncien} download data-pdf={`${source}:ancien`}>{c.ancien}</a>}
+    {catalogueAncien && <a class="lc__ancien" href={lien(lang, 'catalogues')}>{c.ancien}</a>}
   </div>
 )}
 

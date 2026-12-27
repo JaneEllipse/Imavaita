@@ -95,9 +95,9 @@ const fr = {
     portes: {
       titre: 'Louer ou acheter ?',
       location: { titre: 'Louer', texte: 'SUV, 4x4 et minibus, avec ou sans chauffeur', bouton: 'Voir les voitures à louer' },
-      vente: { titre: 'Acheter', texte: (n: number, m: number) => `${n} modèles, ${m} marques`, bouton: 'Voir les voitures en vente' },
+      vente: { titre: 'Acheter', texte: 'SUV, berlines, pick-up et poids lourds', bouton: 'Voir les voitures en vente' },
     },
-    une: { surtitre: 'À la une', titre: 'Nos véhicules du moment', vente: 'En vente', location: 'En location', tousVente: 'Tout le catalogue de vente', tousLocation: 'Toute la flotte de location', boutonLocation: (n: number) => `Voir les ${n} voitures à louer`, boutonVente: (n: number) => `Voir les ${n} voitures en vente` },
+    une: { surtitre: 'À la une', titre: 'Nos véhicules du moment', vente: 'En vente', location: 'En location', tousVente: 'Tout le catalogue de vente', tousLocation: 'Toute la flotte de location', boutonLocation: 'Voir les voitures à louer', boutonVente: 'Voir les voitures en vente' },
     offres: { surtitre: 'Nos offres', titre: 'Une solution pour chaque trajet', intro: 'Acheter, louer un jour ou un an, se faire conduire : une seule équipe, un seul numéro WhatsApp.' },
     location: {
       surtitre: 'Location de véhicules',
@@ -280,7 +280,7 @@ const fr = {
       texte: 'Téléchargez le catalogue du moment, avec les photos et les fiches techniques.',
       pdf2026: 'Télécharger le catalogue 2026-2027',
       pdfSeul: 'Télécharger le catalogue',
-      ancien: 'Ancien catalogue 2024-2025 (PDF)',
+      ancien: 'Anciens catalogues',
     },
   },
   ficheVente: {

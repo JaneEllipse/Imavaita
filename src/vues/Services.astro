@@ -219,4 +219,29 @@ const jsonld = [
   .tarif-encart p { color: #d5e1f2; margin: 0; }
   .tarif-encart__actions { display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 600px) { .tarif-encart { padding: 24px 20px; } .tarif-encart__actions :global(.btn) { width: 100%; } }
+
+  /* Mobile : même contenu, mise en page resserrée (photos plus basses, listes en lignes compactes) */
+  @media (max-width: 600px) {
+    .sommaire { gap: 6px; margin-top: 16px; }
+    .sommaire a { padding: 0 12px; font-size: .9rem; }
+    .duo { gap: 16px; }
+    .duo__photo { aspect-ratio: 16 / 7; }
+    .duo__corps { padding: 18px; }
+    .durees { margin-bottom: 20px; }
+    .durees li { padding: 8px 14px; }
+    .formule { padding: 20px; }
+    .formule__ico { width: 44px; height: 44px; margin-bottom: 12px; }
+    .formule ul { gap: 6px; margin-bottom: 18px; }
+    .formule li { font-size: .9rem; }
+    .transferts { gap: 10px; }
+    .transferts .carte { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 14px 16px; }
+    .transferts .pastille { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+    .transferts h3 { margin: 0 0 2px; font-size: 1.15rem; }
+    .transferts p { font-size: .88rem; }
+    .conditions { gap: 10px; }
+    .condition { padding: 16px; }
+    .condition h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .condition h3 span { width: 34px; height: 34px; }
+    .condition ul { font-size: .88rem; gap: 4px; }
+  }
 </style>

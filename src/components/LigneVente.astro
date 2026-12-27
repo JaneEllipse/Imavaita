@@ -50,7 +50,9 @@ const caracs = [v.annee, v.energie && d.carac.energie[v.energie], v.puissance &&
   .lv__wa { flex: none; width: 44px; min-height: 44px; padding: 0; box-shadow: none; }
   .lv__wa :global(svg) { width: 20px; height: 20px; }
   @media (max-width: 560px) {
-    .lv__vignette { width: 76px; }
+    .lv { padding: 6px 10px 6px 8px; }
+    .lv__vignette { width: 64px; }
+    .lv__texte small { display: none; }
     .lv__lien { gap: 10px; }
     .lv__voir { font-size: 0; gap: 0; }
     .lv__voir :global(svg) { width: 20px; height: 20px; }

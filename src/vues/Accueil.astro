@@ -21,6 +21,8 @@ const { lang } = Astro.props;
 const d = t(lang);
 const a = d.accueil_;
 const info = infos(lang);
+// Accroche : la dernière phrase passe à la ligne.
+const accroche = (() => { const i = info.accroche.lastIndexOf('. '); return i > 0 ? [info.accroche.slice(0, i + 1), info.accroche.slice(i + 2)] : [info.accroche]; })();
 
 const vente = await getVente();
 const marques = marquesVente(vente);
@@ -69,7 +71,7 @@ const jsonld = await entreprise(Astro.site, lang);
     <div class="conteneur hero__contenu">
       <span class="surtitre hero__surtitre">{a.surtitre}</span>
       <h1>{a.h1}</h1>
-      <p class="hero__accroche">{info.accroche}</p>
+      <p class="hero__accroche">{accroche.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       <div class="hero__actions">
         <a href={lien(lang, 'location')} class="btn btn--orange"><Icone nom="cle" />{a.actions.location}</a>
         <a href={lien(lang, 'vente')} class="btn btn--clair"><Icone nom="etiquette" />{a.actions.vente}</a>
@@ -98,7 +100,7 @@ const jsonld = await entreprise(Astro.site, lang);
         <span class="porte__corps">
           <span class="porte__ico"><Icone nom="etiquette" /></span>
           <strong class="porte__titre">{p.vente.titre}</strong>
-          <span class="porte__texte">{p.vente.texte(vente.length, marques.length)}</span>
+          <span class="porte__texte">{p.vente.texte}</span>
           <span class="porte__btn">{p.vente.bouton}<Icone nom="fleche" /></span>
         </span>
       </a>
@@ -123,14 +125,14 @@ const jsonld = await entreprise(Astro.site, lang);
           <div class="selection__groupe">
             <div class="selection__tete"><h3><Icone nom="cle" />{a.une.location}</h3></div>
             <div class="grille--vehicules">{uneLocation.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVehicule lang={lang} vehicule={v} /></div>)}</div>
-            <a href={lien(lang, 'location')} class="btn btn--marine selection__btn"><Icone nom="cle" />{a.une.boutonLocation(location.length)}<Icone nom="fleche" /></a>
+            <a href={lien(lang, 'location')} class="btn btn--marine selection__btn"><Icone nom="cle" />{a.une.boutonLocation}<Icone nom="fleche" /></a>
           </div>
         )}
         {uneVente.length > 0 && (
           <div class="selection__groupe">
             <div class="selection__tete"><h3><Icone nom="etiquette" />{a.une.vente}</h3></div>
             <div class="grille--vehicules">{uneVente.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVente lang={lang} vehicule={v} sizes="(max-width: 900px) 72vw, 280px" /></div>)}</div>
-            <a href={lien(lang, 'vente')} class="btn btn--marine selection__btn"><Icone nom="etiquette" />{a.une.boutonVente(vente.length)}<Icone nom="fleche" /></a>
+            <a href={lien(lang, 'vente')} class="btn btn--marine selection__btn"><Icone nom="etiquette" />{a.une.boutonVente}<Icone nom="fleche" /></a>
           </div>
         )}
       </div>
@@ -362,7 +364,8 @@ const jsonld = await entreprise(Astro.site, lang);
   .selection__tete h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 1.3rem; }
   .selection__tete h3 :global(svg) { width: 22px; height: 22px; color: var(--orange-600); }
   .selection__groupe { display: flex; flex-direction: column; }
-  .selection__btn { align-self: stretch; justify-content: center; margin-top: 16px; min-height: 52px; }
+  .selection__btn { align-self: stretch; justify-content: center; margin-top: auto; min-height: 52px; }
+  .selection .grille--vehicules { margin-bottom: 16px; }
   .selection__btn :global(svg:last-child) { width: 20px; height: 20px; }
   @media (min-width: 601px) { .selection .grille--vehicules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
   @media (max-width: 1000px) { .selection { grid-template-columns: minmax(0, 1fr); } }
