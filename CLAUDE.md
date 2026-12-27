@@ -9,7 +9,7 @@ Site bilingue : français à la racine, anglais sous `/en/` (textes d'interface 
 Hors périmètre V1 : paiement en ligne, calendrier de disponibilités, espace client, CRM, automatisation WhatsApp.
 
 ## Stack
-- Astro 5 en génération statique (`npm run dev`, `npm run build`), dépendances d'exécution : `astro`, `@fontsource/poppins`.
+- Astro 5 en génération statique (`npm run dev`, `npm run build`), dépendance d'exécution : `astro`. Police des titres auto-hébergée dans `src/assets/fonts/`.
 - Catalogues : `src/content/vente/*.md` (véhicules en vente, page `/vente/`) et `src/content/vehicules/*.md` (location, `/vehicules/`), schémas dans `src/content.config.ts`. Champs `*_en` = version anglaise (vide = texte français repris).
 - Catalogue PDF de vente : `public/catalogue/` (chemin dans `site.json` → `catalogue_pdf`), version allégée du PDF client.
 - Visuels : `src/assets/vente/` (photos du catalogue constructeur), `src/assets/location/` (photos réelles de la flotte), `src/assets/accueil/` (diaporama, intérieurs Changan).
@@ -21,7 +21,7 @@ Hors périmètre V1 : paiement en ligne, calendrier de disponibilités, espace c
 1. **Ne jamais inventer de données client** : prix, avis, notes Google, engagements, coordonnées, véhicules. Une valeur non confirmée reste vide (voir règle 10). Les visuels et textes repris de la maquette ont été demandés par Ellipse le 10/11/2026 et restent à valider par le client.
 2. Un véhicule de location sans `prix_jour` affiche « Tarif sur demande », un véhicule en vente sans `prix` « Prix sur demande ». Ne jamais promettre une disponibilité en temps réel.
 3. Seuls les véhicules `statut: publie` sont construits en production ; `brouillon` n'apparaît qu'en `npm run dev`.
-4. Accueil : 4 véhicules maximum, 2 en vente et 2 en location (bande défilante en CSS sur mobile). Héros : diaporama en CSS de 3 photos maximum (fondu + zoom lent), photos 2 et 3 chargées après l'affichage ; aucune bibliothèque de carrousel, pas de vidéo auto. Icônes : Tabler Icons (MIT) en SVG inline dans `Icone.astro`. Matière d'arrière-plan : grain et lignes en SVG inline (`--grain`, `--lignes`), jamais d'image de fond lourde. Seule police web : Poppins 600/700/800 auto-hébergée (`@fontsource/poppins`) pour les titres. Animations légères seulement (apparition au défilement, survol), toutes coupées par `prefers-reduced-motion`.
+4. Accueil : 4 véhicules maximum, 2 en vente et 2 en location (bande défilante en CSS sur mobile). Héros : diaporama en CSS de 3 photos maximum (fondu + zoom lent), photos 2 et 3 chargées après l'affichage ; aucune bibliothèque de carrousel, pas de vidéo auto. Icônes : Tabler Icons (MIT) en SVG inline dans `Icone.astro`. Matière d'arrière-plan : grain et lignes en SVG inline (`--grain`, `--lignes`), jamais d'image de fond lourde. Seule police web : Barlow Condensed 700/800 (titres, boutons, étiquettes ; h1 et h2 en capitales), fichiers woff2 réduits aux caractères FR/EN dans `src/assets/fonts/` (≈ 24 Ko), déclarés dans `global.css` ; texte courant en police système. Animations légères seulement (apparition au défilement, survol), toutes coupées par `prefers-reduced-motion`.
 5. Mobile d'abord : zones tactiles ≥ 44 px, aucun défilement horizontal à 360 px, WhatsApp visible sans masquer le contenu.
 6. Chaque lien WhatsApp passe par `waLink()` (`src/lib/site.ts`) et porte un attribut `data-wa="<source>"` pour la mesure.
 7. Images : toujours via `astro:assets` (`<Image>`), ratio 4:3 pour les véhicules, `loading="lazy"` hors premier écran.

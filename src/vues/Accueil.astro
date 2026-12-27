@@ -251,7 +251,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .hero__contenu > * { max-width: 580px; }
   .hero__surtitre { color: #ffb347; display: inline-flex; align-items: center; gap: 12px; }
   .hero__surtitre::after { content: ''; width: 40px; height: 2px; background: var(--orange); }
-  .hero h1 { color: #fff; font-size: clamp(2.2rem, 5.2vw, 3.7rem); max-width: 15ch; text-shadow: 0 2px 24px rgb(0 0 0 / .25); }
+  .hero h1 { color: #fff; font-size: clamp(2.9rem, 7vw, 5rem); max-width: 17ch; text-shadow: 0 2px 24px rgb(0 0 0 / .25); }
   .hero__accroche { font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 46ch; color: #e1e9f5; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .hero__atouts { display: flex; flex-wrap: wrap; gap: 14px 28px; list-style: none; padding: 22px 0 0; margin: 30px 0 0; border-top: 1px solid rgb(255 255 255 / .16); max-width: 640px !important; }
@@ -302,7 +302,7 @@ const jsonld = await entreprise(Astro.site, lang);
     .marques__liste a.phare { font-size: .96rem; }
   }
 
-  .btn--petit { min-height: 44px; padding: .45em 1.1em; font-size: .92rem; }
+  .btn--petit { min-height: 44px; padding: .45em 1.1em; font-size: 1rem; }
   .catalogue-zone { margin-top: clamp(40px, 6vw, 64px); }
   .section--serree { padding-block: clamp(48px, 6vw, 72px); }
   @media (max-width: 600px) {
@@ -322,7 +322,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .offre__num { position: absolute; right: 18px; top: 14px; font-family: var(--titre); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--fond-doux); }
   .offre__ico { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--marine), var(--marine-700)); color: #fff; margin-bottom: 18px; box-shadow: 0 10px 20px rgb(0 48 110 / .25); }
   .offre__ico :global(svg) { width: 26px; height: 26px; }
-  .offre h3 { font-size: 1.15rem; }
+  .offre h3 { font-size: 1.36rem; }
   .offre p { color: var(--texte-doux); font-size: .93rem; }
   .offre__lien { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--titre); font-weight: 600; font-size: .92rem; color: var(--marine); text-decoration: none; }
   .offre__lien :global(svg) { width: 18px; height: 18px; transition: transform .2s; }
@@ -343,7 +343,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .pole__tag { position: absolute; z-index: 1; left: 16px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--orange); color: #fff; font-family: var(--titre); font-weight: 700; font-size: .85rem; letter-spacing: .03em; text-transform: uppercase; }
   .pole__tag :global(svg) { width: 18px; height: 18px; }
   .pole__corps { display: flex; flex-direction: column; flex: 1; padding: clamp(20px, 3vw, 30px); }
-  .pole h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
+  .pole h3 { font-size: clamp(1.53rem, 2.4vw, 1.89rem); }
   .pole p { color: var(--texte-doux); }
   .pole ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
   .pole li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; color: var(--marine-900); }
@@ -358,7 +358,7 @@ const jsonld = await entreprise(Astro.site, lang);
   /* Sélection : 2 véhicules en vente + 2 en location */
   .selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .selection__tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--bord); }
-  .selection__tete h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 1.1rem; }
+  .selection__tete h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 1.3rem; }
   .selection__tete h3 :global(svg) { width: 22px; height: 22px; color: var(--orange-600); }
   .selection__tete a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: .9rem; color: var(--marine); text-decoration: none; }
   .selection__tete a :global(svg) { width: 18px; height: 18px; }
@@ -379,7 +379,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .atout:hover { border-color: #ffc580; box-shadow: var(--ombre); }
   .atout .pastille { width: 48px; height: 48px; border-radius: 12px; margin: 0; flex: none; }
   .atout .pastille :global(.ico) { width: 26px; height: 26px; }
-  .atout h3 { font-size: 1.05rem; margin-bottom: .2em; }
+  .atout h3 { font-size: 1.24rem; margin-bottom: .2em; }
   .atout p { margin: 0; font-size: .92rem; color: var(--texte-doux); }
   @media (max-width: 900px) {
     .grille--atouts { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -390,7 +390,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .appel-zone { padding-block: clamp(48px, 6vw, 80px); }
   .appel { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; overflow: hidden; border-radius: 24px; background: linear-gradient(120deg, var(--marine-900), var(--marine)); color: #fff; box-shadow: var(--ombre-forte); }
   .appel__texte { position: relative; z-index: 1; padding: clamp(28px, 4vw, 48px); }
-  .appel h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); max-width: 18ch; }
+  .appel h2 { color: #fff; font-size: clamp(1.9rem, 3.8vw, 2.6rem); max-width: 18ch; }
   .appel p { color: #d5e1f2; max-width: 46ch; }
   .appel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
   .appel__info { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none; }
