@@ -102,7 +102,7 @@ const en: Dico = {
       location: { titre: 'Rent', texte: 'SUVs, 4x4s and minibuses, with or without a driver', bouton: 'See cars for rent' },
       vente: { titre: 'Buy', texte: (n: number, m: number) => `${n} models, ${m} brands`, bouton: 'See cars for sale' },
     },
-    une: { surtitre: 'Featured', titre: 'Our vehicles of the moment', vente: 'For sale', location: 'For rent', tousVente: 'Full sales catalogue', tousLocation: 'Whole rental fleet', boutonLocation: (n: number) => `All ${n} cars for rent`, boutonVente: (n: number) => `All ${n} cars for sale` },
+    une: { surtitre: 'Featured', titre: 'Our vehicles of the moment', vente: 'For sale', location: 'For rent', tousVente: 'Full sales catalogue', tousLocation: 'Whole rental fleet', boutonLocation: (n: number) => `See all ${n} cars for rent`, boutonVente: (n: number) => `See all ${n} cars for sale` },
     offres: { surtitre: 'What we offer', titre: 'A solution for every journey', intro: 'Buy, rent for a day or a year, get driven: one team, one WhatsApp number.' },
     location: {
       surtitre: 'Car rental',
