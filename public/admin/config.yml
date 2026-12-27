@@ -116,6 +116,7 @@ collections:
           - { name: zones_en, label: Zones desservies en anglais, widget: string, required: false }
           - { name: horaires, label: Horaires, widget: string }
           - { name: horaires_en, label: Horaires en anglais, widget: string, required: false }
+          - { name: catalogue_pdf_2026, label: Catalogue de ventes 2026-2027 (PDF), widget: file, required: false, media_folder: /public/catalogue, public_folder: /catalogue, hint: 'Proposé en téléchargement à côté du catalogue 2024-2025. Vide = bouton masqué. Moins de 5 Mo.' }
           - { name: catalogue_pdf, label: Catalogue de ventes (PDF), widget: file, required: false, media_folder: /public/catalogue, public_folder: /catalogue, hint: 'Fichier PDF proposé en consultation et en téléchargement. Vide = encart masqué. Préférer un PDF de moins de 5 Mo.' }
           - { name: google_maps_url, label: Lien Google Maps (fiche de l'agence), widget: string, required: false, hint: "Bouton Partager de la fiche Google Maps de l'agence. Utilisé pour « Nous trouver sur Google Maps »." }
           - { name: google_verification, label: Code de vérification Google Search Console, widget: string, required: false, hint: "Search Console > Ajouter une propriété > Préfixe de l'URL > Balise HTML : coller uniquement la valeur de content=\"…\"." }

@@ -279,9 +279,10 @@ const en: Dico = {
     plus: {
       titre: 'Want to see every model in pictures?',
       surtitre: '2024-2025 and 2026-2027 models',
-      texte: 'Get the full catalogue on WhatsApp, with photos. The 2024-2025 catalogue is still available as a PDF.',
+      texte: 'Two ranges, two catalogues: download the one you want, or get them on WhatsApp.',
       bouton: 'Get the full catalogue',
       pdf: '2024-2025 catalogue (PDF)',
+      pdf2026: '2026-2027 catalogue (PDF)',
     },
   },
   ficheVente: {

@@ -275,9 +275,10 @@ const fr = {
     plus: {
       titre: 'Envie de voir tous les modèles en photo ?',
       surtitre: 'Modèles 2024-2025 et 2026-2027',
-      texte: 'Recevez le catalogue complet sur WhatsApp, avec les photos. Le catalogue 2024-2025 reste téléchargeable en PDF.',
+      texte: 'Deux gammes, deux catalogues : téléchargez celui qui vous intéresse, ou recevez-les sur WhatsApp.',
       bouton: 'Recevoir le catalogue complet',
       pdf: 'Catalogue 2024-2025 (PDF)',
+      pdf2026: 'Catalogue 2026-2027 (PDF)',
     },
   },
   ficheVente: {

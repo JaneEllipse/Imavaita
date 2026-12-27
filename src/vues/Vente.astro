@@ -63,6 +63,7 @@ const jsonld = [
   <EntetePage lang={lang} surtitre={d.catalogue.surtitre} titre={v.titre} intro={v.intro} image={banniere} cadrage="60% 55%" fil={[{ label: v.titre }]}>
     <div class="ep-actions">
       <a class="btn btn--wa" href={waLink(msg.catalogue)} target="_blank" rel="noopener" data-wa="vente-entete-catalogue"><IconeWhatsApp />{d.venteListe.plus.bouton}</a>
+      {site.catalogue_pdf_2026 && <a class="btn btn--clair" href={site.catalogue_pdf_2026} download data-pdf="telecharger-2026"><Icone nom="telechargement" />{d.venteListe.plus.pdf2026}</a>}
       {site.catalogue_pdf && <a class="btn btn--clair" href={site.catalogue_pdf} download data-pdf="telecharger"><Icone nom="telechargement" />{d.venteListe.plus.pdf}</a>}
     </div>
   </EntetePage>

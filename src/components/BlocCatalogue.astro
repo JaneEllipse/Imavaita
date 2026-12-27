@@ -27,9 +27,9 @@ const pdf = site.catalogue_pdf;
       <p>{plus.texte}</p>
       <div class="bc__actions">
         <a class="btn btn--wa" href={waLink(messages(lang).catalogue)} target="_blank" rel="noopener" data-wa="vente-catalogue"><IconeWhatsApp />{plus.bouton}</a>
+        {site.catalogue_pdf_2026 && <a class="btn btn--clair" href={site.catalogue_pdf_2026} download data-pdf="telecharger-2026"><Icone nom="telechargement" />{plus.pdf2026}</a>}
         {pdf && <a class="btn btn--clair" href={pdf} download data-pdf="telecharger"><Icone nom="telechargement" />{plus.pdf}</a>}
       </div>
-      {pdf && <p class="bc__poids"><Icone nom="document" />{d.catalogue.poids}</p>}
     </div>
   </div>
 )}
