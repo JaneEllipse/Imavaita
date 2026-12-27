@@ -9,6 +9,7 @@ galerie:
   - ../../assets/location/geely-starray-int-1.jpg
   - ../../assets/location/geely-starray-int-2.jpg
   - ../../assets/location/geely-starray-int-3.jpg
+transmission: Automatique
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: false

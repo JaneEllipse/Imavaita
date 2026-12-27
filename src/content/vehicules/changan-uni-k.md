@@ -9,6 +9,7 @@ galerie:
   - ../../assets/location/changan-uni-k-int-1.jpg
   - ../../assets/location/changan-uni-k-int-2.jpg
   - ../../assets/location/changan-uni-k-3.jpg
+transmission: Automatique
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: true

@@ -9,6 +9,7 @@ galerie:
   - ../../assets/location/toyota-fortuner-int-1.jpg
   - ../../assets/location/toyota-fortuner-int-2.jpg
   - ../../assets/location/toyota-fortuner-int-3.jpg
+transmission: Manuelle
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: false

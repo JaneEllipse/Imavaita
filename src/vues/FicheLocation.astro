@@ -21,13 +21,14 @@ const suivant = flotte[(flotte.findIndex((x) => x.id === vehicule.id) + 1) % flo
 const descriptionEn = lang === 'en' ? v.description_en?.trim() : '';
 const resume = v.resume ? trad(lang, v.resume, v.resume_en) : '';
 const categorie = d.carac.categorieLocation[v.categorie] ?? v.categorie;
-type Ico = 'personnes' | 'boite' | 'flocon' | 'carburant';
+// Ligne de caractéristiques (entre le tarif et le bouton WhatsApp) : seules les valeurs renseignées s'affichent.
+type Ico = 'personnes' | 'boite' | 'carburant' | 'jauge';
 const caracs = [
   v.places && { icone: 'personnes', val: d.carac.places(v.places) },
   v.transmission && { icone: 'boite', val: d.carac.boite[v.transmission] },
-  v.options.includes('Climatisation') && { icone: 'flocon', val: d.carac.options['Climatisation'] ?? 'Climatisation' },
   v.carburant && { icone: 'carburant', val: d.carac.energie[v.carburant] ?? v.carburant },
-].filter(Boolean).slice(0, 4) as { icone: Ico; val: string }[];
+  v.options.includes('Kilométrage illimité au Togo') && { icone: 'jauge', val: f.kmIllimite },
+].filter(Boolean) as { icone: Ico; val: string }[];
 const options = v.options.filter((o) => o !== 'Climatisation').map((o) => d.carac.options[o] ?? o);
 const tarifs = [[f.jour, v.prix_jour], [f.semaine, v.prix_semaine], [f.mois, v.prix_mois]].filter(([, p]) => p) as [string, number][];
 const images = [v.couverture, ...v.galerie].filter((i) => !!i) as NonNullable<typeof v.couverture>[];
@@ -103,13 +104,13 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
         <div class="fiche__entete">
           <span class="fiche__cat">{categorie}</span>
           <h1>{v.nom}</h1>
-          {caracs.length > 0 && <ul class="tuiles">{caracs.map((c) => <li><Icone nom={c.icone} />{c.val}</li>)}</ul>}
         </div>
 
         <aside class="resa" aria-label={d.bouton.reserver}>
           {tarifs.length > 0
             ? <ul class="tarifs">{tarifs.map(([l, p]) => <li><small>{l}</small><strong>{formatPrix(p, lang)}</strong></li>)}</ul>
             : <p class="tarif-devis">{`${d.location.tarif} `}<strong>{d.tarifSurDemande}</strong></p>}
+          {caracs.length > 0 && <ul class="caracs" aria-label={f.caracs}>{caracs.map((c) => <li><Icone nom={c.icone} />{c.val}</li>)}</ul>}
           <a class="btn btn--wa resa__btn" href={waLink(message)} target="_blank" rel="noopener" data-wa={`fiche:${vehicule.id}`} data-masque-bulle>
             <IconeWhatsApp />{d.bouton.reserver}
           </a>
@@ -192,9 +193,6 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
   /* En-tête de la fiche */
   .fiche__cat { display: inline-block; padding: 4px 12px; border-radius: 8px; background: var(--orange-50); color: var(--orange-texte); font-family: var(--titre); font-weight: 600; font-size: .85rem; }
   .fiche__entete h1 { font-size: clamp(2.12rem, 3.4vw, 2.83rem); margin: 10px 0 .3em; }
-  .tuiles { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
-  .tuiles li { display: grid; justify-items: center; gap: 6px; padding: 14px 8px; border: 1px solid var(--bord); border-radius: 14px; background: #fff; font-size: .88rem; font-weight: 600; color: var(--marine-900); text-align: center; }
-  .tuiles :global(svg) { width: 28px; height: 28px; color: var(--marine); }
 
   /* Réservation : tarif, caution, un seul bouton WhatsApp */
   .resa { position: sticky; top: 92px; display: grid; justify-items: start; gap: 16px; padding: 22px 24px 24px; border: 1px solid var(--bord); border-radius: 20px; background: #fff; box-shadow: var(--ombre-forte); }
@@ -205,6 +203,12 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
   .tarifs small { color: var(--texte-doux); font-size: .8rem; }
   .tarifs strong { font-family: var(--titre); color: var(--orange-texte); font-size: 1.15rem; }
   .resa__btn { width: 100%; min-height: 58px; font-size: 1.1rem; }
+  /* Caractéristiques sur une seule ligne, lisibles d'un coup d'œil */
+  .caracs { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px 14px; overflow: hidden; }
+  .caracs li { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: .92rem; font-weight: 600; color: var(--marine-900); white-space: nowrap; }
+  .caracs li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #c3ccd9; margin-right: 8px; }
+  .caracs :global(svg) { width: 20px; height: 20px; color: var(--orange-600); flex: none; }
+  @media (max-width: 400px) { .caracs { gap: 6px 10px; } .caracs li { font-size: .84rem; gap: 4px; } .caracs li + li::before { margin-right: 4px; } .caracs :global(svg) { width: 17px; height: 17px; } }
 
   .autre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; padding: 18px 24px; border: 1px solid var(--bord); border-radius: 16px; background: var(--fond-doux); }
   .autre__ico { display: grid; place-items: center; padding-right: 20px; border-right: 1px solid var(--bord); color: var(--orange-600); }
@@ -221,9 +225,7 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
     .fiche__entete { order: 2; grid-area: auto; }
     .resa { order: 3; grid-area: auto; position: static; }
     .apropos { order: 4; margin-top: 8px; }
-    .tuiles { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
-    .tuiles li { padding: 10px 4px; font-size: .8rem; overflow-wrap: anywhere; }
-    .resa { padding: 18px; }
+        .resa { padding: 18px; }
     .autre__ico { display: none; }
     .autre__btn { width: 100%; }
   }
