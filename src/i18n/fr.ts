@@ -23,6 +23,8 @@ const fr = {
     mentions: 'Mentions légales',
     confidentialite: 'Confidentialité',
     catalogue: 'Nos catalogues',
+    appeler: (n: string) => `Appeler le ${n}`,
+    mail: 'Nous écrire un e-mail',
   },
   carac: {
     energie: { Essence: 'Essence', Diesel: 'Diesel', Hybride: 'Hybride', 'Hybride rechargeable': 'Hybride rechargeable', 'Électrique': 'Électrique' } as Record<string, string>,

@@ -30,6 +30,8 @@ const alternates = route ? { fr: new URL(lien('fr', route, id), Astro.site).href
 const lienAutre = route ? lien(autre, route, id) : lien(autre, 'accueil');
 
 const nav = (['location', 'vente', 'services', 'apropos', 'contact'] as const).map((r) => ({ href: lien(lang, r), label: d.nav[r], court: d.navCourt[r] }));
+// Adresse courte du pied mobile : « Agoè Plateau, Lomé » (premier segment de l'adresse, sans « Carrefour »)
+const adresseCourte = [site.adresse?.split(',')[0].replace(/^Carrefour\s+/i, ''), site.ville].filter(Boolean).join(', ');
 const navPied = [{ href: lien(lang, 'accueil'), label: d.accueil }, ...nav];
 const actif = (href: string) => chemin.startsWith(href);
 const msg = messages(lang);
@@ -108,11 +110,14 @@ const horaires = infos(lang).horaires;
         </div>
         <div>
           <p class="pied__titre">{d.pied.contact}</p>
+          <div class="pied__coord">
           <ul class="pied__liens pied__contact">
             <li><a href={waLink(msg.general)} target="_blank" rel="noopener" data-wa="pied"><IconeWhatsApp />{site.whatsapp ? `+${site.whatsapp.replace(/^228(\d{2})(\d{2})(\d{2})(\d{2})$/, '228 $1 $2 $3 $4')}` : d.pied.ecrire}</a></li>
             {site.telephone && <li><a href={`tel:${site.telephone.replace(/\s/g, '')}`}><Icone nom="telephone" />{site.telephone}</a></li>}
             {site.telephone_2 && <li><a href={`tel:${site.telephone_2.replace(/\s/g, '')}`}><Icone nom="telephone" />{site.telephone_2}</a></li>}
             {site.email && <li><a href={`mailto:${site.email}`}><Icone nom="mail" />{site.email}</a></li>}
+          </ul>
+          <ul class="pied__liens pied__contact pied__infos">
             {site.facebook && <li><a href={site.facebook} target="_blank" rel="noopener"><Icone nom="facebook" />Facebook</a></li>}
             {horaires && <li class="pied__horaires"><Horaires lang={lang} /></li>}
             <li class="pied__adresse">
@@ -120,6 +125,26 @@ const horaires = infos(lang).horaires;
               <span>{adresseComplete}{carte.lien && <a href={carte.lien} target="_blank" rel="noopener" class="pied__maps">{d.pied.maps}</a>}</span>
             </li>
           </ul>
+          </div>
+        </div>
+      </div>
+      <div class="conteneur pied__mobile">
+        <div class="pm__haut">
+          <Image src={logo} alt={site.nom} width={120} densities={[1, 2]} />
+          <ul class="pm__icones">
+            <li><a href={waLink(msg.general)} target="_blank" rel="noopener" data-wa="pied-mobile" aria-label={d.pied.ecrire} class="pm__wa"><IconeWhatsApp /></a></li>
+            {site.telephone && <li><a href={`tel:${site.telephone.replace(/\s/g, '')}`} aria-label={d.pied.appeler(site.telephone)}><Icone nom="telephone" /></a></li>}
+            {site.email && <li><a href={`mailto:${site.email}`} aria-label={d.pied.mail}><Icone nom="mail" /></a></li>}
+            {site.facebook && <li><a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icone nom="facebook" /></a></li>}
+          </ul>
+        </div>
+        <div class="pm__liens">
+          {catalogueActuel && <a href={lien(lang, 'catalogues')}><Icone nom="document" />{d.pied.catalogue}</a>}
+          <a href={lienAutre} hreflang={autre} lang={autre}><Icone nom="globe" />{d.autreLangue.label}</a>
+        </div>
+        <div class="pm__infos">
+          {horaires && <Horaires lang={lang} />}
+          {carte.lien && <a href={carte.lien} target="_blank" rel="noopener" class="pm__maps"><Icone nom="carte" />{adresseCourte}</a>}
         </div>
       </div>
       <div class="conteneur pied__legal">
@@ -208,6 +233,8 @@ const horaires = infos(lang).horaires;
       .pied__marque p { margin-top: 16px; max-width: 34ch; }
       .pied__titre { font-family: var(--titre); font-weight: 600; color: #fff; margin-bottom: 12px; }
       .pied__liens { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .pied__coord { display: grid; gap: 10px; }
+      .pied__mobile { display: none; }
       .pied__contact > li > a, .pied__contact > li > span { display: inline-flex; align-items: center; gap: 10px; }
       .pied__adresse { display: flex; gap: 10px; align-items: flex-start; }
       .pied__adresse > span { display: grid !important; gap: 2px; }
@@ -218,15 +245,30 @@ const horaires = infos(lang).horaires;
       .pied__legal { display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid rgb(255 255 255 / .12); margin-top: 40px; padding-top: 20px; font-size: .9rem; }
       /* Mobile : liens du pied à 44 px de haut (doigt), navigation sur deux colonnes, texte de marque masqué */
       @media (max-width: 800px) {
-        .pied { padding-top: 44px; }
+        /* Pied mobile compact : logo + icônes de contact, deux liens, horaires et plan, mentions sur une ligne */
+        .pied { padding: 28px 0 16px; }
+        .pied__grille { display: none; }
+        .pied__mobile { display: grid; gap: 14px; }
+        .pm__haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .pm__haut :global(img) { width: 104px; height: auto; border: 1px solid rgb(255 255 255 / .25); }
+        .pm__icones { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        .pm__icones a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .18); }
+        .pm__icones :global(svg) { width: 20px; height: 20px; color: var(--orange); }
+        .pm__icones .pm__wa :global(svg) { color: #fff; }
+        .pm__icones .pm__wa { background: var(--wa, #25d366); border-color: transparent; }
+        .pm__liens { display: flex; flex-wrap: wrap; gap: 0 20px; border-top: 1px solid rgb(255 255 255 / .12); padding-top: 4px; }
+        .pm__liens a, .pm__maps { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .92rem; }
+        .pm__liens :global(svg), .pm__maps :global(svg) { width: 18px; height: 18px; color: var(--orange); flex: none; }
+        .pm__infos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; font-size: .88rem; }
+        .pm__maps { color: var(--orange) !important; font-weight: 600; }
         .pied__grille { gap: 28px; }
         .pied__marque p { display: none; }
         .pied__liens { gap: 0; }
         .pied__liens a, .pied__legal a { min-height: 44px; }
         .pied__liens:not(.pied__contact) { grid-template-columns: 1fr 1fr; column-gap: 16px; }
         .pied__horaires { padding-block: 8px; }
-        .pied__legal { margin-top: 24px; gap: 0 22px; align-items: center; }
-        .pied__legal a { display: inline-flex; align-items: center; }
+        .pied__legal { margin-top: 10px; padding-top: 4px; padding-right: 76px; gap: 0 18px; align-items: center; font-size: .78rem; }
+        .pied__legal > span { flex-basis: 100%; padding-top: 8px; opacity: .8; }
       }
     </style>
   </body>
