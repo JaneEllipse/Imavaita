@@ -15,6 +15,6 @@ a_la_une: true
 ordre: 20
 resume: "Grand SUV spacieux, idéal pour les familles, les délégations et les longs trajets."
 resume_en: "Large, spacious SUV, ideal for families, delegations and long journeys."
-description_en: "The Changan CS95 is a large SUV from our rental fleet. Available with or without a driver, on request."
+description_en: "A big SUV that keeps everyone comfortable: the Changan CS95 is made for families, delegations and long journeys. With or without a driver, delivered free in Greater Lomé."
 ---
-Le Changan CS95 est un grand SUV de notre flotte de location. Disponible avec ou sans chauffeur, sur demande.
+Un grand SUV qui met tout le monde à l'aise : le Changan CS95 est taillé pour les familles, les délégations et les longs trajets. Avec ou sans chauffeur, livré gratuitement dans le Grand Lomé.

@@ -13,8 +13,8 @@ options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison grat
 statut: publie
 a_la_une: false
 ordre: 45
-resume: "SUV moderne et confortable, pour vos déplacements en ville comme sur la route."
-resume_en: "Modern, comfortable SUV, for city driving and road trips."
-description_en: "The Geely Starray is part of our rental fleet in Lomé. Send us your dates and route: we will confirm availability and the rate."
+resume: "SUV moderne et confortable, du quotidien aux longues distances."
+resume_en: "Modern, comfortable SUV, from everyday driving to long distances."
+description_en: "Modern and comfortable, the Geely Starray makes every trip a pleasure, from everyday driving to long distances. Send us your dates and we confirm availability and the rate."
 ---
-Le Geely Starray fait partie de notre flotte de location à Lomé. Indiquez-nous vos dates et votre itinéraire : nous vous confirmons la disponibilité et le tarif.
+Moderne et confortable, le Geely Starray rend chaque trajet agréable, du quotidien aux longues distances. Envoyez-nous vos dates, on vous confirme la disponibilité et le tarif.

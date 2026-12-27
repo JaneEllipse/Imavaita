@@ -13,8 +13,8 @@ options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison grat
 statut: publie
 a_la_une: false
 ordre: 55
-resume: "Pick-up 4x4 double cabine, pour les chantiers, les missions et les routes de l'intérieur."
-resume_en: "Double-cab 4x4 pick-up, for work sites, missions and up-country roads."
-description_en: "The Changan Hunter Plus pick-up is available for rent in Lomé, with or without a driver. Send us your dates and route."
+resume: "Pick-up 4x4 double cabine, pour les chantiers, les missions et les routes plus exigeantes."
+resume_en: "Double-cab 4x4 pick-up, for work sites, missions and more demanding roads."
+description_en: "Work sites, missions, tough roads: the Changan Hunter Plus double-cab pick-up keeps up. With or without a driver, just tell us your dates and route."
 ---
-Le pick-up Changan Hunter Plus est disponible à la location à Lomé, avec ou sans chauffeur. Écrivez-nous vos dates et votre itinéraire.
+Chantiers, missions, routes exigeantes : le pick-up Changan Hunter Plus double cabine suit le rythme. Avec ou sans chauffeur, dites-nous vos dates et votre itinéraire.
