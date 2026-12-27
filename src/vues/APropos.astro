@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Icone from '../components/Icone.astro';
+import Horaires from '../components/Horaires.astro';
 import photo from '../assets/pages/a-propos.jpg';
-import { site, filAriane, adresseComplete, infos } from '../lib/site';
+import { site, filAriane, adresseComplete } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien, trad } from '../i18n';
 
@@ -25,7 +26,8 @@ const iconesActivites: NomIcone[] = ['etiquette', 'cle', 'avion'];
         <p>{a.p2}</p>
         <h2>{a.activites}</h2>
         <ul class="activites">{a.listeActivites.map((x, i) => <li><Icone nom={iconesActivites[i]} />{x}</li>)}</ul>
-        <p class="adresse"><Icone nom="carte" /><span>{adresseComplete}{infos(lang).horaires && <><br />{infos(lang).horaires}</>}</span></p>
+        <p class="adresse"><Icone nom="carte" /><span>{adresseComplete}</span></p>
+        <Horaires lang={lang} />
         <p><BoutonWhatsApp lang={lang} source="a-propos" /></p>
       </div>
       <div class="grille engagements">

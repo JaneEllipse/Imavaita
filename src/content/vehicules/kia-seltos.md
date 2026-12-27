@@ -15,6 +15,6 @@ a_la_une: true
 ordre: 40
 resume: "SUV compact et pratique, à l'aise sur tous vos trajets."
 resume_en: "Compact, practical SUV, at ease on every journey."
-description_en: "Compact, nimble and practical, the Kia Seltos takes you anywhere with ease. Send us your dates and we confirm availability and the rate."
+description_en: "Compact, nimble and practical, the Kia Seltos takes you anywhere with ease."
 ---
-Compact, maniable et pratique, le Kia Seltos vous emmène partout avec aisance. Envoyez-nous vos dates, on vous confirme la disponibilité et le tarif.
+Compact, maniable et pratique, le Kia Seltos vous emmène partout avec aisance.

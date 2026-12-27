@@ -1,0 +1,23 @@
+---
+import Icone from './Icone.astro';
+import { catalogueActuel, catalogueAncien } from '../lib/site';
+import { type Lang, t } from '../i18n';
+
+/** Catalogue du moment en téléchargement direct (gros bouton), ancien catalogue en petit lien. Rien si aucun PDF. */
+interface Props { lang?: Lang; source: string }
+const { lang = 'fr', source } = Astro.props;
+const c = t(lang).venteListe.plus;
+---
+{catalogueActuel && (
+  <div class="lc">
+    <a class="btn btn--orange" href={catalogueActuel} download data-pdf={`${source}:actuel`}><Icone nom="telechargement" />{catalogueAncien ? c.pdf2026 : c.pdfSeul}</a>
+    {catalogueAncien && <a class="lc__ancien" href={catalogueAncien} download data-pdf={`${source}:ancien`}>{c.ancien}</a>}
+  </div>
+)}
+
+<style>
+  .lc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; }
+  .lc__ancien { display: inline-flex; align-items: center; min-height: 44px; color: #c9d6ea; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+  .lc__ancien:hover { color: #fff; }
+  @media (max-width: 600px) { .lc .btn { width: 100%; } }
+</style>

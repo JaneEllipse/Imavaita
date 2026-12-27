@@ -5,7 +5,7 @@ import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Icone from '../components/Icone.astro';
 import banniere from '../assets/pages/location-banniere.jpg';
-import { site, getVehicules, filAriane, messages, infos } from '../lib/site';
+import { getVehicules, filAriane, messages, infos } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien } from '../i18n';
 
@@ -56,7 +56,7 @@ const points: [NomIcone, string][] = d.accueil_.location.points.map((p, i) => [(
         <div><h2>{l.aide.titre}</h2><p>{l.aide.texte}</p></div>
         <BoutonWhatsApp lang={lang} libelle={l.aide.bouton} source="catalogue-aide" message={messages(lang).besoin} />
       </div>
-      <p class="zones"><Icone nom="carte" />{infos(lang).zones}{site.horaires && <> · {infos(lang).horaires}</>}</p>
+      <p class="zones"><Icone nom="carte" />{infos(lang).zones}</p>
     </div>
   </section>
 </Base>
