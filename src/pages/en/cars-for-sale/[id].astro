@@ -1,0 +1,11 @@
+---
+import FicheVente from '../../../vues/FicheVente.astro';
+import { getVente, type VehiculeVente } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const liste = await getVente();
+  return liste.map((v) => ({ params: { id: v.id }, props: { vehicule: v, liste } }));
+}
+const { vehicule, liste } = Astro.props as { vehicule: VehiculeVente; liste: VehiculeVente[] };
+---
+<FicheVente lang="en" vehicule={vehicule} liste={liste} />

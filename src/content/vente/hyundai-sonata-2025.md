@@ -1,7 +1,9 @@
 ---
 nom: "Hyundai Sonata"
 marque: Hyundai
-annee: '2025'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: Berline
 energie: Essence
 moteur: "2.5T"

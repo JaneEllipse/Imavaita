@@ -6,6 +6,9 @@ categorie: SUV / 4x4
 couverture: ../../assets/location/kia-carens.jpg
 galerie:
   - ../../assets/location/kia-carens-2.jpg
+  - ../../assets/location/kia-carens-int-1.jpg
+  - ../../assets/location/kia-carens-int-2.jpg
+  - ../../assets/location/kia-carens-int-3.jpg
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: false

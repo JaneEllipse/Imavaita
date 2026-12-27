@@ -1,0 +1,152 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import Icone from '../components/Icone.astro';
+import PastillesGamme from '../components/PastillesGamme.astro';
+import LigneVente from '../components/LigneVente.astro';
+import { site, formatPrix, waLink, messages, nomVente, filAriane, type VehiculeVente } from '../lib/site';
+import { type Lang, t, lien, trad } from '../i18n';
+
+/**
+ * Page d'un modèle du catalogue de vente : photo(s), caractéristiques du catalogue client,
+ * demande de prix sur WhatsApp (message prérempli avec le modèle) et autres modèles de la marque.
+ */
+interface Props { lang: Lang; vehicule: VehiculeVente; liste: VehiculeVente[] }
+const { lang, vehicule, liste } = Astro.props;
+const d = t(lang);
+const f = d.ficheVente;
+const v = vehicule.data;
+const nom = nomVente(vehicule);
+const msg = messages(lang);
+const categorie = d.carac.categorieVente[v.categorie] ?? v.categorie;
+const note = v.note ? trad(lang, v.note, v.note_en) : '';
+const images = [v.photo, ...v.galerie].filter((i) => !!i) as NonNullable<typeof v.photo>[];
+const lignes = ([
+  ['annee', v.annee],
+  ['energie', v.energie && d.carac.energie[v.energie]],
+  ['moteur', v.moteur],
+  ['puissance', v.puissance && d.carac.ch(v.puissance)],
+  ['boite', v.boite && d.carac.boite[v.boite]],
+  ['consommation', v.consommation],
+] as const).filter(([, val]) => !!val) as [keyof typeof f.libelles, string][];
+const autres = liste.filter((x) => x.data.marque === v.marque && x.id !== vehicule.id).slice(0, 5);
+
+const url = new URL(lien(lang, 'vente', vehicule.id), Astro.site).href;
+const photos = await Promise.all(images.map(async (img) => new URL((await getImage({ src: img, format: 'jpg' })).src, Astro.site).href));
+const jsonld = [
+  filAriane(Astro.site, [{ nom: d.vente.titre, chemin: lien(lang, 'vente') }, { nom, chemin: lien(lang, 'vente', vehicule.id) }], lang),
+  {
+    '@context': 'https://schema.org', '@type': 'Car', name: nom, url,
+    brand: { '@type': 'Brand', name: v.marque },
+    ...(photos.length ? { image: photos } : {}),
+    ...(v.boite ? { vehicleTransmission: v.boite } : {}),
+    ...(v.energie ? { fuelType: v.energie } : {}),
+    offers: { '@type': 'Offer', url, availability: 'https://schema.org/InStoreOnly', ...(v.prix ? { price: v.prix, priceCurrency: 'XOF' } : {}), offeredBy: { '@id': new URL('/#agence', Astro.site).href } },
+  },
+];
+---
+<Base lang={lang} route="vente" id={vehicule.id} titre={nom} titreSeo={f.titreSeo(nom, site.ville)} description={f.description(nom, site.ville)} image={v.photo} noindex={v.statut !== 'publie'} jsonld={jsonld}>
+  <section class="section fv-section section--pierre">
+    <div class="conteneur">
+      <nav class="fil" aria-label={d.fiche.filAriane}>
+        <a href={lien(lang, 'accueil')}><Icone nom="maison" />{d.accueil}</a><span aria-hidden="true">›</span>
+        <a href={lien(lang, 'vente')}>{d.vente.titre}</a><span aria-hidden="true">›</span>
+        <span aria-current="page">{nom}</span>
+      </nav>
+
+      <div class="fv">
+        <div class="fv__photos">
+          <div class="fv__principale">
+            {images.length > 0
+              ? <Image src={images[0]} alt={f.alt(nom)} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 620px" quality={72} loading="eager" fetchpriority="high" />
+              : <div class="fv__vide"><Icone nom="voiture" /><span>{f.sansPhoto}</span></div>}
+            {v.gammes.length > 0 && <div class="fv__annee"><PastillesGamme lang={lang} gammes={v.gammes} variante="photo" /></div>}
+          </div>
+          {images.length > 1 && (
+            <div class="fv__galerie">
+              {images.slice(1).map((img, i) => <Image src={img} alt={f.photo(nom, i + 2)} widths={[320, 480]} sizes="(max-width: 900px) 48vw, 300px" quality={68} loading="lazy" />)}
+            </div>
+          )}
+          {images.length > 0 && <p class="fv__mention"><Icone nom="badge" />{d.vente.mentionPhotos}</p>}
+        </div>
+
+        <div class="fv__infos">
+          <span class="fv__cat"><span class="type-offre type-offre--vente"><Icone nom="etiquette" />{d.typeOffre.vente}</span>{categorie}</span>
+          <p class="fv__marque">{v.marque}</p>
+          <h1>{v.nom}</h1>
+          {(lignes.length > 0 || v.gammes.length > 0) && (
+            <dl class="fv__caracs" aria-label={f.caracs}>
+              {v.gammes.length > 0 && <div class="fv__gammes"><dt>{v.gammes.length > 1 ? f.gammes : f.gamme}</dt><dd>{v.gammes.join(' · ')}</dd></div>}
+              {lignes.map(([cle, val]) => <div><dt>{f.libelles[cle]}</dt><dd>{val}</dd></div>)}
+            </dl>
+          )}
+          {note && <p class="fv__note">{note}</p>}
+
+          <div class="fv__offre">
+            <p class="fv__prix"><small>{f.prix}</small><strong>{v.prix ? formatPrix(v.prix, lang) : d.prixSurDemande}</strong></p>
+            <a class="btn btn--wa fv__btn" href={waLink(msg.prixVente(nom))} target="_blank" rel="noopener" data-wa={`fiche-vente:${vehicule.id}`} data-masque-bulle>
+              <IconeWhatsApp />{d.bouton.demanderPrix}
+            </a>
+            <p class="fv__reponse">{f.reponse}</p>
+            <a class="fv__catalogue" href={waLink(msg.catalogue)} target="_blank" rel="noopener" data-wa={`fiche-vente-catalogue:${vehicule.id}`}><Icone nom="document" />{d.venteListe.plus.bouton}</a>
+          </div>
+        </div>
+      </div>
+
+      {autres.length > 0 && (
+        <div class="fv__autres">
+          <h2>{f.autres(v.marque)}</h2>
+          <ul>{autres.map((x) => <li><LigneVente lang={lang} vehicule={x} /></li>)}</ul>
+        </div>
+      )}
+      <p class="fv__retour"><a href={lien(lang, 'vente')}><Icone nom="fleche" />{f.retour}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fv-section { padding-top: 24px; }
+  .fil { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 18px; font-size: .88rem; color: var(--texte-doux); }
+  .fil a { display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; min-height: 32px; }
+  .fil a:hover { color: var(--marine); }
+  .fil :global(svg) { width: 16px; height: 16px; }
+  .fil [aria-current] { color: var(--marine-900); font-weight: 600; }
+  .fv { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (max-width: 900px) { .fv { grid-template-columns: minmax(0, 1fr); } }
+  .fv__principale { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #f6f8fb, #e9eef5); box-shadow: var(--ombre); }
+  .fv__principale :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .fv__vide { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; color: #b8c3d3; }
+  .fv__vide span { font-family: var(--titre); font-weight: 600; font-size: 1rem; color: var(--texte-doux); }
+  .fv__vide :global(svg) { width: 96px; height: 96px; }
+  .fv__annee { position: absolute; left: 14px; top: 14px; right: 14px; }
+  .fv__galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; margin-top: 10px; }
+  .fv__galerie :global(img) { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 12px; }
+  .fv__mention { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: .8rem; color: var(--texte-doux); }
+  .fv__mention :global(svg) { width: 16px; height: 16px; flex: none; }
+  .fv__cat { display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; font-weight: 600; color: var(--texte-doux); }
+  .fv__marque { margin: 14px 0 0; font-family: var(--titre); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-texte); }
+  .fv h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 2px 0 18px; }
+  .fv__caracs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 0 0 14px; }
+  .fv__caracs div { padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--bord); }
+  .fv__caracs dt { font-size: .74rem; color: var(--texte-doux); }
+  .fv__caracs dd { margin: 2px 0 0; font-weight: 700; color: var(--marine-900); }
+  .fv__caracs .fv__gammes { grid-column: span 2; }
+  @media (max-width: 360px) { .fv__caracs .fv__gammes { grid-column: auto; } }
+  .fv__note { color: var(--texte-doux); font-size: .92rem; }
+  .fv__offre { display: grid; gap: 12px; margin-top: 18px; padding: 20px; border-radius: 18px; background: #fff; border: 1px solid var(--bord); box-shadow: var(--ombre); }
+  .fv__prix { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--orange-50); }
+  .fv__prix small { color: var(--texte-doux); }
+  .fv__prix strong { font-family: var(--titre); color: var(--orange-texte); font-size: 1.2rem; }
+  .fv__btn { width: 100%; min-height: 52px; font-size: 1rem; }
+  .fv__reponse { margin: 0; font-size: .84rem; color: var(--texte-doux); text-align: center; }
+  .fv__catalogue { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--marine); }
+  .fv__catalogue :global(svg) { width: 18px; height: 18px; }
+  .fv__autres { margin-top: 48px; }
+  .fv__autres h2 { font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin-bottom: 14px; }
+  .fv__autres ul { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--bord); border-radius: 18px; overflow: hidden; }
+  .fv__autres li + li { border-top: 1px solid var(--bord); }
+  .fv__retour { margin: 24px 0 0; }
+  .fv__retour a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--marine); }
+  .fv__retour :global(svg) { width: 18px; height: 18px; transform: scaleX(-1); }
+</style>

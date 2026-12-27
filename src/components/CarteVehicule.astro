@@ -6,7 +6,7 @@ import { type Lang, t, lien, trad } from '../i18n';
 import Icone from './Icone.astro';
 import IconeWhatsApp from './IconeWhatsApp.astro';
 
-/** `ligne` : carte horizontale du catalogue (image à gauche sur grand écran). */
+/** `ligne` : carte du catalogue (compacte, photo à gauche, sur mobile ; photo au-dessus du texte sur grand écran pour qu'on ne l'associe pas à la carte voisine). */
 interface Props { lang?: Lang; vehicule: Vehicule; prioritaire?: boolean; ligne?: boolean }
 const { lang = 'fr', vehicule, prioritaire = false, ligne = false } = Astro.props;
 const v = vehicule.data;
@@ -18,7 +18,7 @@ const resume = v.resume ? trad(lang, v.resume, v.resume_en) : '';
 <article class:list={['cv', { 'cv--ligne': ligne }]}>
   <a href={href} class="cv__media" tabindex="-1" aria-hidden="true">
     {v.couverture
-      ? <Image src={v.couverture} alt="" widths={[320, 480, 640]} sizes={ligne ? '(max-width: 700px) 100vw, 300px' : '(max-width: 900px) 72vw, 280px'} quality={65} loading={prioritaire ? 'eager' : 'lazy'} />
+      ? <Image src={v.couverture} alt="" widths={[320, 480, 640]} sizes={ligne ? '(max-width: 699px) 40vw, 400px' : '(max-width: 900px) 72vw, 280px'} quality={65} loading={prioritaire ? 'eager' : 'lazy'} />
       : <div class="cv__vide"><Icone nom="voiture" /></div>}
     {(v.statut === 'brouillon' || v.nouveau || ligne) && (
       <span class="cv__badges">
@@ -87,13 +87,5 @@ const resume = v.resume ? trad(lang, v.resume, v.resume_en) : '';
     .cv--ligne .cv__voir { min-height: 44px; padding: .4em .8em; font-size: .96rem; }
     .cv--ligne .cv__voir { white-space: nowrap; }
     .cv--ligne .cv__voir :global(svg) { display: none; }
-  }
-  /* Catalogue : carte horizontale sur grand écran */
-  @media (min-width: 700px) {
-    .cv--ligne { flex-direction: row; }
-    .cv--ligne .cv__media { flex: 0 0 46%; aspect-ratio: 4 / 3; align-self: stretch; height: auto; }
-    .cv--ligne .cv__corps { padding: 20px 22px; }
-    .cv--ligne h3 { font-size: 1.53rem; }
-    .cv--ligne .cv__prix strong { font-size: 1.2rem; }
   }
 </style>

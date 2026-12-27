@@ -17,7 +17,7 @@ const vehicules = defineCollection({
       transmission: z.enum(['Manuelle', 'Automatique']).optional(),
       carburant: z.enum(['Essence', 'Diesel', 'Hybride', 'Électrique']).optional(),
       couverture: image().optional(),
-      galerie: z.array(image()).max(3).default([]),
+      galerie: z.array(image()).max(4).default([]),
       // Tarifs en FCFA. Vide = « Sur devis ». N'afficher que des prix validés par IMAVAITA.
       prix_jour: z.number().positive().optional(),
       prix_semaine: z.number().positive().optional(),
@@ -35,8 +35,8 @@ const vehicules = defineCollection({
 });
 
 /**
- * Véhicule du catalogue de vente (catalogue PDF 2024-2025). Pas de fiche détaillée :
- * chaque carte mène à une demande de prix sur WhatsApp. Formulaire « Véhicules en vente »
+ * Véhicule du catalogue de vente (catalogues client 2024-2025 et 2026-2027). Chaque modèle a sa page
+ * (/vente/<id>/) avec la demande de prix sur WhatsApp. Formulaire « Véhicules en vente »
  * de l'admin (public/admin/config.yml) : garder les deux alignés.
  */
 const vente = defineCollection({
@@ -45,7 +45,10 @@ const vente = defineCollection({
     z.object({
       nom: z.string(),
       marque: z.string(),
+      // Année donnée par le client quand elle est précise (ex. 2022, 2017-2025). Ne jamais fusionner les deux gammes ici.
       annee: z.string().optional(),
+      // Catalogues client où figure le modèle : chaque gamme est affichée séparément.
+      gammes: z.array(z.enum(['2024-2025', '2026-2027'])).default([]),
       categorie: z.enum(['SUV', 'Berline', 'Pick-up', 'Poids lourd', 'Autre']),
       energie: z.enum(['Essence', 'Diesel', 'Hybride', 'Hybride rechargeable', 'Électrique']).optional(),
       moteur: z.string().optional(),
@@ -55,6 +58,8 @@ const vente = defineCollection({
       note: z.string().optional(),
       note_en: z.string().optional(),
       photo: image().optional(),
+      // Photos supplémentaires affichées sur la page du modèle seulement (pas sur le catalogue), pour rester léger.
+      galerie: z.array(image()).max(4).default([]),
       // Prix en FCFA. Vide = « Prix sur demande ». N'afficher que des prix validés par IMAVAITA.
       prix: z.number().positive().optional(),
       statut: z.enum(['brouillon', 'publie', 'masque']).default('brouillon'),
