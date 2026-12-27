@@ -1,7 +1,7 @@
 ---
 nom: "Hyundai ix35"
 marque: Hyundai
-annee: '2026-2027'
+annee: '2024-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0L"

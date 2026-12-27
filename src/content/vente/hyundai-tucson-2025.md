@@ -1,7 +1,7 @@
 ---
 nom: "Hyundai Tucson"
 marque: Hyundai
-annee: '2026-2027'
+annee: '2025-2027'
 categorie: SUV
 energie: Essence
 moteur: "1.5L"

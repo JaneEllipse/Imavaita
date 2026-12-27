@@ -48,7 +48,7 @@ const jsonld = [
       return {
         '@type': 'ListItem', position: i + 1,
         item: {
-          '@type': 'Car', name: nomVente(x), url: new URL(`${chemin}#${x.id}`, Astro.site).href,
+          '@type': 'Car', name: nomVente(x), url: new URL(lien(lang, "vente", x.id), Astro.site).href,
           brand: { '@type': 'Brand', name: x.data.marque },
           ...(p ? { vehicleModelDate: String(p[1]) } : {}),
           ...(image ? { image } : {}),

@@ -35,8 +35,8 @@ const vehicules = defineCollection({
 });
 
 /**
- * Véhicule du catalogue de vente (catalogue PDF 2024-2025). Pas de fiche détaillée :
- * chaque carte mène à une demande de prix sur WhatsApp. Formulaire « Véhicules en vente »
+ * Véhicule du catalogue de vente (catalogue client 2026-2027). Chaque modèle a sa page
+ * (/vente/<id>/) avec la demande de prix sur WhatsApp. Formulaire « Véhicules en vente »
  * de l'admin (public/admin/config.yml) : garder les deux alignés.
  */
 const vente = defineCollection({
@@ -55,6 +55,8 @@ const vente = defineCollection({
       note: z.string().optional(),
       note_en: z.string().optional(),
       photo: image().optional(),
+      // Photos supplémentaires affichées sur la page du modèle seulement (pas sur le catalogue), pour rester léger.
+      galerie: z.array(image()).max(4).default([]),
       // Prix en FCFA. Vide = « Prix sur demande ». N'afficher que des prix validés par IMAVAITA.
       prix: z.number().positive().optional(),
       statut: z.enum(['brouillon', 'publie', 'masque']).default('brouillon'),

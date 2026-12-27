@@ -1,7 +1,7 @@
 ---
 nom: "Changan UNI-K"
 marque: Changan
-annee: '2026-2027'
+annee: '2025-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0L Turbo"

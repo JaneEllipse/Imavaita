@@ -52,6 +52,7 @@ collections:
       - { name: note, label: Autre caractéristique, widget: string, required: false, hint: 'Ex. capacité de charge. Affichée après la consommation.' }
       - { name: note_en, label: Autre caractéristique (anglais), widget: string, required: false }
       - { name: photo, label: Photo, widget: image, required: false, hint: 'Format paysage, de préférence.' }
+      - { name: galerie, label: Photos supplémentaires (4 max), widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image }, hint: 'Affichées seulement sur la page du modèle (intérieur, arrière…).' }
       - { name: prix, label: Prix (FCFA), widget: number, value_type: int, required: false, hint: 'Laisser vide pour afficher « Prix sur demande ».' }
       - { name: a_la_une, label: À la une (accueil), widget: boolean, default: false, hint: "L'accueil affiche 4 véhicules maximum." }
       - { name: ordre, label: Ordre d'affichage, widget: number, value_type: int, default: 100, hint: 'Plus petit = affiché en premier.' }

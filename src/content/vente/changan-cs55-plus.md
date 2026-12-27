@@ -1,6 +1,7 @@
 ---
 nom: "Changan CS55 PLUS"
 marque: Changan
+annee: '2025'
 categorie: SUV
 energie: Essence
 moteur: "1.5L Turbo"

@@ -1,7 +1,7 @@
 ---
 nom: "Changan Hunter Plus"
 marque: Changan
-annee: '2027'
+annee: '2025-2027'
 categorie: Pick-up
 energie: Essence
 moteur: "1.5L Turbo"

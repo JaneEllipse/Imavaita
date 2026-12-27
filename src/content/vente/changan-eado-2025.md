@@ -1,7 +1,7 @@
 ---
 nom: "Changan EADO"
 marque: Changan
-annee: '2026-2027'
+annee: '2025-2027'
 categorie: Berline
 energie: Essence
 moteur: "1.5L Turbo"

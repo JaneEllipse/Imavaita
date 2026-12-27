@@ -1,7 +1,7 @@
 ---
 nom: "Ford Ranger"
 marque: Ford
-annee: '2026-2027'
+annee: '2025-2027'
 categorie: Pick-up
 energie: Diesel
 moteur: "3.0T"
