@@ -5,6 +5,7 @@ import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Icone from '../components/Icone.astro';
 import PastillesGamme from '../components/PastillesGamme.astro';
 import LigneVente from '../components/LigneVente.astro';
+import HautFiche from '../components/HautFiche.astro';
 import { site, formatPrix, waLink, messages, nomVente, filAriane, catalogueActuel, type VehiculeVente } from '../lib/site';
 import { type Lang, t, lien, trad } from '../i18n';
 
@@ -18,6 +19,9 @@ const d = t(lang);
 const f = d.ficheVente;
 const v = vehicule.data;
 const nom = nomVente(vehicule);
+// Véhicule suivant : même ordre que la page Vente (modèles photographiés d'abord), en boucle.
+const ordre = [...liste].sort((a, b) => Number(!a.data.photo) - Number(!b.data.photo));
+const suivant = ordre[(ordre.findIndex((x) => x.id === vehicule.id) + 1) % ordre.length];
 const msg = messages(lang);
 const categorie = d.carac.categorieVente[v.categorie] ?? v.categorie;
 const note = v.note ? trad(lang, v.note, v.note_en) : '';
@@ -49,11 +53,13 @@ const jsonld = [
 <Base lang={lang} route="vente" id={vehicule.id} titre={nom} titreSeo={f.titreSeo(nom, site.ville)} description={f.description(nom, site.ville)} image={v.photo} noindex={v.statut !== 'publie'} jsonld={jsonld}>
   <section class="section fv-section section--pierre">
     <div class="conteneur">
+      <HautFiche lang={lang} href={lien(lang, 'vente', suivant.id)} nom={nomVente(suivant)}>
       <nav class="fil" aria-label={d.fiche.filAriane}>
-        <a href={lien(lang, 'accueil')}><Icone nom="maison" />{d.accueil}</a><span aria-hidden="true">›</span>
-        <a href={lien(lang, 'vente')}>{d.vente.titre}</a><span aria-hidden="true">›</span>
-        <span aria-current="page">{nom}</span>
-      </nav>
+          <a href={lien(lang, 'accueil')}><Icone nom="maison" />{d.accueil}</a><span aria-hidden="true">›</span>
+          <a href={lien(lang, 'vente')}>{d.vente.titre}</a><span aria-hidden="true">›</span>
+          <span aria-current="page">{nom}</span>
+        </nav>
+      </HautFiche>
 
       <div class="fv">
         <div class="fv__photos">
@@ -107,7 +113,7 @@ const jsonld = [
 <style>
   .fv-section { padding-top: 24px; }
   .fil { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 18px; font-size: .88rem; color: var(--texte-doux); }
-  .fil a { display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; min-height: 32px; }
+  .fil a { display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; min-height: 44px; }
   .fil a:hover { color: var(--marine); }
   .fil :global(svg) { width: 16px; height: 16px; }
   .fil [aria-current] { color: var(--marine-900); font-weight: 600; }

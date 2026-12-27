@@ -265,6 +265,7 @@ const en: Dico = {
     marques: 'Brands',
   },
   caution: { titre: 'Deposit required' },
+  suivant: { label: 'Next vehicle', aria: (nom: string) => `Next vehicle: ${nom}` },
   catalogues: {
     titre: 'Our catalogues',
     titreSeo: 'IMAVAITA sales catalogues (PDF): 2026-2027 and 2024-2025 models',

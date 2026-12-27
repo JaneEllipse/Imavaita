@@ -5,7 +5,8 @@ import Base from '../layouts/Base.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Icone from '../components/Icone.astro';
 import BadgeCaution from '../components/BadgeCaution.astro';
-import { site, formatPrix, waLink, filAriane, type Vehicule } from '../lib/site';
+import HautFiche from '../components/HautFiche.astro';
+import { site, formatPrix, waLink, filAriane, getVehicules, type Vehicule } from '../lib/site';
 import { type Lang, t, lien, trad } from '../i18n';
 
 interface Props { lang: Lang; vehicule: Vehicule }
@@ -14,6 +15,9 @@ const d = t(lang);
 const f = d.fiche;
 const v = vehicule.data;
 const { Content } = await render(vehicule);
+// Véhicule suivant : même ordre que la page Location, en boucle.
+const flotte = await getVehicules();
+const suivant = flotte[(flotte.findIndex((x) => x.id === vehicule.id) + 1) % flotte.length];
 const descriptionEn = lang === 'en' ? v.description_en?.trim() : '';
 const resume = v.resume ? trad(lang, v.resume, v.resume_en) : '';
 const categorie = d.carac.categorieLocation[v.categorie] ?? v.categorie;
@@ -57,11 +61,13 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
 <Base lang={lang} route="location" id={vehicule.id} titre={v.nom} titreSeo={f.titreSeo(v.nom, site.ville)} description={description} image={v.couverture} noindex={v.statut !== 'publie'} vehicule={v.nom} jsonld={jsonld}>
   <section class="section fiche-section section--pierre">
     <div class="conteneur">
+      <HautFiche lang={lang} href={lien(lang, 'location', suivant.id)} nom={suivant.data.nom}>
       <nav class="fil" aria-label={f.filAriane}>
-        <a href={lien(lang, 'accueil')}><Icone nom="maison" />{d.accueil}</a><span aria-hidden="true">›</span>
-        <a href={lien(lang, 'location')}>{d.location.titre}</a><span aria-hidden="true">›</span>
-        <span aria-current="page">{v.nom}</span>
-      </nav>
+          <a href={lien(lang, 'accueil')}><Icone nom="maison" />{d.accueil}</a><span aria-hidden="true">›</span>
+          <a href={lien(lang, 'location')}>{d.location.titre}</a><span aria-hidden="true">›</span>
+          <span aria-current="page">{v.nom}</span>
+        </nav>
+      </HautFiche>
       <div class="fiche">
         <div class="fiche__gauche">
           <div class="galerie" data-galerie>

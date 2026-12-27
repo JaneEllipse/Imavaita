@@ -260,6 +260,7 @@ const fr = {
     marques: 'Marques',
   },
   caution: { titre: 'Caution demandée' },
+  suivant: { label: 'Véhicule suivant', aria: (nom: string) => `Véhicule suivant : ${nom}` },
   catalogues: {
     titre: 'Nos catalogues',
     titreSeo: 'Catalogues de vente IMAVAITA en PDF : modèles 2026-2027 et 2024-2025',

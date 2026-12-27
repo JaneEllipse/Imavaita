@@ -1,0 +1,31 @@
+---
+import Icone from './Icone.astro';
+import { type Lang, t } from '../i18n';
+
+/**
+ * Ligne du haut d'une fiche : fil d'Ariane (slot) à gauche, bouton « Véhicule suivant » en haut à droite.
+ * Le suivant reste dans le même catalogue (location ou vente) et boucle sur le premier.
+ */
+interface Props { lang: Lang; href: string; nom: string }
+const { lang, href, nom } = Astro.props;
+const s = t(lang).suivant;
+---
+<div class="hf">
+  <slot />
+  <a class="hf__suivant" href={href} rel="next" aria-label={s.aria(nom)} title={nom}>{s.label}<Icone nom="fleche" /></a>
+</div>
+
+<style>
+  .hf { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+  .hf > :global(nav) { flex: 1 1 auto; min-width: 0; margin-bottom: 0 !important; }
+  .hf__suivant { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 0 16px 0 18px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; color: var(--marine-900); font-family: var(--titre); font-weight: 700; font-size: .95rem; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 1px 2px rgb(0 27 64 / .06); transition: border-color .2s, color .2s; }
+  .hf__suivant :global(svg) { width: 18px; height: 18px; transition: transform .2s; }
+  .hf__suivant:hover { border-color: var(--orange); color: var(--orange-texte); }
+  .hf__suivant:hover :global(svg) { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .hf__suivant:hover :global(svg) { transform: none; } }
+  /* Mobile : le fil se réduit au lien du catalogue pour laisser le bouton sur la même ligne */
+  @media (max-width: 600px) {
+    .hf > :global(nav > :nth-child(-n+2)), .hf > :global(nav > :nth-last-child(-n+2)) { display: none !important; }
+    .hf__suivant { padding: 0 12px 0 14px; font-size: .88rem; }
+  }
+</style>
