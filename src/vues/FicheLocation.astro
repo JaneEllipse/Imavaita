@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Icone from '../components/Icone.astro';
 import BadgeCaution from '../components/BadgeCaution.astro';
-import { site, formatPrix, waLink, numeroWa, filAriane, type Vehicule } from '../lib/site';
+import { site, formatPrix, waLink, filAriane, type Vehicule } from '../lib/site';
 import { type Lang, t, lien, trad } from '../i18n';
 
 interface Props { lang: Lang; vehicule: Vehicule }
@@ -17,13 +17,12 @@ const { Content } = await render(vehicule);
 const descriptionEn = lang === 'en' ? v.description_en?.trim() : '';
 const resume = v.resume ? trad(lang, v.resume, v.resume_en) : '';
 const categorie = d.carac.categorieLocation[v.categorie] ?? v.categorie;
-type Ico = 'personnes' | 'boite' | 'flocon' | 'carburant' | 'volant';
+type Ico = 'personnes' | 'boite' | 'flocon' | 'carburant';
 const caracs = [
   v.places && { icone: 'personnes', val: d.carac.places(v.places) },
   v.transmission && { icone: 'boite', val: d.carac.boite[v.transmission] },
   v.options.includes('Climatisation') && { icone: 'flocon', val: d.carac.options['Climatisation'] ?? 'Climatisation' },
   v.carburant && { icone: 'carburant', val: d.carac.energie[v.carburant] ?? v.carburant },
-  (v.marque || v.modele) && { icone: 'volant', val: [v.marque, v.modele].filter(Boolean).join(' ') },
 ].filter(Boolean).slice(0, 4) as { icone: Ico; val: string }[];
 const options = v.options.filter((o) => o !== 'Climatisation').map((o) => d.carac.options[o] ?? o);
 const tarifs = [[f.jour, v.prix_jour], [f.semaine, v.prix_semaine], [f.mois, v.prix_mois]].filter(([, p]) => p) as [string, number][];
@@ -51,9 +50,8 @@ const jsonld = [
   },
 ];
 
-// Message prérempli (sans JavaScript) ; le script ci-dessous le complète avec les champs saisis.
-const gabarit = d.wa.reservation(site.nom, v.nom);
-const message = gabarit.replace('{debut}', d.wa.dateVide).replace('{fin}', d.wa.dateVide).replace('{lieu}', site.ville).replace('{chauffeur}', d.wa.aPreciser);
+// Un seul bouton : WhatsApp s'ouvre avec le message prérempli, le client complète dates et lieu.
+const message = d.wa.reservation(site.nom, v.nom);
 const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJour(formatPrix(v.prix_jour, lang)) + '.' : `${d.location.tarif} ${d.tarifSurDemande}.`, site.ville);
 ---
 <Base lang={lang} route="location" id={vehicule.id} titre={v.nom} titreSeo={f.titreSeo(v.nom, site.ville)} description={description} image={v.couverture} noindex={v.statut !== 'publie'} vehicule={v.nom} jsonld={jsonld}>
@@ -103,41 +101,14 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
           {caracs.length > 0 && <ul class="tuiles">{caracs.map((c) => <li><Icone nom={c.icone} />{c.val}</li>)}</ul>}
         </div>
 
-        <aside class="resa" aria-labelledby="resa-titre">
-          <div class="resa__tete">
-            <Icone nom="calendrier" />
-            <h2 id="resa-titre">{f.reserver}</h2>
-          </div>
-          <div class="resa__corps">
-            {tarifs.length > 0
-              ? <ul class="tarifs">{tarifs.map(([l, p]) => <li><small>{l}</small><strong>{formatPrix(p, lang)}</strong></li>)}</ul>
-              : <p class="tarif-devis">{`${d.location.tarif} `}<strong>{d.tarifSurDemande}</strong></p>}
-            <div class="resa__caution"><BadgeCaution lang={lang} /></div>
-            <form class="resa__form" data-numero={numeroWa} data-gabarit={gabarit} data-locale={d.locale} data-vide={d.wa.dateVide} data-preciser={d.wa.aPreciser}>
-              <div class="resa__dates">
-                <label>{f.debut}<input type="date" name="debut" /></label>
-                <label>{f.fin}<input type="date" name="fin" /></label>
-              </div>
-              <label>{f.lieu}
-                <span class="champ-ico"><Icone nom="carte" /><input type="text" name="lieu" value={site.ville} autocomplete="off" /></span>
-              </label>
-              <fieldset>
-                <legend>{f.chauffeur}</legend>
-                <div class="choix">
-                  <label><input type="radio" name="chauffeur" value={d.wa.oui} /><span>{f.oui}</span></label>
-                  <label><input type="radio" name="chauffeur" value={d.wa.non} /><span>{f.non}</span></label>
-                </div>
-              </fieldset>
-              <a class="btn btn--wa resa__btn" href={waLink(message)} target="_blank" rel="noopener" data-wa={`fiche:${vehicule.id}`} data-masque-bulle>
-                <IconeWhatsApp />{d.bouton.reserver}
-              </a>
-              <div class="apercu">
-                <IconeWhatsApp />
-                <p><strong>{f.apercu}</strong> <span data-apercu>« {message} »</span></p>
-              </div>
-              <p class="note">{f.note}</p>
-            </form>
-          </div>
+        <aside class="resa" aria-label={d.bouton.reserver}>
+          {tarifs.length > 0
+            ? <ul class="tarifs">{tarifs.map(([l, p]) => <li><small>{l}</small><strong>{formatPrix(p, lang)}</strong></li>)}</ul>
+            : <p class="tarif-devis">{`${d.location.tarif} `}<strong>{d.tarifSurDemande}</strong></p>}
+          <BadgeCaution lang={lang} />
+          <a class="btn btn--wa resa__btn" href={waLink(message)} target="_blank" rel="noopener" data-wa={`fiche:${vehicule.id}`} data-masque-bulle>
+            <IconeWhatsApp />{d.bouton.reserver}
+          </a>
         </aside>
       </div>
 
@@ -168,26 +139,6 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
     }, { passive: true });
   });
 
-  // Réservation : complète le message WhatsApp et son aperçu avec les champs saisis (gabarit dans la langue de la page).
-  document.querySelectorAll<HTMLFormElement>('form.resa__form').forEach((form) => {
-    const lien = form.querySelector<HTMLAnchorElement>('.resa__btn')!;
-    const apercu = form.querySelector<HTMLElement>('[data-apercu]')!;
-    const { gabarit = '', locale, vide = '', preciser = '', numero } = form.dataset;
-    const date = (j: string) => (j ? new Date(j + 'T00:00').toLocaleDateString(locale) : vide);
-    const maj = () => {
-      const f = new FormData(form);
-      const msg = gabarit
-        .replace('{debut}', date(String(f.get('debut') ?? '')))
-        .replace('{fin}', date(String(f.get('fin') ?? '')))
-        .replace('{lieu}', String(f.get('lieu') ?? '').trim() || '…')
-        .replace('{chauffeur}', String(f.get('chauffeur') ?? preciser));
-      lien.href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
-      apercu.textContent = `« ${msg} »`;
-    };
-    form.addEventListener('input', maj);
-    form.addEventListener('change', maj);
-    form.addEventListener('submit', (e) => e.preventDefault());
-  });
 </script>
 
 <style>
@@ -198,7 +149,7 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
   .fil :global(svg) { width: 16px; height: 16px; }
   .fil [aria-current] { color: var(--marine-900); font-weight: 600; }
 
-  .fiche { display: grid; gap: 20px 44px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'gauche entete' 'gauche resa'; align-items: start; }
+  .fiche { display: grid; gap: 20px 44px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'gauche entete' 'gauche resa'; grid-template-rows: auto 1fr; align-items: start; }
   .fiche__gauche { grid-area: gauche; }
   .fiche__entete { grid-area: entete; }
   .resa { grid-area: resa; }
@@ -241,43 +192,15 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
   .tuiles li { display: grid; justify-items: center; gap: 6px; padding: 14px 8px; border: 1px solid var(--bord); border-radius: 14px; background: #fff; font-size: .88rem; font-weight: 600; color: var(--marine-900); text-align: center; }
   .tuiles :global(svg) { width: 28px; height: 28px; color: var(--marine); }
 
-  /* Carte de réservation */
-  .resa { position: sticky; top: 92px; border: 1px solid var(--bord); border-radius: 20px; background: #fff; box-shadow: var(--ombre-forte); overflow: hidden; }
-  .resa__tete { display: flex; align-items: center; gap: 12px; padding: 18px 24px; background: var(--fond-doux); border-bottom: 1px solid var(--bord); }
-  .resa__tete :global(svg) { width: 30px; height: 30px; color: var(--marine); }
-  .resa__tete h2 { margin: 0; font-size: 1.53rem; }
-  .resa__corps { padding: 20px 24px 24px; }
-  .resa__caution { margin: 0 0 18px; }
-  .tarif-devis { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--orange-50); color: var(--texte-doux); }
+  /* Réservation : tarif, caution, un seul bouton WhatsApp */
+  .resa { position: sticky; top: 92px; display: grid; justify-items: start; gap: 16px; padding: 22px 24px 24px; border: 1px solid var(--bord); border-radius: 20px; background: #fff; box-shadow: var(--ombre-forte); }
+  .tarif-devis { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--orange-50); color: var(--texte-doux); width: 100%; }
   .tarif-devis strong { font-family: var(--titre); color: var(--orange-texte); font-size: 1.2rem; }
-  .tarifs { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+  .tarifs { list-style: none; padding: 0; margin: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
   .tarifs li { display: grid; padding: 10px 14px; border-radius: 12px; background: var(--orange-50); }
   .tarifs small { color: var(--texte-doux); font-size: .8rem; }
   .tarifs strong { font-family: var(--titre); color: var(--orange-texte); font-size: 1.15rem; }
-  .resa__form { display: grid; gap: 14px; }
-  .resa__form label, .resa__form legend { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--marine-900); }
-  .resa__form input[type='date'], .resa__form input[type='text'] { min-height: 48px; padding: 8px 14px; border: 1px solid var(--bord); border-radius: 10px; font: inherit; font-weight: 400; color: var(--texte); background: #fff; width: 100%; min-width: 0; transition: border-color .15s, box-shadow .15s; }
-  .resa__form input:focus { border-color: var(--marine); outline: none; box-shadow: 0 0 0 3px rgb(0 48 110 / .12); }
-  .resa__dates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-  .champ-ico { position: relative; display: block; }
-  .champ-ico :global(svg) { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; color: var(--texte-doux); pointer-events: none; }
-  .champ-ico input { padding-left: 40px !important; }
-  .resa__form fieldset { border: 0; padding: 0; margin: 0; }
-  .resa__form legend { margin-bottom: 6px; }
-  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .choix label { display: block; }
-  .choix input { position: absolute; opacity: 0; pointer-events: none; }
-  .choix span { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--bord); border-radius: 10px; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s; }
-  .choix span::before { content: ''; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #b8c3d3; flex: none; transition: border .15s, background .15s; }
-  .choix input:checked + span { border-color: var(--orange); background: var(--orange-50); }
-  .choix input:checked + span::before { border: 5px solid var(--orange); background: #fff; }
-  .choix input:focus-visible + span { outline: 3px solid var(--marine); outline-offset: 2px; }
-  .resa__btn { width: 100%; min-height: 54px; font-size: 1.05rem; margin-top: 4px; }
-  .apercu { display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--bord); border-radius: 12px; background: var(--fond-doux); }
-  .apercu > :global(svg) { width: 22px; height: 22px; color: var(--wa-600); flex: none; margin-top: 2px; }
-  .apercu p { margin: 0; font-size: .85rem; line-height: 1.5; color: var(--texte-doux); white-space: pre-line; }
-  .apercu strong { color: var(--marine-900); }
-  .note { font-size: .8rem; color: var(--texte-doux); margin: 0; }
+  .resa__btn { width: 100%; min-height: 58px; font-size: 1.1rem; }
 
   .autre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; padding: 18px 24px; border: 1px solid var(--bord); border-radius: 16px; background: var(--fond-doux); }
   .autre__ico { display: grid; place-items: center; padding-right: 20px; border-right: 1px solid var(--bord); color: var(--orange-600); }
@@ -296,7 +219,7 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
     .apropos { order: 4; margin-top: 8px; }
     .tuiles { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
     .tuiles li { padding: 10px 4px; font-size: .8rem; overflow-wrap: anywhere; }
-    .resa__tete, .resa__corps { padding-inline: 18px; }
+    .resa { padding: 18px; }
     .autre__ico { display: none; }
     .autre__btn { width: 100%; }
   }

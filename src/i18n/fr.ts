@@ -46,12 +46,8 @@ const fr = {
     longueDuree: (nom: string) => `Bonjour ${nom}, je souhaite un devis de location longue durée pour mon organisation.\nNombre de véhicules : …\nDurée du contrat : 12 / 24 / 36 mois\nAvec chauffeur : oui / non`,
     transfert: (nom: string) => `Bonjour ${nom}, je souhaite réserver un transfert.\nType : aéroport / VIP / groupe\nDate : …\nNombre de passagers : …`,
     besoin: (nom: string) => `Bonjour ${nom}, je cherche un véhicule pour :\nNombre de passagers : …\nDates : du … au …\nUsage : …`,
-    /** Gabarit de la fiche location : {debut} {fin} {lieu} {chauffeur} sont remplacés par le formulaire. */
-    reservation: (nom: string, v: string) => `Bonjour ${nom}, je souhaite réserver le véhicule « ${v} » du {debut} au {fin}.\nLieu de prise en charge : {lieu}\nAvec chauffeur : {chauffeur}`,
-    dateVide: 'JJ/MM/AAAA',
-    aPreciser: 'à préciser',
-    oui: 'oui',
-    non: 'non',
+    /** Message prérempli du bouton « Réserver sur WhatsApp » de la fiche location : le client complète dans WhatsApp. */
+    reservation: (nom: string, v: string) => `Bonjour ${nom}, je souhaite réserver le véhicule « ${v} ».\nDates : du … au …\nLieu de prise en charge : …\nAvec chauffeur : oui / non`,
   },
   bouton: {
     whatsapp: 'Écrire sur WhatsApp',
@@ -87,7 +83,7 @@ const fr = {
     description: (marques: string) => `Voiture à louer ou à acheter à Lomé : ${marques}. Location avec ou sans chauffeur, livraison offerte dans le Grand Lomé, prix sur WhatsApp.`,
     surtitre: 'Vente · Location',
     h1: 'Achetez ou louez votre voiture à Lomé',
-    actions: { vente: 'Véhicules en vente', location: 'Véhicules en location' },
+    actions: { vente: 'Acheter une voiture', location: 'Louer une voiture' },
     atouts: [
       ['Vente', 'catalogues 2024-2025 et 2026-2027'],
       ['Location', 'avec ou sans chauffeur'],
@@ -96,12 +92,12 @@ const fr = {
     legendes: ['Chery Tiggo 8 Pro · en vente', 'Intérieur Changan UNI-K', 'Notre flotte de location'],
     marquesTitre: 'Les marques de notre catalogue',
     vente: { surtitre: 'Catalogue de ventes', titre: 'Véhicules en vente', tous: (n: number) => `Voir les ${n} modèles` },
-    poles: {
-      surtitre: 'Nos deux métiers', titre: 'Acheter ou louer : à vous de choisir',
-      vente: { titre: 'Acheter un véhicule', texte: (n: number, m: number) => `${n} modèles, ${m} marques : SUV, berlines, pick-up et poids lourds. Un message suffit pour avoir le prix.`, points: ['Catalogues 2024-2025 et 2026-2027, en ligne et en PDF', 'Changan, Chery, Jetour, Toyota, Kia, Hyundai…', 'Prix et disponibilité sur WhatsApp'] },
-      location: { titre: 'Louer un véhicule', texte: 'Un SUV pour le week-end, un 4x4 pour la mission, un minibus pour le groupe : pour quelques jours ou plusieurs mois, avec ou sans chauffeur.', points: ['Livraison gratuite dans le Grand Lomé', 'Kilométrage illimité au Togo', 'Courte et longue durée'] },
+    portes: {
+      titre: 'Louer ou acheter ?',
+      location: { titre: 'Louer', texte: 'SUV, 4x4 et minibus, avec ou sans chauffeur', bouton: 'Voir les voitures à louer' },
+      vente: { titre: 'Acheter', texte: (n: number, m: number) => `${n} modèles, ${m} marques`, bouton: 'Voir les voitures en vente' },
     },
-    une: { surtitre: 'À la une', titre: 'Nos véhicules du moment', vente: 'En vente', location: 'En location', tousVente: 'Tout le catalogue de vente', tousLocation: 'Toute la flotte de location' },
+    une: { surtitre: 'À la une', titre: 'Nos véhicules du moment', vente: 'En vente', location: 'En location', tousVente: 'Tout le catalogue de vente', tousLocation: 'Toute la flotte de location', boutonLocation: (n: number) => `Voir les ${n} voitures à louer`, boutonVente: (n: number) => `Voir les ${n} voitures en vente` },
     offres: { surtitre: 'Nos offres', titre: 'Une solution pour chaque trajet', intro: 'Acheter, louer un jour ou un an, se faire conduire : une seule équipe, un seul numéro WhatsApp.' },
     location: {
       surtitre: 'Location de véhicules',
@@ -146,7 +142,7 @@ const fr = {
     titre: 'Location de véhicules',
     titreSeo: 'Location de voiture à Lomé, avec ou sans chauffeur',
     description: (cats: string) => `Voiture à louer à Lomé et dans tout le Togo : ${cats}. Avec ou sans chauffeur, livraison gratuite dans le Grand Lomé, kilométrage illimité.`,
-    intro: 'Choisissez, envoyez vos dates sur WhatsApp : on confirme et on vous livre gratuitement dans le Grand Lomé.',
+    intro: 'Livraison gratuite dans le Grand Lomé.',
     filtres: 'Filtrer par catégorie',
     marque: 'Marque',
     effacer: 'Effacer les filtres',
@@ -169,11 +165,7 @@ const fr = {
     suiv: 'Photo suivante',
     voirPhoto: (i: number) => `Voir la photo ${i}`,
     apropos: 'À propos de ce véhicule',
-    reserver: 'Réserver ce véhicule',
     jour: 'Jour', semaine: 'Semaine', mois: 'Mois',
-    debut: 'Date de début', fin: 'Date de fin', lieu: 'Lieu de prise en charge', chauffeur: 'Avec chauffeur ?', oui: 'Oui', non: 'Non',
-    apercu: 'Message qui sera envoyé :',
-    note: "Vous relisez le message dans WhatsApp avant de l'envoyer. Notre équipe vous confirme la disponibilité et le tarif. Rien n'est enregistré sur ce site.",
     autre: { titre: "Besoin d'un autre véhicule ?", texte: 'Découvrez toute notre flotte de location.', bouton: 'Voir tous nos véhicules' },
     filAriane: 'Fil d’Ariane',
   },
@@ -268,7 +260,7 @@ const fr = {
     autres: 'Nos autres marques',
     marques: 'Marques',
   },
-  caution: { titre: 'Caution demandée', texte: 'Restituée au retour du véhicule' },
+  caution: { titre: 'Caution demandée' },
   venteListe: {
     titre: 'Tous les autres modèles',
     texte: 'Touchez un modèle pour voir sa fiche, ou demandez directement le prix sur WhatsApp.',

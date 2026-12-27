@@ -6,13 +6,12 @@ import CarteVehicule from '../components/CarteVehicule.astro';
 import BlocCatalogue from '../components/BlocCatalogue.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import Icone from '../components/Icone.astro';
-import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import slideVente from '../assets/accueil/tiggo-8-pro.jpg';
 import slideInterieur from '../assets/accueil/interieur-uni-k.jpg';
 import slideFlotte from '../assets/accueil/flotte-alignee.jpg';
 import photoLocation from '../assets/accueil/flotte-imavaita.jpg';
 import photoAppel from '../assets/location/changan-hunter-plus-2.jpg';
-import { site, waLink, getVente, getVehicules, marquesVente, slugMarque, MARQUES_PHARES, adresseComplete, entreprise, messages, infos } from '../lib/site';
+import { site, getVente, getVehicules, marquesVente, slugMarque, MARQUES_PHARES, adresseComplete, entreprise, infos } from '../lib/site';
 import type { NomIcone } from '../lib/icones';
 import { type Lang, t, lien, trad } from '../i18n';
 
@@ -20,7 +19,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const a = d.accueil_;
-const msg = messages(lang);
 const info = infos(lang);
 
 const vente = await getVente();
@@ -36,7 +34,7 @@ const marquesBandeau = (() => {
 const aLaUne = <T extends { data: { a_la_une: boolean } }>(l: T[]) => [...l].sort((x, y) => Number(y.data.a_la_une) - Number(x.data.a_la_une));
 const uneVente = aLaUne(vente).slice(0, location.length ? 2 : 4);
 const uneLocation = aLaUne(location).slice(0, 4 - uneVente.length);
-const p = a.poles;
+const p = a.portes;
 
 // Diaporama du héros (3 photos maximum) : la première s'affiche tout de suite, les suivantes après le chargement.
 const diapos = [
@@ -83,47 +81,35 @@ const jsonld = await entreprise(Astro.site, lang);
     <div class="hero__points" aria-hidden="true">{diapos.map(() => <span></span>)}</div>
   </section>
 
+  <section class="portes-zone" aria-label={p.titre}>
+    <div class="conteneur portes">
+      <a href={lien(lang, 'location')} class="porte revele">
+        <Image src={photoLocation} alt="" widths={[480, 760]} sizes="(max-width: 760px) 100vw, 600px" quality={62} loading="lazy" />
+        <span class="porte__corps">
+          <span class="porte__ico"><Icone nom="cle" /></span>
+          <strong class="porte__titre">{p.location.titre}</strong>
+          <span class="porte__texte">{p.location.texte}</span>
+          <span class="porte__btn">{p.location.bouton}<Icone nom="fleche" /></span>
+        </span>
+      </a>
+      <a href={lien(lang, 'vente')} class="porte porte--vente revele" style="transition-delay:90ms">
+        <Image src={slideVente} alt="" widths={[480, 760]} sizes="(max-width: 760px) 100vw, 600px" quality={62} loading="lazy" />
+        <span class="porte__corps">
+          <span class="porte__ico"><Icone nom="etiquette" /></span>
+          <strong class="porte__titre">{p.vente.titre}</strong>
+          <span class="porte__texte">{p.vente.texte(vente.length, marques.length)}</span>
+          <span class="porte__btn">{p.vente.bouton}<Icone nom="fleche" /></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <div class="marques" aria-label={a.marquesTitre}>
     <div class="conteneur marques__barre">
       <p class="marques__titre">{a.marquesTitre}</p>
       <ul class="marques__liste">{marquesBandeau.map((m) => <li><a href={lien(lang, 'marque', slugMarque(m))} class:list={[MARQUES_PHARES.includes(m) && 'phare']}>{m}</a></li>)}</ul>
     </div>
   </div>
-
-  <section class="section section--pierre">
-    <div class="conteneur">
-      <div class="revele titre-section--centre poles__tete">
-        <span class="surtitre">{p.surtitre}</span>
-        <h2 class="titre-section titre-section--centre">{p.titre}</h2>
-      </div>
-      <div class="poles">
-        <article class="pole revele">
-          <a href={lien(lang, 'location')} class="pole__photo" aria-label={d.bouton.voirLocation}><Image src={photoLocation} alt="" widths={[480, 760]} sizes="(max-width: 900px) 100vw, 560px" quality={62} loading="lazy" /><span class="pole__tag"><Icone nom="cle" />{a.une.location}</span></a>
-          <div class="pole__corps">
-            <h3>{p.location.titre}</h3>
-            <p>{p.location.texte}</p>
-            <ul>{p.location.points.map((x) => <li><Icone nom="check" />{x}</li>)}</ul>
-            <div class="pole__actions">
-              <a href={lien(lang, 'location')} class="btn btn--marine">{d.bouton.voirLocation}<Icone nom="fleche" /></a>
-              <a href={waLink(msg.location)} class="pole__wa" target="_blank" rel="noopener" data-wa="accueil:location"><IconeWhatsApp />{d.bouton.reserver}</a>
-            </div>
-          </div>
-        </article>
-        <article class="pole revele" style="transition-delay:90ms">
-          <a href={lien(lang, 'vente')} class="pole__photo" aria-label={d.bouton.voirVente}><Image src={slideVente} alt="" widths={[480, 760]} sizes="(max-width: 900px) 100vw, 560px" quality={62} loading="lazy" /><span class="pole__tag"><Icone nom="etiquette" />{a.une.vente}</span></a>
-          <div class="pole__corps">
-            <h3>{p.vente.titre}</h3>
-            <p>{p.vente.texte(vente.length, marques.length)}</p>
-            <ul>{p.vente.points.map((x) => <li><Icone nom="check" />{x}</li>)}</ul>
-            <div class="pole__actions">
-              <a href={lien(lang, 'vente')} class="btn btn--marine">{d.bouton.voirVente}<Icone nom="fleche" /></a>
-              <a href={waLink(msg.achat)} class="pole__wa" target="_blank" rel="noopener" data-wa="accueil:achat"><IconeWhatsApp />{d.bouton.demanderPrix}</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section class="section section--serree">
     <div class="conteneur">
@@ -134,14 +120,16 @@ const jsonld = await entreprise(Astro.site, lang);
       <div class="selection">
         {uneLocation.length > 0 && (
           <div class="selection__groupe">
-            <div class="selection__tete"><h3><Icone nom="cle" />{a.une.location}</h3><a href={lien(lang, 'location')}>{a.une.tousLocation}<Icone nom="fleche" /></a></div>
+            <div class="selection__tete"><h3><Icone nom="cle" />{a.une.location}</h3></div>
             <div class="grille--vehicules">{uneLocation.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVehicule lang={lang} vehicule={v} /></div>)}</div>
+            <a href={lien(lang, 'location')} class="btn btn--marine selection__btn"><Icone nom="cle" />{a.une.boutonLocation(location.length)}<Icone nom="fleche" /></a>
           </div>
         )}
         {uneVente.length > 0 && (
           <div class="selection__groupe">
-            <div class="selection__tete"><h3><Icone nom="etiquette" />{a.une.vente}</h3><a href={lien(lang, 'vente')}>{a.vente.tous(vente.length)}<Icone nom="fleche" /></a></div>
+            <div class="selection__tete"><h3><Icone nom="etiquette" />{a.une.vente}</h3></div>
             <div class="grille--vehicules">{uneVente.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVente lang={lang} vehicule={v} sizes="(max-width: 900px) 72vw, 280px" /></div>)}</div>
+            <a href={lien(lang, 'vente')} class="btn btn--marine selection__btn"><Icone nom="etiquette" />{a.une.boutonVente(vente.length)}<Icone nom="fleche" /></a>
           </div>
         )}
       </div>
@@ -331,37 +319,38 @@ const jsonld = await entreprise(Astro.site, lang);
   @media (max-width: 1000px) { .offres__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .offres__liste { grid-template-columns: minmax(0, 1fr); gap: 12px; } .offre { padding: 22px 18px 16px; } }
 
-  /* Deux métiers : vente et location, au même niveau */
-  .poles__tete { margin-bottom: 32px; }
-  .poles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .pole { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--bord); box-shadow: var(--ombre); transition: transform .3s ease, box-shadow .3s ease; }
-  .pole:hover { transform: translateY(-4px); box-shadow: var(--ombre-forte); }
-  .pole__photo { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--marine-900); }
-  .pole__photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-  .pole:hover .pole__photo :global(img) { transform: scale(1.04); }
-  .pole__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 27 64 / .55), transparent 45%); }
-  .pole__tag { position: absolute; z-index: 1; left: 16px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--orange); color: #fff; font-family: var(--titre); font-weight: 700; font-size: .85rem; letter-spacing: .03em; text-transform: uppercase; }
-  .pole__tag :global(svg) { width: 18px; height: 18px; }
-  .pole__corps { display: flex; flex-direction: column; flex: 1; padding: clamp(20px, 3vw, 30px); }
-  .pole h3 { font-size: clamp(1.53rem, 2.4vw, 1.89rem); }
-  .pole p { color: var(--texte-doux); }
-  .pole ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
-  .pole li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; color: var(--marine-900); }
-  .pole li :global(svg) { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--orange-50); color: var(--orange-600); flex: none; }
-  .pole__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-  .pole__wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--wa-fonce); font-weight: 600; text-decoration: none; }
-  .pole__wa:hover { text-decoration: underline; }
-  .pole__wa :global(svg) { width: 22px; height: 22px; color: var(--wa-600); }
-  @media (max-width: 900px) { .poles { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
-  @media (max-width: 560px) { .pole__actions :global(.btn) { width: 100%; } }
+  /* Deux portes d'entrée sous le héros : Louer / Acheter, toute la tuile est cliquable */
+  .portes-zone { padding-block: clamp(24px, 4vw, 40px); background: var(--fond-doux); }
+  .portes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .porte { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 300px; border-radius: 24px; overflow: hidden; background: var(--marine-900); color: #fff; text-decoration: none; box-shadow: var(--ombre-forte); transition: transform .3s ease, box-shadow .3s ease; }
+  .porte > :global(img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .porte::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(0 27 64 / .95) 0%, rgb(0 27 64 / .7) 45%, rgb(0 27 64 / .15) 100%); }
+  .porte:hover, .porte:focus-visible { transform: translateY(-4px); }
+  .porte:hover > :global(img) { transform: scale(1.05); }
+  .porte__corps { display: grid; justify-items: start; gap: 6px; width: 100%; padding: clamp(20px, 3vw, 30px); }
+  .porte__ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--orange); color: #fff; margin-bottom: 4px; }
+  .porte__ico :global(svg) { width: 26px; height: 26px; }
+  .porte__titre { font-family: var(--titre); font-weight: 800; font-size: clamp(2.4rem, 4.5vw, 3.4rem); line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+  .porte__texte { color: #d5e1f2; font-size: 1rem; }
+  .porte__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 10px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--marine-900); font-family: var(--titre); font-weight: 700; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .02em; transition: background .2s, color .2s; }
+  .porte__btn :global(svg) { width: 20px; height: 20px; transition: transform .2s; }
+  .porte:hover .porte__btn { background: var(--orange); color: #fff; }
+  .porte:hover .porte__btn :global(svg) { transform: translateX(4px); }
+  @media (max-width: 760px) {
+    .portes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .porte { min-height: 220px; }
+    .porte__btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .porte, .porte > :global(img) { transition: none; } .porte:hover, .porte:hover > :global(img) { transform: none; } }
 
   /* Sélection : 2 véhicules en vente + 2 en location */
   .selection { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .selection__tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--bord); }
   .selection__tete h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 1.3rem; }
   .selection__tete h3 :global(svg) { width: 22px; height: 22px; color: var(--orange-600); }
-  .selection__tete a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: .9rem; color: var(--marine); text-decoration: none; }
-  .selection__tete a :global(svg) { width: 18px; height: 18px; }
+  .selection__groupe { display: flex; flex-direction: column; }
+  .selection__btn { align-self: stretch; justify-content: center; margin-top: 16px; min-height: 52px; }
+  .selection__btn :global(svg:last-child) { width: 20px; height: 20px; }
   @media (min-width: 601px) { .selection .grille--vehicules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
   @media (max-width: 1000px) { .selection { grid-template-columns: minmax(0, 1fr); } }
 
