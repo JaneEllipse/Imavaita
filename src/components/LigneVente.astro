@@ -5,6 +5,7 @@ import { waLink, messages, nomVente } from '../lib/site';
 import { type Lang, t, lien } from '../i18n';
 import Icone from './Icone.astro';
 import IconeWhatsApp from './IconeWhatsApp.astro';
+import PastillesGamme from './PastillesGamme.astro';
 
 /**
  * Ligne compacte d'un modèle du catalogue de vente : petite vignette (chargée au défilement), nom et caractéristiques,
@@ -26,6 +27,7 @@ const caracs = [v.annee, v.energie && d.carac.energie[v.energie], v.puissance &&
     <span class="lv__texte">
       <strong>{v.nom}{v.statut === 'brouillon' && <span class="badge badge--brouillon">{d.location.brouillon}</span>}</strong>
       {caracs.length > 0 && <small>{caracs.join(' · ')}</small>}
+      <PastillesGamme lang={lang} gammes={v.gammes} />
     </span>
     <span class="lv__voir">{d.bouton.voirVehicule}<Icone nom="fleche" /></span>
   </a>

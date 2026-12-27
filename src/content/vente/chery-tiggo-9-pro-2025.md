@@ -1,7 +1,9 @@
 ---
 nom: "Chery Tiggo 9 Pro"
 marque: Chery
-annee: '2025-2027'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0T"

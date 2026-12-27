@@ -1,7 +1,9 @@
 ---
 nom: "Hyundai Elantra"
 marque: Hyundai
-annee: '2025-2027'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: Berline
 photo: ../../assets/vente/hyundai-elantra-2025.jpg
 statut: publie

@@ -1,7 +1,9 @@
 ---
 nom: "Changan CS35 PLUS"
 marque: Changan
-annee: '2025-2027'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "1.4L Turbo"

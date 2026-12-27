@@ -5,6 +5,7 @@ import { formatPrix, waLink, messages, nomVente } from '../lib/site';
 import { type Lang, t, trad, lien } from '../i18n';
 import Icone from './Icone.astro';
 import IconeWhatsApp from './IconeWhatsApp.astro';
+import PastillesGamme from './PastillesGamme.astro';
 
 /** Carte d'un véhicule du catalogue de vente : photo, caractéristiques, lien vers la page du modèle et raccourci WhatsApp. */
 interface Props { lang?: Lang; vehicule: VehiculeVente; prioritaire?: boolean; sizes?: string }
@@ -15,10 +16,11 @@ const nom = nomVente(vehicule);
 const href = lien(lang, 'vente', vehicule.id);
 const note = v.note ? trad(lang, v.note, v.note_en) : '';
 const caracs = [
+  v.annee && { icone: 'calendrier', val: v.annee },
   v.energie && { icone: 'carburant', val: d.carac.energie[v.energie] },
   v.puissance && { icone: 'jauge', val: d.carac.ch(v.puissance) },
   v.boite && { icone: 'boite', val: d.carac.boite[v.boite] },
-].filter(Boolean) as { icone: 'carburant' | 'jauge' | 'boite'; val: string }[];
+].filter(Boolean) as { icone: 'calendrier' | 'carburant' | 'jauge' | 'boite'; val: string }[];
 const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
 ---
 <article class="cvv">
@@ -26,7 +28,7 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
     {v.photo
       ? <Image src={v.photo} alt="" widths={[320, 480, 640]} sizes={sizes} quality={68} loading={prioritaire ? 'eager' : 'lazy'} />
       : <div class="cvv__vide"><Icone nom="voiture" /><span>{t(lang).ficheVente.sansPhoto}</span></div>}
-    {v.annee && <span class="cvv__annee">{v.annee}</span>}
+    {v.gammes.length > 0 && <div class="cvv__annee"><PastillesGamme lang={lang} gammes={v.gammes} variante="photo" /></div>}
     {v.statut === 'brouillon' && <span class="badge badge--brouillon cvv__brouillon">{d.location.brouillon}</span>}
   </a>
   <div class="cvv__corps">
@@ -53,7 +55,7 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
   .cvv__vide { display: grid; place-content: center; justify-items: center; gap: 6px; height: 100%; color: #b8c3d3; }
   .cvv__vide span { font-family: var(--titre); font-weight: 600; font-size: .85rem; color: var(--texte-doux); }
   .cvv__vide :global(svg) { width: 64px; height: 64px; }
-  .cvv__annee { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 8px; background: rgb(0 27 64 / .82); color: #fff; font-family: var(--titre); font-weight: 600; font-size: .78rem; letter-spacing: .04em; backdrop-filter: blur(4px); }
+  .cvv__annee { position: absolute; left: 12px; top: 12px; right: 12px; }
   .cvv__brouillon { position: absolute; right: 12px; top: 12px; }
   .cvv__corps { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
   .cvv__marque { margin: 0 0 2px; font-family: var(--titre); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-texte); }
@@ -74,7 +76,9 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
   /* Mobile : cartes compactes en deux colonnes pour parcourir tout le catalogue sans défilement interminable */
   @media (max-width: 560px) {
     .cvv { border-radius: 14px; }
-    .cvv__annee { left: 8px; top: 8px; padding: 2px 7px; font-size: .7rem; }
+    .cvv__annee { left: 8px; top: 8px; right: 8px; }
+    .cvv__annee :global(.pg) { gap: 4px; }
+    .cvv__annee :global(.pg li) { padding: 2px 6px; font-size: .68rem; }
     .cvv__corps { padding: 10px 10px 12px; }
     .cvv h3 { font-size: .95rem; margin-bottom: 6px; }
     .cvv__caracs { gap: 4px; margin-bottom: 6px; }

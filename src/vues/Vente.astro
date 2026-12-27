@@ -29,14 +29,15 @@ const autres = vehicules.filter((x) => !vitrine.includes(x));
 const groupes = marques.map((m) => ({ marque: m, liste: autres.filter((x) => x.data.marque === m) })).filter((g) => g.liste.length > 0);
 const ordreCat = ['SUV', 'Berline', 'Pick-up', 'Poids lourd', 'Autre'];
 const categories = ordreCat.filter((c) => vehicules.some((x) => x.data.categorie === c));
-// Années : « 2025 » ou une plage « 2017-2025 » ; un modèle correspond à toute année de sa plage.
+// Année précise du client (« 2022 », « 2017-2025 ») ; la gamme (catalogue 2024-2025 ou 2026-2027) se filtre à part.
 const plage = (a?: string): [number, number] | null => {
   const n = (a ?? '').match(/\d{4}/g)?.map(Number);
   return n?.length ? [Math.min(...n), Math.max(...n)] : null;
 };
 const icone = (c: string): NomIcone => ({ SUV: 'suv', Berline: 'berline', 'Pick-up': 'pickup', 'Poids lourd': 'camion' } as Record<string, NomIcone>)[c] ?? 'voiture';
 const compte = (c: string) => vehicules.filter((x) => x.data.categorie === c).length;
-const annees = [...new Set(vehicules.flatMap((x) => plage(x.data.annee) ?? []))].sort((a, b) => b - a);
+const gammes = [...new Set(vehicules.flatMap((x) => x.data.gammes))].sort();
+const fv = d.ficheVente;
 const chemin = lien(lang, 'vente');
 const jsonld = [
   filAriane(Astro.site, [{ nom: v.titre, chemin }], lang),
@@ -78,13 +79,13 @@ const jsonld = [
         )}
         <div class="filtres__ligne">
           <select name="marque" aria-label={v.marque}><option value="">{v.marque}</option>{marques.map((m) => <option value={m}>{m}</option>)}</select>
-          {annees.length > 1 && <select name="annee" aria-label={v.annee}><option value="">{v.annee}</option>{annees.map((a) => <option value={a}>{a}</option>)}</select>}
+          {gammes.length > 1 && <select name="gamme" aria-label={fv.gamme}><option value="">{fv.toutesGammes}</option>{gammes.map((g) => <option value={g}>{fv.gamme} {g}</option>)}</select>}
           <span class="filtres__bilan"><span class="type-offre type-offre--vente"><Icone nom="etiquette" />{d.typeOffre.vente}</span><output id="nb-vente" data-un={v.nbModeles(1)} data-plusieurs={v.nbModeles(2)} aria-live="polite">{v.nbModeles(vehicules.length)}</output></span>
           <button type="reset" class="filtres__effacer" hidden><Icone nom="croix" />{v.effacer}</button>
         </div>
       </form>
       <div class="liste" id="catalogue-vente">
-        {vitrine.map((x, i) => { const p = plage(x.data.annee); return <div id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-de={p?.[0]} data-a={p?.[1]} class="revele" style={`transition-delay:${(i % 3) * 70}ms`}><CarteVente lang={lang} vehicule={x} prioritaire={i < 3} /></div>; })}
+        {vitrine.map((x, i) => { return <div id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-gammes={x.data.gammes.join(' ')} class="revele" style={`transition-delay:${(i % 3) * 70}ms`}><CarteVente lang={lang} vehicule={x} prioritaire={i < 3} /></div>; })}
       </div>
       <p class="filtres__vide" id="vide-vente" hidden>{v.aucun}</p>
       <p class="mention"><Icone nom="badge" />{v.mentionPhotos}</p>
@@ -100,7 +101,7 @@ const jsonld = [
               <section class="groupe" data-groupe aria-label={g.marque}>
                 <h3 class="groupe__marque">{g.marque}</h3>
                 <ul>
-                  {g.liste.map((x) => { const p = plage(x.data.annee); return <li id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-de={p?.[0]} data-a={p?.[1]}><LigneVente lang={lang} vehicule={x} /></li>; })}
+                  {g.liste.map((x) => { return <li id={x.id} data-cat={x.data.categorie} data-marque={x.data.marque} data-gammes={x.data.gammes.join(' ')}><LigneVente lang={lang} vehicule={x} /></li>; })}
                 </ul>
               </section>
             ))}
@@ -122,7 +123,7 @@ const jsonld = [
 </Base>
 
 <script>
-  // Filtres catégorie (onglets, un second clic désactive), marque et année. Sans JavaScript, tout le catalogue reste affiché.
+  // Filtres catégorie (onglets, un second clic désactive), marque et gamme. Sans JavaScript, tout le catalogue reste affiché.
   const f = document.getElementById('filtres-vente') as HTMLFormElement | null;
   if (f) {
     const cartes = document.querySelectorAll<HTMLElement>('#catalogue-vente > [data-cat], #autres-vente [data-cat]');
@@ -135,19 +136,19 @@ const jsonld = [
     const val = (n: string) => (f.elements.namedItem(n) as HTMLSelectElement | null)?.value ?? '';
     let cat = '';
     const maj = () => {
-      const marque = val('marque'), an = Number(val('annee'));
+      const marque = val('marque'), gamme = val('gamme');
       let n = 0;
       onglets.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.cat === cat)));
       cartes.forEach((c) => {
         const d = c.dataset;
-        const ok = (!cat || d.cat === cat) && (!marque || d.marque === marque) && (!an || (Number(d.de) <= an && an <= Number(d.a)));
+        const ok = (!cat || d.cat === cat) && (!marque || d.marque === marque) && (!gamme || (d.gammes ?? '').split(' ').includes(gamme));
         c.hidden = !ok; c.classList.add('vu'); if (ok) n++;
       });
       groupes.forEach((g) => { g.hidden = !g.querySelector('[data-cat]:not([hidden])'); });
       if (blocAutres) blocAutres.hidden = groupes.length > 0 && [...groupes].every((g) => g.hidden);
       nb.textContent = (n > 1 ? nb.dataset.plusieurs! : nb.dataset.un!).replace(/\d+/, String(n));
       vide.hidden = n > 0;
-      effacer.hidden = !(cat || marque || an);
+      effacer.hidden = !(cat || marque || gamme);
     };
     onglets.forEach((o) => o.addEventListener('click', () => { cat = cat === o.dataset.cat ? '' : o.dataset.cat!; maj(); }));
     f.hidden = false;

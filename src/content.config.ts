@@ -35,7 +35,7 @@ const vehicules = defineCollection({
 });
 
 /**
- * Véhicule du catalogue de vente (catalogue client 2026-2027). Chaque modèle a sa page
+ * Véhicule du catalogue de vente (catalogues client 2024-2025 et 2026-2027). Chaque modèle a sa page
  * (/vente/<id>/) avec la demande de prix sur WhatsApp. Formulaire « Véhicules en vente »
  * de l'admin (public/admin/config.yml) : garder les deux alignés.
  */
@@ -45,7 +45,10 @@ const vente = defineCollection({
     z.object({
       nom: z.string(),
       marque: z.string(),
+      // Année donnée par le client quand elle est précise (ex. 2022, 2017-2025). Ne jamais fusionner les deux gammes ici.
       annee: z.string().optional(),
+      // Catalogues client où figure le modèle : chaque gamme est affichée séparément.
+      gammes: z.array(z.enum(['2024-2025', '2026-2027'])).default([]),
       categorie: z.enum(['SUV', 'Berline', 'Pick-up', 'Poids lourd', 'Autre']),
       energie: z.enum(['Essence', 'Diesel', 'Hybride', 'Hybride rechargeable', 'Électrique']).optional(),
       moteur: z.string().optional(),

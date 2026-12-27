@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Icone from '../components/Icone.astro';
+import PastillesGamme from '../components/PastillesGamme.astro';
 import LigneVente from '../components/LigneVente.astro';
 import { site, formatPrix, waLink, messages, nomVente, filAriane, type VehiculeVente } from '../lib/site';
 import { type Lang, t, lien, trad } from '../i18n';
@@ -60,7 +61,7 @@ const jsonld = [
             {images.length > 0
               ? <Image src={images[0]} alt={f.alt(nom)} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 620px" quality={72} loading="eager" fetchpriority="high" />
               : <div class="fv__vide"><Icone nom="voiture" /><span>{f.sansPhoto}</span></div>}
-            {v.annee && <span class="fv__annee">{v.annee}</span>}
+            {v.gammes.length > 0 && <div class="fv__annee"><PastillesGamme lang={lang} gammes={v.gammes} variante="photo" /></div>}
           </div>
           {images.length > 1 && (
             <div class="fv__galerie">
@@ -74,8 +75,9 @@ const jsonld = [
           <span class="fv__cat"><span class="type-offre type-offre--vente"><Icone nom="etiquette" />{d.typeOffre.vente}</span>{categorie}</span>
           <p class="fv__marque">{v.marque}</p>
           <h1>{v.nom}</h1>
-          {lignes.length > 0 && (
+          {(lignes.length > 0 || v.gammes.length > 0) && (
             <dl class="fv__caracs" aria-label={f.caracs}>
+              {v.gammes.length > 0 && <div class="fv__gammes"><dt>{v.gammes.length > 1 ? f.gammes : f.gamme}</dt><dd>{v.gammes.join(' · ')}</dd></div>}
               {lignes.map(([cle, val]) => <div><dt>{f.libelles[cle]}</dt><dd>{val}</dd></div>)}
             </dl>
           )}
@@ -117,7 +119,7 @@ const jsonld = [
   .fv__vide { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; color: #b8c3d3; }
   .fv__vide span { font-family: var(--titre); font-weight: 600; font-size: 1rem; color: var(--texte-doux); }
   .fv__vide :global(svg) { width: 96px; height: 96px; }
-  .fv__annee { position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 8px; background: rgb(0 27 64 / .82); color: #fff; font-family: var(--titre); font-weight: 600; font-size: .85rem; }
+  .fv__annee { position: absolute; left: 14px; top: 14px; right: 14px; }
   .fv__galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; margin-top: 10px; }
   .fv__galerie :global(img) { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 12px; }
   .fv__mention { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: .8rem; color: var(--texte-doux); }
@@ -129,6 +131,8 @@ const jsonld = [
   .fv__caracs div { padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--bord); }
   .fv__caracs dt { font-size: .74rem; color: var(--texte-doux); }
   .fv__caracs dd { margin: 2px 0 0; font-weight: 700; color: var(--marine-900); }
+  .fv__caracs .fv__gammes { grid-column: span 2; }
+  @media (max-width: 360px) { .fv__caracs .fv__gammes { grid-column: auto; } }
   .fv__note { color: var(--texte-doux); font-size: .92rem; }
   .fv__offre { display: grid; gap: 12px; margin-top: 18px; padding: 20px; border-radius: 18px; background: #fff; border: 1px solid var(--bord); box-shadow: var(--ombre); }
   .fv__prix { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--orange-50); }

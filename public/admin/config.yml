@@ -41,7 +41,8 @@ collections:
     fields:
       - { name: nom, label: Modèle (ex. Toyota RAV4), widget: string }
       - { name: marque, label: Marque, widget: string }
-      - { name: annee, label: Année, widget: string, required: false, hint: 'Ex. 2025 ou 2017-2025' }
+      - { name: annee, label: Année, widget: string, required: false, hint: 'Seulement une année précise donnée par le client (ex. 2022 ou 2017-2025). Ne pas écrire 2025-2027 : utiliser « Gammes ».' }
+      - { name: gammes, label: Gammes (catalogues), widget: select, multiple: true, required: false, default: [], options: ['2024-2025', '2026-2027'], hint: 'Catalogues où figure le modèle. Chaque gamme s’affiche séparément sur le site.' }
       - { name: statut, label: Statut, widget: select, default: brouillon, hint: '« Publié » = visible sur le site. « Masqué » = gardé mais invisible (vendu ou indisponible).', options: [{ label: Brouillon, value: brouillon }, { label: Publié, value: publie }, { label: Masqué, value: masque }] }
       - { name: categorie, label: Catégorie, widget: select, options: ['SUV', 'Berline', 'Pick-up', 'Poids lourd', 'Autre'] }
       - { name: energie, label: Énergie, widget: select, required: false, options: [Essence, Diesel, Hybride, Hybride rechargeable, Électrique] }

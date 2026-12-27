@@ -1,7 +1,9 @@
 ---
 nom: "Toyota Corolla"
 marque: Toyota
-annee: '2025-2027'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: Berline
 photo: ../../assets/vente/toyota-corolla-2025.jpg
 statut: publie
