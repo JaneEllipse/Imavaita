@@ -76,7 +76,7 @@ const fr = {
     ouvrir: 'Discuter avec nous sur WhatsApp',
   },
   catalogue: {
-    surtitre: 'Catalogue de ventes 2026-2027',
+    surtitre: 'Catalogues de vente 2024-2025 et 2026-2027',
     titre: 'Tout notre catalogue, en un seul document',
     texte: (n: number, m: number) => `${n} modèles, ${m} marques, du SUV familial au poids lourd. Feuilletez-le en ligne ou gardez-le dans votre téléphone pour le partager.`,
     poids: 'PDF · 2,3 Mo',
@@ -88,7 +88,7 @@ const fr = {
     h1: 'Achetez ou louez votre voiture à Lomé',
     actions: { vente: 'Véhicules en vente', location: 'Véhicules en location' },
     atouts: [
-      ['Vente', 'catalogue 2026-2027'],
+      ['Vente', 'modèles 2024 à 2026'],
       ['Location', 'avec ou sans chauffeur'],
       ['Réponse rapide', 'sur WhatsApp'],
     ],
@@ -97,7 +97,7 @@ const fr = {
     vente: { surtitre: 'Catalogue de ventes', titre: 'Véhicules en vente', tous: (n: number) => `Voir les ${n} modèles` },
     poles: {
       surtitre: 'Nos deux métiers', titre: 'Acheter ou louer : à vous de choisir',
-      vente: { titre: 'Acheter un véhicule', texte: (n: number, m: number) => `${n} modèles, ${m} marques : SUV, berlines, pick-up et poids lourds. Un message suffit pour avoir le prix.`, points: ['Catalogue 2026-2027 en ligne et en PDF', 'Changan, Chery, Jetour, Toyota, Kia, Hyundai…', 'Prix et disponibilité sur WhatsApp'] },
+      vente: { titre: 'Acheter un véhicule', texte: (n: number, m: number) => `${n} modèles, ${m} marques : SUV, berlines, pick-up et poids lourds. Un message suffit pour avoir le prix.`, points: ['Modèles 2024, 2025 et 2026, en ligne et en PDF', 'Changan, Chery, Jetour, Toyota, Kia, Hyundai…', 'Prix et disponibilité sur WhatsApp'] },
       location: { titre: 'Louer un véhicule', texte: 'Un SUV pour le week-end, un 4x4 pour la mission, un minibus pour le groupe : pour quelques jours ou plusieurs mois, avec ou sans chauffeur.', points: ['Livraison gratuite dans le Grand Lomé', 'Kilométrage illimité au Togo', 'Courte et longue durée'] },
     },
     une: { surtitre: 'À la une', titre: 'Nos véhicules du moment', vente: 'En vente', location: 'En location', tousVente: 'Tout le catalogue de vente', tousLocation: 'Toute la flotte de location' },
@@ -129,7 +129,7 @@ const fr = {
   vente: {
     titre: 'Véhicules en vente',
     titreSeo: 'Voitures à vendre à Lomé : SUV, berlines, pick-up',
-    description: (n: number, marques: string) => `${n} modèles à vendre à Lomé : ${marques}. Catalogue 2026-2027 en ligne et en PDF, prix sur WhatsApp.`,
+    description: (n: number, marques: string) => `${n} modèles à vendre à Lomé : ${marques}. Modèles 2024, 2025 et 2026, prix sur WhatsApp.`,
     intro: 'Repérez le modèle qui vous plaît, demandez son prix sur WhatsApp.',
     filtres: 'Filtrer le catalogue',
     categorie: 'Catégorie',
