@@ -142,7 +142,6 @@ const fr = {
     titre: 'Location de véhicules',
     titreSeo: 'Location de voiture à Lomé, avec ou sans chauffeur',
     description: (cats: string) => `Voiture à louer à Lomé et dans tout le Togo : ${cats}. Avec ou sans chauffeur, livraison gratuite dans le Grand Lomé, kilométrage illimité.`,
-    intro: 'Livraison gratuite dans le Grand Lomé.',
     filtres: 'Filtrer par catégorie',
     marque: 'Marque',
     effacer: 'Effacer les filtres',

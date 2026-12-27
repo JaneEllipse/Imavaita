@@ -216,6 +216,18 @@ const horaires = infos(lang).horaires;
       .pied__maps { color: var(--orange) !important; font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; }
       .pied__contact :global(svg) { width: 20px; height: 20px; color: var(--orange); flex: none; }
       .pied__legal { display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid rgb(255 255 255 / .12); margin-top: 40px; padding-top: 20px; font-size: .9rem; }
+      /* Mobile : liens du pied à 44 px de haut (doigt), navigation sur deux colonnes, texte de marque masqué */
+      @media (max-width: 800px) {
+        .pied { padding-top: 44px; }
+        .pied__grille { gap: 28px; }
+        .pied__marque p { display: none; }
+        .pied__liens { gap: 0; }
+        .pied__liens a, .pied__legal a { min-height: 44px; }
+        .pied__liens:not(.pied__contact) { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+        .pied__horaires { padding-block: 8px; }
+        .pied__legal { margin-top: 24px; gap: 0 22px; align-items: center; }
+        .pied__legal a { display: inline-flex; align-items: center; }
+      }
     </style>
   </body>
 </html>

@@ -50,6 +50,7 @@ const d = t(lang);
     .ep--vedette .ep__photo::after { background: linear-gradient(0deg, var(--marine-900) 0%, transparent 35%); }
     .ep--vedette .ep__fil { display: none; }
   }
+  @media (max-width: 600px) { .ep__fil { display: none; } .ep { padding-top: 28px; } .ep p { font-size: 1rem; } }
   @media (max-width: 800px) {
     .ep__photo { width: 100%; opacity: .45; -webkit-mask-image: none; mask-image: none; }
     .ep__photo::after { background: linear-gradient(90deg, var(--marine-900) 10%, rgb(0 27 64 / .5)); }

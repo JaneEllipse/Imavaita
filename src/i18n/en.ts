@@ -147,7 +147,6 @@ const en: Dico = {
     titre: 'Car rental',
     titreSeo: 'Car rental in Lomé, with or without a driver',
     description: (cats: string) => `Car hire in Lomé and across Togo: ${cats}. With or without a driver, free delivery in Greater Lomé, unlimited mileage.`,
-    intro: 'Free delivery in Greater Lomé.',
     filtres: 'Filter by category',
     marque: 'Make',
     effacer: 'Clear filters',
