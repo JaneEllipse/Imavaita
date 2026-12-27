@@ -82,6 +82,7 @@ async function toutesLesMarques() {
   .liste--location { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
   @media (max-width: 699px) { .liste--location { grid-template-columns: 1fr; } }
   .liste--vente { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  @media (max-width: 560px) { .liste--vente { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .liste--location { gap: 12px; } }
   .voir-tout { margin: 18px 0 0; }
   .voir-tout a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--marine); }
   .voir-tout :global(svg) { width: 18px; height: 18px; }

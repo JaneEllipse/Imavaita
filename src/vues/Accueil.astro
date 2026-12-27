@@ -21,6 +21,8 @@ const { lang } = Astro.props;
 const d = t(lang);
 const a = d.accueil_;
 const info = infos(lang);
+// Accroche : la dernière phrase passe à la ligne.
+const accroche = (() => { const i = info.accroche.lastIndexOf('. '); return i > 0 ? [info.accroche.slice(0, i + 1), info.accroche.slice(i + 2)] : [info.accroche]; })();
 
 const vente = await getVente();
 const marques = marquesVente(vente);
@@ -69,7 +71,7 @@ const jsonld = await entreprise(Astro.site, lang);
     <div class="conteneur hero__contenu">
       <span class="surtitre hero__surtitre">{a.surtitre}</span>
       <h1>{a.h1}</h1>
-      <p class="hero__accroche">{info.accroche}</p>
+      <p class="hero__accroche">{accroche.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       <div class="hero__actions">
         <a href={lien(lang, 'location')} class="btn btn--orange"><Icone nom="cle" />{a.actions.location}</a>
         <a href={lien(lang, 'vente')} class="btn btn--clair"><Icone nom="etiquette" />{a.actions.vente}</a>
@@ -98,7 +100,7 @@ const jsonld = await entreprise(Astro.site, lang);
         <span class="porte__corps">
           <span class="porte__ico"><Icone nom="etiquette" /></span>
           <strong class="porte__titre">{p.vente.titre}</strong>
-          <span class="porte__texte">{p.vente.texte(vente.length, marques.length)}</span>
+          <span class="porte__texte">{p.vente.texte}</span>
           <span class="porte__btn">{p.vente.bouton}<Icone nom="fleche" /></span>
         </span>
       </a>
@@ -123,14 +125,14 @@ const jsonld = await entreprise(Astro.site, lang);
           <div class="selection__groupe">
             <div class="selection__tete"><h3><Icone nom="cle" />{a.une.location}</h3></div>
             <div class="grille--vehicules">{uneLocation.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVehicule lang={lang} vehicule={v} /></div>)}</div>
-            <a href={lien(lang, 'location')} class="btn btn--marine selection__btn"><Icone nom="cle" />{a.une.boutonLocation(location.length)}<Icone nom="fleche" /></a>
+            <a href={lien(lang, 'location')} class="btn btn--marine selection__btn"><Icone nom="cle" />{a.une.boutonLocation}<Icone nom="fleche" /></a>
           </div>
         )}
         {uneVente.length > 0 && (
           <div class="selection__groupe">
             <div class="selection__tete"><h3><Icone nom="etiquette" />{a.une.vente}</h3></div>
             <div class="grille--vehicules">{uneVente.map((v, i) => <div class="revele" style={`transition-delay:${i * 80}ms`}><CarteVente lang={lang} vehicule={v} sizes="(max-width: 900px) 72vw, 280px" /></div>)}</div>
-            <a href={lien(lang, 'vente')} class="btn btn--marine selection__btn"><Icone nom="etiquette" />{a.une.boutonVente(vente.length)}<Icone nom="fleche" /></a>
+            <a href={lien(lang, 'vente')} class="btn btn--marine selection__btn"><Icone nom="etiquette" />{a.une.boutonVente}<Icone nom="fleche" /></a>
           </div>
         )}
       </div>
@@ -265,10 +267,10 @@ const jsonld = await entreprise(Astro.site, lang);
     .hero__legendes span:first-child { opacity: 1; }
   }
   @media (max-width: 900px) {
-    .hero { min-height: 0; align-items: flex-end; padding: 210px 0 64px; }
+    .hero { min-height: 0; align-items: flex-end; padding: 200px 0 56px; }
     .hero__diapo::after { background: linear-gradient(180deg, rgb(0 27 64 / .1) 0%, rgb(0 27 64 / .6) 36%, rgb(0 27 64 / .95) 70%); }
-    .hero__actions { flex-direction: column; }
-    .hero__actions :global(.btn) { width: 100%; }
+    /* Mobile : les tuiles Louer / Acheter suivent juste en dessous, le héros garde le titre seul */
+    .hero__accroche, .hero__actions { display: none; }
     .hero__atouts { display: none; }
     .hero__legendes { top: 16px; bottom: auto; right: 16px; }
     .hero__legendes span { top: 0; bottom: auto; }
@@ -318,7 +320,19 @@ const jsonld = await entreprise(Astro.site, lang);
   .offre__lien:hover :global(svg) { transform: translateX(4px); }
   .offre__lien::after { content: ''; position: absolute; inset: 0; }
   @media (max-width: 1000px) { .offres__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .offres__liste { grid-template-columns: minmax(0, 1fr); gap: 12px; } .offre { padding: 22px 18px 16px; } }
+  @media (max-width: 560px) {
+    /* Offres en lignes compactes : icône, titre, flèche ; toute la ligne est cliquable */
+    .offres__tete { margin-bottom: 20px; }
+    .offres__tete .intro { display: none; }
+    .offres__liste { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .offre { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 12px 14px; }
+    .offre::before, .offre__num, .offre p { display: none; }
+    .offre__ico { width: 44px; height: 44px; margin: 0; border-radius: 12px; box-shadow: none; }
+    .offre__ico :global(svg) { width: 22px; height: 22px; }
+    .offre h3 { margin: 0; font-size: 1.15rem; }
+    .offre__lien { margin: 0; font-size: 0; gap: 0; }
+    .offre__lien :global(svg) { width: 22px; height: 22px; }
+  }
 
   /* Deux portes d'entrée sous le héros : Louer / Acheter, toute la tuile est cliquable */
   .portes-zone { padding-block: clamp(24px, 4vw, 40px); background: var(--fond-doux); }
@@ -350,7 +364,8 @@ const jsonld = await entreprise(Astro.site, lang);
   .selection__tete h3 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 1.3rem; }
   .selection__tete h3 :global(svg) { width: 22px; height: 22px; color: var(--orange-600); }
   .selection__groupe { display: flex; flex-direction: column; }
-  .selection__btn { align-self: stretch; justify-content: center; margin-top: 16px; min-height: 52px; }
+  .selection__btn { align-self: stretch; justify-content: center; margin-top: auto; min-height: 52px; }
+  .selection .grille--vehicules { margin-bottom: 16px; }
   .selection__btn :global(svg:last-child) { width: 20px; height: 20px; }
   @media (min-width: 601px) { .selection .grille--vehicules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
   @media (max-width: 1000px) { .selection { grid-template-columns: minmax(0, 1fr); } }
@@ -362,7 +377,16 @@ const jsonld = await entreprise(Astro.site, lang);
   .etapes__num { position: absolute; top: -6px; left: calc(50% + 14px); z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #fff; font-family: var(--titre); font-weight: 700; font-size: .8rem; }
   .etapes strong { display: block; font-family: var(--titre); color: var(--marine-900); font-size: 1.05rem; margin-bottom: 4px; }
   .etapes p { color: var(--texte-doux); font-size: .95rem; margin: 0 auto; max-width: 30ch; }
-  @media (max-width: 760px) { .etapes { grid-template-columns: 1fr; } .etapes::before { display: none; } }
+  @media (max-width: 760px) {
+    /* Étapes en liste compacte : pastille à gauche, texte à droite */
+    .etapes { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+    .etapes::before { display: none; }
+    .etapes li { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; text-align: left; padding: 0; }
+    .etapes li > :global(svg) { grid-row: span 2; margin: 0; width: 52px; height: 52px; padding: 14px; }
+    .etapes__num { top: -4px; left: 34px; width: 22px; height: 22px; font-size: .72rem; }
+    .etapes strong { margin: 0; align-self: end; }
+    .etapes p { margin: 0; max-width: none; font-size: .9rem; }
+  }
   .avantages-tete { margin-top: clamp(48px, 7vw, 80px); }
   .grille--atouts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; margin-top: 8px; }
   .atout { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 22px; box-shadow: 0 1px 2px rgb(0 27 64 / .05); transition: border-color .25s, box-shadow .25s; }
@@ -374,6 +398,8 @@ const jsonld = await entreprise(Astro.site, lang);
   @media (max-width: 900px) {
     .grille--atouts { grid-template-columns: 1fr 1fr; gap: 10px; }
     .atout { flex-direction: column; gap: 10px; padding: 16px; }
+    .atout p { display: none; }
+    .atout h3 { margin: 0; font-size: 1.1rem; }
   }
 
   /* Appel final : marine à gauche, photo de la flotte à droite, séparés par un biais orange */

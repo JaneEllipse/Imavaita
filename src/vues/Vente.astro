@@ -198,6 +198,7 @@ const jsonld = [
   .autres[hidden], .groupe[hidden] { display: none; }
   .autres__tete h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin-bottom: .25em; }
   .autres__tete p { margin: 0 0 18px; color: var(--texte-doux); font-size: .93rem; max-width: 62ch; }
+  @media (max-width: 600px) { .autres__tete p { display: none; } .autres__tete h2 { margin-bottom: 12px; } }
   .autres__groupes { columns: 2 420px; column-gap: 16px; }
   .groupe { break-inside: avoid; margin: 0 0 16px; background: #fff; border: 1px solid var(--bord); border-radius: 18px; overflow: hidden; }
   .groupe__marque { margin: 0; padding: 12px 18px; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-texte); background: var(--fond-doux); }
