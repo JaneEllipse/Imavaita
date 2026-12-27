@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import site from '../data/site.json';
 import logo from '../assets/logo-imavaita.png';
-import photoAgence from '../assets/accueil/tiggo-8-pro.jpg';
+import photoAgence from '../assets/accueil/banniere-vente.jpg';
 import { type Lang, t, lien, trad } from '../i18n';
 
 export { site };

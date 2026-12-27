@@ -7,7 +7,7 @@ import BlocCatalogue from '../components/BlocCatalogue.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import Icone from '../components/Icone.astro';
 import Horaires from '../components/Horaires.astro';
-import slideVente from '../assets/accueil/tiggo-8-pro.jpg';
+import slideVente from '../assets/accueil/banniere-vente.jpg';
 import slideInterieur from '../assets/accueil/interieur-uni-k.jpg';
 import slideFlotte from '../assets/accueil/flotte-alignee.jpg';
 import photoLocation from '../assets/accueil/flotte-imavaita.jpg';
@@ -39,7 +39,7 @@ const p = a.portes;
 
 // Diaporama du héros (3 photos maximum) : la première s'affiche tout de suite, les suivantes après le chargement.
 const diapos = [
-  { src: slideVente, alt: a.legendes[0], pos: '66% 62%' },
+  { src: slideVente, alt: a.legendes[0], pos: '64% 60%' },
   { src: slideInterieur, alt: a.legendes[1], pos: '60% 45%' },
   { src: slideFlotte, alt: a.legendes[2], pos: '62% 62%' },
 ];
@@ -354,8 +354,7 @@ const jsonld = await entreprise(Astro.site, lang);
   .selection { display: grid; gap: 24px; }
   .vitrine { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); grid-template-areas: 'tete cartes' 'btn cartes'; grid-template-rows: 1fr auto; gap: 18px 32px; padding: clamp(20px, 3vw, 32px); border-radius: 24px; }
   .vitrine--location { background: var(--lignes), linear-gradient(135deg, var(--marine-900), var(--marine)); color: #fff; }
-  .vitrine--vente { background: var(--grain), linear-gradient(135deg, #ff9d1f, #ffb347); }
-  .vitrine--vente .vitrine__ico { background: var(--marine-900); }
+  .vitrine--vente { background: var(--orange-50); border: 2px solid #ffd29c; }
   .vitrine__tete { grid-area: tete; align-self: start; display: grid; justify-items: start; gap: 12px; }
   .vitrine__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--orange); color: #fff; }
   .vitrine__ico :global(svg) { width: 28px; height: 28px; }
