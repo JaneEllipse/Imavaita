@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Icone from '../components/Icone.astro';
+import BadgeCaution from '../components/BadgeCaution.astro';
 import { site, formatPrix, waLink, numeroWa, filAriane, type Vehicule } from '../lib/site';
 import { type Lang, t, lien, trad } from '../i18n';
 
@@ -111,6 +112,7 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
             {tarifs.length > 0
               ? <ul class="tarifs">{tarifs.map(([l, p]) => <li><small>{l}</small><strong>{formatPrix(p, lang)}</strong></li>)}</ul>
               : <p class="tarif-devis">{`${d.location.tarif} `}<strong>{d.tarifSurDemande}</strong></p>}
+            <div class="resa__caution"><BadgeCaution lang={lang} /></div>
             <form class="resa__form" data-numero={numeroWa} data-gabarit={gabarit} data-locale={d.locale} data-vide={d.wa.dateVide} data-preciser={d.wa.aPreciser}>
               <div class="resa__dates">
                 <label>{f.debut}<input type="date" name="debut" /></label>
@@ -245,6 +247,7 @@ const description = f.description(v.nom, resume, v.prix_jour ? d.location.tarifJ
   .resa__tete :global(svg) { width: 30px; height: 30px; color: var(--marine); }
   .resa__tete h2 { margin: 0; font-size: 1.3rem; }
   .resa__corps { padding: 20px 24px 24px; }
+  .resa__caution { margin: 0 0 18px; }
   .tarif-devis { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--orange-50); color: var(--texte-doux); }
   .tarif-devis strong { font-family: var(--titre); color: var(--orange-texte); font-size: 1.2rem; }
   .tarifs { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }

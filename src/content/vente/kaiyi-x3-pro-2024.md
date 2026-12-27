@@ -1,7 +1,9 @@
 ---
 nom: "Kaiyi X3 Pro"
 marque: Kaiyi
-annee: '2024'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "1.5L"

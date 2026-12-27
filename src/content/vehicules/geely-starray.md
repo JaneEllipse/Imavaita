@@ -5,9 +5,10 @@ modele: Starray
 categorie: SUV / 4x4
 couverture: ../../assets/location/geely-starray.jpg
 galerie:
-  - ../../assets/location/geely-starray-2.jpg
   - ../../assets/location/geely-starray-3.jpg
-  - ../../assets/location/geely-starray-4.jpg
+  - ../../assets/location/geely-starray-int-1.jpg
+  - ../../assets/location/geely-starray-int-2.jpg
+  - ../../assets/location/geely-starray-int-3.jpg
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: false

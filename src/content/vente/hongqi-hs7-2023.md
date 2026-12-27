@@ -2,6 +2,9 @@
 nom: "Hongqi HS7"
 marque: Hongqi
 annee: '2023'
+gammes:
+  - '2024-2025'
+  - '2026-2027'
 categorie: SUV
 energie: Essence
 moteur: "2.0T"

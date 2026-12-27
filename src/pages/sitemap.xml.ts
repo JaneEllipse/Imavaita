@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...Object.entries(ROUTES).filter(([r]) => r !== 'marque').map(([, r]) => ({ fr: r.fr, en: r.en })),
     ...marques.map((m) => ({ fr: lien('fr', 'marque', slugMarque(m)), en: lien('en', 'marque', slugMarque(m)) })),
     ...vehicules.map((v) => ({ fr: lien('fr', 'location', v.id), en: lien('en', 'location', v.id) })),
+    ...(await getVente()).filter((v) => v.data.statut === 'publie').map((v) => ({ fr: lien('fr', 'vente', v.id), en: lien('en', 'vente', v.id) })),
   ];
   const abs = (p: string) => new URL(p, site).href;
   const urls = paires.flatMap((p) => langues.map((l) => `  <url><loc>${abs(p[l])}</loc>${langues.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${abs(p[x])}"/>`).join('')}</url>`));

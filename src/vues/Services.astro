@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import BoutonWhatsApp from '../components/BoutonWhatsApp.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Icone from '../components/Icone.astro';
+import BadgeCaution from '../components/BadgeCaution.astro';
 import photoVente from '../assets/pages/services-vente.jpg';
 import photoLocation from '../assets/pages/services-location.jpg';
 import banniere from '../assets/pages/services-banniere.jpg';
@@ -112,6 +113,7 @@ const jsonld = [
       <div class="revele">
         <span class="surtitre">{s.conditions.surtitre}</span>
         <h2 class="titre-section">{s.conditions.titre}</h2>
+        <div class="conditions__caution"><BadgeCaution lang={lang} /></div>
       </div>
       <div class="conditions">
         {s.conditions.blocs.map((b, i) => (
@@ -193,6 +195,7 @@ const jsonld = [
   .pastille--retour :global(svg) { transform: scaleX(-1); }
   .transferts__cta { margin: 28px 0 0; }
 
+  .conditions__caution { margin: 4px 0 22px; }
   .conditions { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
   @media (max-width: 1000px) { .conditions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .conditions { grid-template-columns: minmax(0, 1fr); } }

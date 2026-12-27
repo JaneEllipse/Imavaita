@@ -5,9 +5,10 @@ modele: Sorento
 categorie: SUV / 4x4
 couverture: ../../assets/location/kia-sorento.jpg
 galerie:
-  - ../../assets/location/kia-sorento-2.jpg
   - ../../assets/location/kia-sorento-3.jpg
-  - ../../assets/location/kia-sorento-4.jpg
+  - ../../assets/location/kia-sorento-int-1.jpg
+  - ../../assets/location/kia-sorento-int-2.jpg
+  - ../../assets/location/kia-sorento-int-3.jpg
 options: [Avec ou sans chauffeur, Kilométrage illimité au Togo, Livraison gratuite dans le Grand Lomé]
 statut: publie
 a_la_une: true

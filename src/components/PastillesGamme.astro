@@ -1,0 +1,23 @@
+---
+import { type Lang, t } from '../i18n';
+
+/**
+ * Gammes du catalogue client dans lesquelles figure un modèle (« 2024-2025 », « 2026-2027 »).
+ * Chaque gamme a sa propre pastille : les deux catalogues ne sont jamais fusionnés en une seule plage d'années.
+ */
+interface Props { lang?: Lang; gammes: readonly string[]; variante?: 'photo' | 'clair' }
+const { lang = 'fr', gammes, variante = 'clair' } = Astro.props;
+const f = t(lang).ficheVente;
+---
+{gammes.length > 0 && (
+  <ul class:list={['pg', `pg--${variante}`]} aria-label={gammes.length > 1 ? f.gammes : f.gamme}>
+    {gammes.map((g) => <li>{g}</li>)}
+  </ul>
+)}
+
+<style>
+  .pg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .pg li { padding: 3px 10px; border-radius: 8px; font-family: var(--titre); font-weight: 600; font-size: .78rem; letter-spacing: .03em; line-height: 1.4; white-space: nowrap; }
+  .pg--photo li { background: rgb(0 27 64 / .82); color: #fff; backdrop-filter: blur(4px); }
+  .pg--clair li { background: var(--fond-doux); color: var(--marine); border: 1px solid rgb(0 48 110 / .14); }
+</style>
