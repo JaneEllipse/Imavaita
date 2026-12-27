@@ -59,7 +59,7 @@ const jsonld = [
           <div class="fv__principale">
             {images.length > 0
               ? <Image src={images[0]} alt={f.alt(nom)} widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 620px" quality={72} loading="eager" fetchpriority="high" />
-              : <div class="fv__vide"><Icone nom="voiture" /></div>}
+              : <div class="fv__vide"><Icone nom="voiture" /><span>{f.sansPhoto}</span></div>}
             {v.annee && <span class="fv__annee">{v.annee}</span>}
           </div>
           {images.length > 1 && (
@@ -67,7 +67,7 @@ const jsonld = [
               {images.slice(1).map((img, i) => <Image src={img} alt={f.photo(nom, i + 2)} widths={[320, 480]} sizes="(max-width: 900px) 48vw, 300px" quality={68} loading="lazy" />)}
             </div>
           )}
-          <p class="fv__mention"><Icone nom="badge" />{d.vente.mentionPhotos}</p>
+          {images.length > 0 && <p class="fv__mention"><Icone nom="badge" />{d.vente.mentionPhotos}</p>}
         </div>
 
         <div class="fv__infos">
@@ -114,7 +114,8 @@ const jsonld = [
   @media (max-width: 900px) { .fv { grid-template-columns: minmax(0, 1fr); } }
   .fv__principale { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #f6f8fb, #e9eef5); box-shadow: var(--ombre); }
   .fv__principale :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .fv__vide { display: grid; place-items: center; height: 100%; color: #b8c3d3; }
+  .fv__vide { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; color: #b8c3d3; }
+  .fv__vide span { font-family: var(--titre); font-weight: 600; font-size: 1rem; color: var(--texte-doux); }
   .fv__vide :global(svg) { width: 96px; height: 96px; }
   .fv__annee { position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 8px; background: rgb(0 27 64 / .82); color: #fff; font-family: var(--titre); font-weight: 600; font-size: .85rem; }
   .fv__galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; margin-top: 10px; }

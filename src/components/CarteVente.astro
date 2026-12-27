@@ -25,7 +25,7 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
   <a href={href} class="cvv__media" tabindex="-1" aria-hidden="true">
     {v.photo
       ? <Image src={v.photo} alt="" widths={[320, 480, 640]} sizes={sizes} quality={68} loading={prioritaire ? 'eager' : 'lazy'} />
-      : <div class="cvv__vide"><Icone nom="voiture" /></div>}
+      : <div class="cvv__vide"><Icone nom="voiture" /><span>{t(lang).ficheVente.sansPhoto}</span></div>}
     {v.annee && <span class="cvv__annee">{v.annee}</span>}
     {v.statut === 'brouillon' && <span class="badge badge--brouillon cvv__brouillon">{d.location.brouillon}</span>}
   </a>
@@ -50,7 +50,8 @@ const details = [v.moteur, v.consommation, note].filter(Boolean) as string[];
   .cvv__media { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(180deg, #f6f8fb, #e9eef5); }
   .cvv__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .cvv:hover .cvv__media :global(img) { transform: scale(1.05); }
-  .cvv__vide { display: grid; place-items: center; height: 100%; color: #b8c3d3; }
+  .cvv__vide { display: grid; place-content: center; justify-items: center; gap: 6px; height: 100%; color: #b8c3d3; }
+  .cvv__vide span { font-family: var(--titre); font-weight: 600; font-size: .85rem; color: var(--texte-doux); }
   .cvv__vide :global(svg) { width: 64px; height: 64px; }
   .cvv__annee { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 8px; background: rgb(0 27 64 / .82); color: #fff; font-family: var(--titre); font-weight: 600; font-size: .78rem; letter-spacing: .04em; backdrop-filter: blur(4px); }
   .cvv__brouillon { position: absolute; right: 12px; top: 12px; }

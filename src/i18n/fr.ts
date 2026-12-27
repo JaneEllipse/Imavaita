@@ -285,6 +285,7 @@ const fr = {
     titreSeo: (v: string, ville: string) => `${v} à vendre à ${ville}`,
     description: (v: string, ville: string) => `${v} à vendre à ${ville}. Caractéristiques du modèle, prix et disponibilité sur WhatsApp.`,
     alt: (v: string) => `${v} à vendre chez IMAVAITA`,
+    sansPhoto: 'Photo sur demande',
     photo: (v: string, i: number) => `${v}, photo ${i}`,
     caracs: 'Caractéristiques',
     libelles: { annee: 'Année', energie: 'Énergie', moteur: 'Moteur', puissance: 'Puissance', boite: 'Boîte', consommation: 'Consommation' },

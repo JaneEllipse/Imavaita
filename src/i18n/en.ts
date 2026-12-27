@@ -289,6 +289,7 @@ const en: Dico = {
     titreSeo: (v: string, ville: string) => `${v} for sale in ${ville}`,
     description: (v: string, ville: string) => `${v} for sale in ${ville}. Model specifications, price and availability on WhatsApp.`,
     alt: (v: string) => `${v} for sale at IMAVAITA`,
+    sansPhoto: 'Photo on request',
     photo: (v: string, i: number) => `${v}, photo ${i}`,
     caracs: 'Specifications',
     libelles: { annee: 'Year', energie: 'Fuel', moteur: 'Engine', puissance: 'Power', boite: 'Gearbox', consommation: 'Consumption' },
