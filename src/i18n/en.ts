@@ -169,6 +169,8 @@ const en: Dico = {
     suiv: 'Next photo',
     voirPhoto: (i: number) => `View photo ${i}`,
     apropos: 'About this vehicle',
+    kmIllimite: 'Unlimited km',
+    caracs: 'Specifications',
     jour: 'Day', semaine: 'Week', mois: 'Month',
     autre: { titre: 'Need another vehicle?', texte: 'Discover our whole rental fleet.', bouton: 'See all our vehicles' },
     filAriane: 'Breadcrumb',

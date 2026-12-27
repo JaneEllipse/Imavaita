@@ -164,6 +164,8 @@ const fr = {
     suiv: 'Photo suivante',
     voirPhoto: (i: number) => `Voir la photo ${i}`,
     apropos: 'À propos de ce véhicule',
+    kmIllimite: 'Km illimité',
+    caracs: 'Caractéristiques',
     jour: 'Jour', semaine: 'Semaine', mois: 'Mois',
     autre: { titre: "Besoin d'un autre véhicule ?", texte: 'Découvrez toute notre flotte de location.', bouton: 'Voir tous nos véhicules' },
     filAriane: 'Fil d’Ariane',
