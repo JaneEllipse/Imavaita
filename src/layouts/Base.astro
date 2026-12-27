@@ -108,11 +108,14 @@ const horaires = infos(lang).horaires;
         </div>
         <div>
           <p class="pied__titre">{d.pied.contact}</p>
+          <div class="pied__coord">
           <ul class="pied__liens pied__contact">
             <li><a href={waLink(msg.general)} target="_blank" rel="noopener" data-wa="pied"><IconeWhatsApp />{site.whatsapp ? `+${site.whatsapp.replace(/^228(\d{2})(\d{2})(\d{2})(\d{2})$/, '228 $1 $2 $3 $4')}` : d.pied.ecrire}</a></li>
             {site.telephone && <li><a href={`tel:${site.telephone.replace(/\s/g, '')}`}><Icone nom="telephone" />{site.telephone}</a></li>}
             {site.telephone_2 && <li><a href={`tel:${site.telephone_2.replace(/\s/g, '')}`}><Icone nom="telephone" />{site.telephone_2}</a></li>}
             {site.email && <li><a href={`mailto:${site.email}`}><Icone nom="mail" />{site.email}</a></li>}
+          </ul>
+          <ul class="pied__liens pied__contact pied__infos">
             {site.facebook && <li><a href={site.facebook} target="_blank" rel="noopener"><Icone nom="facebook" />Facebook</a></li>}
             {horaires && <li class="pied__horaires"><Horaires lang={lang} /></li>}
             <li class="pied__adresse">
@@ -120,6 +123,7 @@ const horaires = infos(lang).horaires;
               <span>{adresseComplete}{carte.lien && <a href={carte.lien} target="_blank" rel="noopener" class="pied__maps">{d.pied.maps}</a>}</span>
             </li>
           </ul>
+          </div>
         </div>
       </div>
       <div class="conteneur pied__legal">
@@ -208,6 +212,7 @@ const horaires = infos(lang).horaires;
       .pied__marque p { margin-top: 16px; max-width: 34ch; }
       .pied__titre { font-family: var(--titre); font-weight: 600; color: #fff; margin-bottom: 12px; }
       .pied__liens { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .pied__coord { display: grid; gap: 10px; }
       .pied__contact > li > a, .pied__contact > li > span { display: inline-flex; align-items: center; gap: 10px; }
       .pied__adresse { display: flex; gap: 10px; align-items: flex-start; }
       .pied__adresse > span { display: grid !important; gap: 2px; }
@@ -226,6 +231,16 @@ const horaires = infos(lang).horaires;
         .pied__liens:not(.pied__contact) { grid-template-columns: 1fr 1fr; column-gap: 16px; }
         .pied__horaires { padding-block: 8px; }
         .pied__legal { margin-top: 24px; gap: 0 22px; align-items: center; }
+        /* Coordonnées sur deux colonnes : téléphones et e-mail à gauche, Facebook, horaires et adresse à droite */
+        .pied__titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .pied__grille { gap: 20px; }
+        .pied__coord { grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-items: start; border-top: 1px solid rgb(255 255 255 / .12); padding-top: 12px; }
+        .pied__coord .pied__liens { font-size: .9rem; }
+        .pied__contact :global(svg) { width: 18px; height: 18px; }
+        .pied__contact > li > a { gap: 8px; }
+        .pied__infos .pied__adresse { gap: 8px; padding-top: 6px; line-height: 1.4; }
+        .pied__infos .pied__adresse > :global(svg) { display: none; }
+        .pied__infos .pied__maps { min-height: 44px; display: inline-flex !important; align-items: center; }
         .pied__legal a { display: inline-flex; align-items: center; }
       }
     </style>
