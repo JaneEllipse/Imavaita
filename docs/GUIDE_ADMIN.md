@@ -1,6 +1,10 @@
 # Guide d'administration IMAVAITA
 
 ## Se connecter
+**Avec l'e-mail et le mot de passe de l'agence** (si la connexion par mot de passe est en place, voir `docs/CONNEXION_ADMIN.md`) : ouvrir `https://<votre-site>/admin/`, cliquer sur **Sign In with GitHub**, puis saisir l'e-mail et le mot de passe. Aucun compte GitHub n'est nécessaire.
+
+**Sinon, avec un jeton GitHub :**
+
 **La première fois : créer votre jeton d'accès (5 minutes)**
 1. Connecté à GitHub, ouvrir *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → **Generate new token**.
 2. Nom : « Admin site IMAVAITA ». Expiration : 1 an. *Repository access* : **Only select repositories** → `Imavaita`.
