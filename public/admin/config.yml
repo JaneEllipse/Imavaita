@@ -1,11 +1,15 @@
 # Interface d'administration IMAVAITA (Sveltia CMS, compatible Decap CMS).
 # Chaque enregistrement crée un commit sur GitHub ; l'action « Build et déploiement » republie le site sur Infomaniak (~2 min).
-# Connexion : bouton « Sign In Using Access Token » (jeton GitHub personnel, voir docs/GUIDE_ADMIN.md).
+# Connexion : bouton « Sign In with GitHub » → page e-mail + mot de passe (admin/connexion.php, voir docs/CONNEXION_ADMIN.md),
+# ou « Sign In Using Access Token » avec un jeton GitHub personnel (docs/GUIDE_ADMIN.md).
 # Garder ces champs alignés avec src/content.config.ts.
 backend:
   name: github
   repo: JaneEllipse/Imavaita
   branch: main
+  # Page de connexion par e-mail et mot de passe hébergée sur le site (aucun secret dans le dépôt).
+  base_url: https://imavaita.com
+  auth_endpoint: admin/connexion.php
   commit_messages:
     create: 'Ajout du véhicule « {{slug}} »'
     update: 'Mise à jour du véhicule « {{slug}} »'
