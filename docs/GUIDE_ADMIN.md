@@ -1,7 +1,7 @@
 # Guide d'administration IMAVAITA
 
 ## Se connecter
-**Avec l'e-mail et le mot de passe de l'agence** (si la connexion par mot de passe est en place, voir `docs/CONNEXION_ADMIN.md`) : ouvrir `https://<votre-site>/admin/`, cliquer sur **Sign In with GitHub**, puis saisir l'e-mail et le mot de passe. Aucun compte GitHub n'est nécessaire.
+**Avec l'e-mail et le mot de passe de l'agence** : ouvrir `https://<votre-site>/admin/`, saisir l'e-mail et le mot de passe. L'accueil propose ensuite de gros boutons (ajouter ou modifier une voiture, coordonnées, questions fréquentes). Pour revenir à l'accueil depuis l'éditeur : rouvrir `/admin/`.
 
 **Sinon, avec un jeton GitHub :**
 
@@ -10,7 +10,7 @@
 2. Nom : « Admin site IMAVAITA ». Expiration : 1 an. *Repository access* : **Only select repositories** → `Imavaita`.
 3. *Permissions* → *Repository permissions* → **Contents : Read and write**. Générer, puis copier le jeton (il ne s'affiche qu'une fois).
 
-**Ensuite** : ouvrir `https://<votre-site>/admin/`, cliquer sur **Sign In Using Access Token** et coller le jeton. Le navigateur s'en souvient.
+**Ensuite** : ouvrir `https://<votre-site>/admin/editer/`, cliquer sur **Sign In Using Access Token** et coller le jeton. Le navigateur s'en souvient.
 Ne jamais partager ce jeton. En cas de perte ou de départ d'une personne, le supprimer dans GitHub et en créer un nouveau.
 
 > Les menus de l'outil suivent la langue du navigateur (en français : *Enregistrer*, *Nouveau*…).

@@ -2,9 +2,12 @@
 /**
  * Connexion à l'admin IMAVAITA par e-mail et mot de passe.
  *
- * Sveltia CMS ouvre cette page dans une fenêtre (backend.base_url + auth_endpoint dans config.yml).
- * Après vérification de l'e-mail et du mot de passe, la page transmet à l'admin un jeton GitHub
- * limité au dépôt Imavaita, uniquement vers l'origine autorisée (https://imavaita.com).
+ * Deux usages :
+ * - accueil de l'admin (/admin/) : envoi du formulaire en arrière-plan (en-tête X-Requested-With: imavaita-admin),
+ *   réponse JSON { token } ou { erreur }, acceptée seulement depuis l'origine autorisée ;
+ * - Sveltia CMS (bouton de connexion de l'éditeur, backend.base_url + auth_endpoint dans config.yml) : cette page
+ *   s'ouvre dans une fenêtre et transmet le jeton à l'éditeur par postMessage, vers l'origine autorisée uniquement.
+ * Le jeton est un jeton GitHub limité au dépôt Imavaita (https://imavaita.com).
  *
  * Ce fichier ne contient AUCUN secret. Les secrets sont dans un fichier hors du dossier du site,
  * que le déploiement (rsync --delete du seul dossier du site) ne touche pas :
@@ -38,8 +41,25 @@ function dossierSecrets(): string
     return '';
 }
 
+/** Mode « accueil de l'admin » : réponses JSON au lieu de pages. */
+function enJson(): bool
+{
+    return ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'imavaita-admin';
+}
+
+function json(array $donnees, int $code = 200): never
+{
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($donnees);
+    exit;
+}
+
 function page(string $titre, string $corps, int $code = 200): never
 {
+    if (enJson()) {
+        json(['erreur' => trim(html_entity_decode(strip_tags(str_replace('</p>', ' ', $corps)), ENT_QUOTES))], $code);
+    }
     http_response_code($code);
     header('Content-Type: text/html; charset=utf-8');
     echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -55,6 +75,9 @@ function page(string $titre, string $corps, int $code = 200): never
 
 function formulaire(string $jeton, string $erreur = '', string $email = ''): never
 {
+    if (enJson()) {
+        json(['erreur' => $erreur !== '' ? $erreur : 'Requête invalide.'], $erreur !== '' ? 401 : 400);
+    }
     $e = $erreur !== '' ? '<p class="erreur" role="alert">' . htmlspecialchars($erreur) . '</p>' : '';
     page('Connexion à l\'admin', $e . '<form method="post" autocomplete="on">'
         . '<input type="hidden" name="csrf" value="' . htmlspecialchars($jeton) . '">'
@@ -130,7 +153,11 @@ if ($etat['ip'] >= ESSAIS_MAX || $etat['total'] >= ESSAIS_MAX_GLOBAL) {
 
 $email = trim((string) ($_POST['email'] ?? ''));
 $mdp = (string) ($_POST['mdp'] ?? '');
-$csrfOk = hash_equals($_SESSION['csrf'], (string) ($_POST['csrf'] ?? ''));
+// Accueil de l'admin : l'en-tête personnalisé et l'origine vérifiée remplacent le jeton CSRF
+// (un autre site ne peut ni envoyer cet en-tête sans autorisation, ni lire la réponse).
+$csrfOk = enJson()
+    ? ($_SERVER['HTTP_ORIGIN'] ?? '') === $origine
+    : hash_equals($_SESSION['csrf'], (string) ($_POST['csrf'] ?? ''));
 $emailOk = hash_equals(strtolower(trim($secrets['email'])), strtolower($email));
 $mdpOk = password_verify($mdp, $secrets['mot_de_passe_hash'] ?? '');
 
@@ -142,6 +169,10 @@ if (!$csrfOk || !$emailOk || !$mdpOk) {
 
 session_regenerate_id(true);
 unset($_SESSION['csrf']);
+
+if (enJson()) {
+    json(['token' => $secrets['jeton_github']]);
+}
 
 // Protocole de Sveltia CMS (compatible Decap) : poignée de main « authorizing:github », puis envoi du jeton,
 // uniquement vers l'origine autorisée et uniquement à la fenêtre de l'admin qui a ouvert cette page.

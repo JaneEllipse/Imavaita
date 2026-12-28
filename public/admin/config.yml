@@ -1,7 +1,7 @@
 # Interface d'administration IMAVAITA (Sveltia CMS, compatible Decap CMS).
 # Chaque enregistrement crée un commit sur GitHub ; l'action « Build et déploiement » republie le site sur Infomaniak (~2 min).
-# Connexion : bouton « Sign In with GitHub » → page e-mail + mot de passe (admin/connexion.php, voir docs/CONNEXION_ADMIN.md),
-# ou « Sign In Using Access Token » avec un jeton GitHub personnel (docs/GUIDE_ADMIN.md).
+# Connexion : /admin/ (accueil IMAVAITA, e-mail + mot de passe via admin/connexion.php, voir docs/CONNEXION_ADMIN.md),
+# puis l'éditeur Sveltia sur /admin/editer/ (cette configuration y est chargée par <link rel="cms-config-url">).
 # Garder ces champs alignés avec src/content.config.ts.
 backend:
   name: github
@@ -28,6 +28,8 @@ app_title: Admin IMAVAITA
 logo:
   src: /apple-touch-icon.png
   show_in_header: true
+# L'éditeur est servi sur /admin/editer/ ; /admin/ est l'accueil IMAVAITA (connexion + gros boutons).
+logout_redirect_url: /admin/
 
 site_url: https://imavaita.com # À remplacer par le domaine définitif
 display_url: https://imavaita.com
@@ -48,7 +50,7 @@ collections:
   - name: vente
     label: Véhicules en vente
     label_singular: Véhicule en vente
-    description: Catalogue de vente. « Masqué » retire un modèle du site sans le supprimer.
+    description: « Masqué » retire un modèle du site sans le supprimer. Après Enregistrer, le site se met à jour en 2 à 3 minutes.
     icon: sell
     folder: src/content/vente
     media_folder: ../../assets/vente
@@ -98,7 +100,7 @@ collections:
   - name: vehicules
     label: Véhicules de location
     label_singular: Véhicule de location
-    description: Flotte de location. « Masqué » retire un véhicule du site sans le supprimer.
+    description: « Masqué » retire un véhicule du site sans le supprimer. Après Enregistrer, le site se met à jour en 2 à 3 minutes.
     icon: car_rental
     folder: src/content/vehicules
     media_folder: ../../assets/location
