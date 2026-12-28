@@ -11,6 +11,14 @@ backend:
     update: 'Mise à jour du véhicule « {{slug}} »'
     delete: 'Suppression du véhicule « {{slug}} »'
 
+# Ne pas écrire les champs facultatifs laissés vides (sinon « prix: null » ou « energie: '' » casse la construction du site).
+output:
+  omit_empty_optional_fields: true
+# Adresses de pages propres : sans accents ni caractères spéciaux (ex. « Modèle » → modele).
+slug:
+  encoding: ascii
+  clean_accents: true
+
 site_url: https://imavaita.com # À remplacer par le domaine définitif
 display_url: https://imavaita.com
 # Dossier global (bibliothèque de médias) : le chemin public doit commencer par « / ».
@@ -32,7 +40,7 @@ collections:
     media_folder: ../../assets/vente
     public_folder: ../../assets/vente
     create: true
-    slug: '{{nom}}-{{annee}}'
+    slug: '{{nom}}'
     summary: '{{nom}} {{annee}} — {{statut}}'
     sortable_fields: [ordre, nom, marque, statut]
     view_groups:
@@ -80,7 +88,7 @@ collections:
       - { name: transmission, label: Boîte de vitesses, widget: select, required: false, options: [Manuelle, Automatique] }
       - { name: carburant, label: Carburant, widget: select, required: false, options: [Essence, Diesel, Hybride, Électrique] }
       - { name: couverture, label: Photo principale, widget: image, required: false, hint: 'Photo réelle, au format paysage.' }
-      - { name: galerie, label: Photos secondaires (4 max : extérieur et intérieur), widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image } }
+      - { name: galerie, label: 'Photos secondaires (4 max : extérieur et intérieur)', widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image } }
       - { name: prix_jour, label: Prix par jour (FCFA), widget: number, value_type: int, required: false, hint: 'Laisser vide pour afficher « Tarif sur demande ».' }
       - { name: prix_semaine, label: Prix par semaine (FCFA), widget: number, value_type: int, required: false }
       - { name: prix_mois, label: Prix par mois (FCFA), widget: number, value_type: int, required: false }

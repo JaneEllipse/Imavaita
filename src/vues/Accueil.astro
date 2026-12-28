@@ -192,7 +192,7 @@ const jsonld = await entreprise(Astro.site, lang);
     <section class="section section--doux">
       <div class="conteneur">
         <div class="grille">
-          {site.temoignages.map((tm: { auteur: string; texte: string }) => <blockquote class="carte"><p>« {tm.texte} »</p><footer>— {tm.auteur}</footer></blockquote>)}
+          {site.temoignages.map((tm) => <blockquote class="carte"><p>« {tm.texte} »</p><footer>— {tm.auteur}</footer></blockquote>)}
         </div>
       </div>
     </section>

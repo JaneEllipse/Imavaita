@@ -1,11 +1,35 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
-import site from '../data/site.json';
+import siteBrut from '../data/site.json';
+import faqBrut from '../data/faq.json';
 import logo from '../assets/logo-imavaita.png';
 import photoAgence from '../assets/accueil/banniere-vente.jpg';
 import { type Lang, t, lien, trad } from '../i18n';
 
-export { site };
+/**
+ * Données éditées dans l'admin. L'admin n'écrit pas les champs facultatifs laissés vides :
+ * ils reçoivent ici une valeur vide, pour que le site se construise quoi qu'il arrive (règle 10 : vide = masqué).
+ */
+type Bloc = { titre: string; texte: string; titre_en?: string; texte_en?: string };
+type Site = {
+  nom: string; raison_sociale: string; slogan: string; slogan_en: string; accroche: string; accroche_en: string;
+  whatsapp: string; telephone: string; telephone_2: string; email: string; facebook: string;
+  adresse: string; ville: string; zones: string; zones_en: string; horaires: string; horaires_en: string;
+  catalogue_pdf: string; catalogue_pdf_2026: string; google_maps_url: string; google_verification: string;
+  google_place_id: string; gps: string;
+  avantages: Bloc[]; services: Bloc[]; temoignages: { auteur: string; texte: string }[];
+};
+const champsVides: Site = {
+  nom: '', raison_sociale: '', slogan: '', slogan_en: '', accroche: '', accroche_en: '',
+  whatsapp: '', telephone: '', telephone_2: '', email: '', facebook: '',
+  adresse: '', ville: '', zones: '', zones_en: '', horaires: '', horaires_en: '',
+  catalogue_pdf: '', catalogue_pdf_2026: '', google_maps_url: '', google_verification: '',
+  google_place_id: '', gps: '', avantages: [], services: [], temoignages: [],
+};
+export const site: Site = { ...champsVides, ...(siteBrut as Partial<Site>) };
+
+export type QuestionFaq = { question: string; reponse: string; question_en?: string; reponse_en?: string };
+export const faq: { questions: QuestionFaq[] } = { questions: [], ...(faqBrut as { questions?: QuestionFaq[] }) };
 
 /** Catalogues PDF : celui du moment (2026-2027, sinon le seul renseigné) en téléchargement direct, l'ancien en petit lien. */
 export const catalogueActuel: string = site.catalogue_pdf_2026 || site.catalogue_pdf || '';
