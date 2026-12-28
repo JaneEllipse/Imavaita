@@ -23,6 +23,12 @@ slug:
   encoding: ascii
   clean_accents: true
 
+# Apparence : nom et logo IMAVAITA sur la page de connexion, dans l'onglet et en haut de l'admin.
+app_title: Admin IMAVAITA
+logo:
+  src: /apple-touch-icon.png
+  show_in_header: true
+
 site_url: https://imavaita.com # À remplacer par le domaine définitif
 display_url: https://imavaita.com
 # Dossier global (bibliothèque de médias) : le chemin public doit commencer par « / ».
@@ -37,76 +43,111 @@ media_libraries:
         raster_image: { format: webp, quality: 80, width: 1600, height: 1600 }
 
 collections:
+  # Formulaires dans l'ordre d'usage : photo, nom, statut et prix d'abord ; champs rares et version anglaise à la fin.
+  # L'ordre des champs ici n'est que l'ordre d'affichage : aucun champ n'est ajouté ni retiré.
   - name: vente
     label: Véhicules en vente
     label_singular: Véhicule en vente
+    description: Catalogue de vente. « Masqué » retire un modèle du site sans le supprimer.
+    icon: sell
     folder: src/content/vente
     media_folder: ../../assets/vente
     public_folder: ../../assets/vente
     create: true
     slug: '{{nom}}'
-    summary: '{{nom}} {{annee}} — {{statut}}'
-    sortable_fields: [ordre, nom, marque, statut]
+    summary: '{{nom}} · {{statut}}'
+    thumbnail: photo
+    preview_path: 'vente/{{slug}}/'
+    editor: { preview: false }
+    sortable_fields:
+      fields: [ordre, nom, marque, statut]
+      default: { field: ordre, direction: ascending }
     view_groups:
-      - { label: Statut, field: statut }
-      - { label: Marque, field: marque }
+      default: marque
+      groups:
+        - { name: marque, label: Marque, field: marque }
+        - { name: statut, label: Statut, field: statut }
+        - { name: categorie, label: Catégorie, field: categorie }
+    view_filters:
+      filters:
+        - { name: publies, label: Publiés, field: statut, pattern: '^publie$' }
+        - { name: masques, label: Masqués, field: statut, pattern: '^masque$' }
+        - { name: brouillons, label: Brouillons, field: statut, pattern: '^brouillon$' }
+        - { name: gamme-2026, label: Gamme 2026-2027, field: gammes, pattern: '2026-2027' }
+        - { name: gamme-2024, label: Gamme 2024-2025, field: gammes, pattern: '2024-2025' }
     fields:
-      - { name: nom, label: Modèle (ex. Toyota RAV4), widget: string }
+      - { name: photo, label: Photo, widget: image, required: false, hint: 'En paysage, de préférence.' }
+      - { name: nom, label: Modèle, widget: string, hint: 'Ex. Toyota RAV4' }
       - { name: marque, label: Marque, widget: string }
-      - { name: annee, label: Année, widget: string, required: false, hint: 'Seulement une année précise donnée par le client (ex. 2022 ou 2017-2025). Ne pas écrire 2025-2027 : utiliser « Gammes ».' }
-      - { name: gammes, label: Gammes (catalogues), widget: select, multiple: true, required: false, default: [], options: ['2024-2025', '2026-2027'], hint: 'Catalogues où figure le modèle. Chaque gamme s’affiche séparément sur le site.' }
-      - { name: statut, label: Statut, widget: select, default: brouillon, hint: '« Publié » = visible sur le site. « Masqué » = gardé mais invisible (vendu ou indisponible).', options: [{ label: Brouillon, value: brouillon }, { label: Publié, value: publie }, { label: Masqué, value: masque }] }
+      - { name: statut, label: Statut, widget: select, default: brouillon, hint: 'Publié = visible sur le site. Masqué = invisible (vendu ou indisponible).', options: [{ label: Brouillon, value: brouillon }, { label: Publié, value: publie }, { label: Masqué, value: masque }] }
+      - { name: prix, label: Prix, widget: number, value_type: int, required: false, after_input: FCFA, hint: 'Vide = « Prix sur demande ».' }
+      - { name: gammes, label: Catalogues, widget: select, multiple: true, required: false, default: [], options: ['2024-2025', '2026-2027'], hint: 'Catalogues où figure le modèle.' }
       - { name: categorie, label: Catégorie, widget: select, options: ['SUV', 'Berline', 'Pick-up', 'Poids lourd', 'Autre'] }
       - { name: energie, label: Énergie, widget: select, required: false, options: [Essence, Diesel, Hybride, Hybride rechargeable, Électrique] }
       - { name: moteur, label: Moteur, widget: string, required: false, hint: 'Ex. 1.5L Turbo' }
-      - { name: puissance, label: Puissance (ch), widget: number, value_type: int, required: false }
+      - { name: puissance, label: Puissance, widget: number, value_type: int, required: false, after_input: ch }
       - { name: boite, label: Boîte de vitesses, widget: select, required: false, options: [Manuelle, Automatique] }
       - { name: consommation, label: Consommation, widget: string, required: false, hint: 'Ex. 6,8 L/100 km' }
-      - { name: note, label: Autre caractéristique, widget: string, required: false, hint: 'Ex. capacité de charge. Affichée après la consommation.' }
-      - { name: note_en, label: Autre caractéristique (anglais), widget: string, required: false }
-      - { name: photo, label: Photo, widget: image, required: false, hint: 'Format paysage, de préférence.' }
-      - { name: galerie, label: Photos supplémentaires (4 max), widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image }, hint: 'Affichées seulement sur la page du modèle (intérieur, arrière…).' }
-      - { name: prix, label: Prix (FCFA), widget: number, value_type: int, required: false, hint: 'Laisser vide pour afficher « Prix sur demande ».' }
-      - { name: a_la_une, label: À la une (accueil), widget: boolean, default: false, hint: "L'accueil affiche 4 véhicules maximum." }
-      - { name: ordre, label: Ordre d'affichage, widget: number, value_type: int, default: 100, hint: 'Plus petit = affiché en premier.' }
+      - { name: note, label: Autre caractéristique, widget: string, required: false, hint: 'Ex. capacité de charge.' }
+      - { name: galerie, label: Autres photos (4 max), widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image }, hint: 'Intérieur, arrière… Affichées sur la page du modèle.' }
+      - { name: a_la_une, label: À la une sur l'accueil, widget: boolean, default: false, hint: "2 véhicules en vente au maximum." }
+      - { name: ordre, label: Ordre d'affichage, widget: number, value_type: int, default: 100, hint: 'Plus petit = plus haut dans la liste.' }
+      - { name: annee, label: Année, widget: string, required: false, hint: 'Seulement une année confirmée (ex. 2022). Sinon vide : les catalogues suffisent.' }
+      - { name: note_en, label: Autre caractéristique (anglais), widget: string, required: false, hint: 'Vide = texte français.' }
 
   - name: vehicules
     label: Véhicules de location
     label_singular: Véhicule de location
+    description: Flotte de location. « Masqué » retire un véhicule du site sans le supprimer.
+    icon: car_rental
     folder: src/content/vehicules
     media_folder: ../../assets/location
     public_folder: ../../assets/location
     create: true
     slug: '{{nom}}'
-    summary: '{{nom}} — {{statut}}'
-    sortable_fields: [ordre, nom, statut]
+    summary: '{{nom}} · {{statut}}'
+    thumbnail: couverture
+    preview_path: 'vehicules/{{slug}}/'
+    editor: { preview: false }
+    sortable_fields:
+      fields: [ordre, nom, statut]
+      default: { field: ordre, direction: ascending }
     view_groups:
-      - { label: Statut, field: statut }
+      groups:
+        - { name: statut, label: Statut, field: statut }
+        - { name: categorie, label: Catégorie, field: categorie }
+    view_filters:
+      filters:
+        - { name: publies, label: Publiés, field: statut, pattern: '^publie$' }
+        - { name: masques, label: Masqués, field: statut, pattern: '^masque$' }
+        - { name: brouillons, label: Brouillons, field: statut, pattern: '^brouillon$' }
     fields:
-      - { name: nom, label: Nom commercial, widget: string }
-      - { name: statut, label: Statut, widget: select, default: brouillon, hint: '« Publié » = visible sur le site. « Masqué » = gardé mais invisible (véhicule indisponible).', options: [{ label: Brouillon, value: brouillon }, { label: Publié, value: publie }, { label: Masqué, value: masque }] }
+      - { name: couverture, label: Photo principale, widget: image, required: false, hint: 'Photo réelle, en paysage.' }
+      - { name: nom, label: Nom, widget: string, hint: 'Ex. Toyota Fortuner' }
+      - { name: statut, label: Statut, widget: select, default: brouillon, hint: 'Publié = visible sur le site. Masqué = invisible (indisponible).', options: [{ label: Brouillon, value: brouillon }, { label: Publié, value: publie }, { label: Masqué, value: masque }] }
+      - { name: prix_jour, label: Prix par jour, widget: number, value_type: int, required: false, after_input: FCFA, hint: 'Vide = « Tarif sur demande ».' }
+      - { name: prix_semaine, label: Prix par semaine, widget: number, value_type: int, required: false, after_input: FCFA }
+      - { name: prix_mois, label: Prix par mois, widget: number, value_type: int, required: false, after_input: FCFA }
       - { name: categorie, label: Catégorie, widget: select, options: ['SUV / 4x4', 'Berline', 'Citadine', 'Pick-up', 'Minibus', 'Utilitaire', 'Autre'] }
       - { name: marque, label: Marque, widget: string, required: false }
       - { name: modele, label: Modèle, widget: string, required: false }
-      - { name: places, label: Nombre de places, widget: number, value_type: int, required: false }
+      - { name: places, label: Places, widget: number, value_type: int, required: false }
       - { name: transmission, label: Boîte de vitesses, widget: select, required: false, options: [Manuelle, Automatique] }
       - { name: carburant, label: Carburant, widget: select, required: false, options: [Essence, Diesel, Hybride, Électrique] }
-      - { name: couverture, label: Photo principale, widget: image, required: false, hint: 'Photo réelle, au format paysage.' }
-      - { name: galerie, label: 'Photos secondaires (4 max : extérieur et intérieur)', widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image } }
-      - { name: prix_jour, label: Prix par jour (FCFA), widget: number, value_type: int, required: false, hint: 'Laisser vide pour afficher « Tarif sur demande ».' }
-      - { name: prix_semaine, label: Prix par semaine (FCFA), widget: number, value_type: int, required: false }
-      - { name: prix_mois, label: Prix par mois (FCFA), widget: number, value_type: int, required: false }
+      - { name: galerie, label: 'Autres photos (4 max)', widget: list, required: false, max: 4, field: { name: image, label: Photo, widget: image }, hint: 'Extérieur et intérieur.' }
       - { name: options, label: Options et équipements, widget: list, required: false, hint: 'Ex. Climatisation, Avec chauffeur, Livraison' }
-      - { name: nouveau, label: Badge « Nouveau », widget: boolean, default: false }
-      - { name: a_la_une, label: À la une (accueil), widget: boolean, default: false, hint: "L'accueil affiche 4 véhicules maximum." }
-      - { name: ordre, label: Ordre d'affichage, widget: number, value_type: int, default: 100, hint: 'Plus petit = affiché en premier.' }
       - { name: resume, label: Résumé (carte), widget: string, required: false, hint: '160 caractères maximum.', pattern: ['^.{0,160}$', '160 caractères maximum'] }
-      - { name: resume_en, label: Résumé en anglais, widget: string, required: false, hint: 'Version anglaise du site. Vide = résumé français.', pattern: ['^.{0,160}$', '160 caractères maximum'] }
       - { name: body, label: Description, widget: markdown, required: false, buttons: [bold, italic, bulleted-list], editor_components: [] }
-      - { name: description_en, label: Description en anglais, widget: text, required: false, hint: 'Version anglaise du site. Vide = description française.' }
+      - { name: nouveau, label: Badge « Nouveau », widget: boolean, default: false }
+      - { name: a_la_une, label: À la une sur l'accueil, widget: boolean, default: false, hint: "2 véhicules de location au maximum." }
+      - { name: ordre, label: Ordre d'affichage, widget: number, value_type: int, default: 100, hint: 'Plus petit = plus haut dans la liste.' }
+      - { name: resume_en, label: Résumé (anglais), widget: string, required: false, hint: 'Vide = résumé français.', pattern: ['^.{0,160}$', '160 caractères maximum'] }
+      - { name: description_en, label: Description (anglais), widget: text, required: false, hint: 'Vide = description française.' }
 
   - name: reglages
     label: Informations du site
+    icon: settings
+    editor: { preview: false }
     files:
       - name: site
         label: Coordonnées et textes

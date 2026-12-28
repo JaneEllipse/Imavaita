@@ -13,7 +13,9 @@
 **Ensuite** : ouvrir `https://<votre-site>/admin/`, cliquer sur **Sign In Using Access Token** et coller le jeton. Le navigateur s'en souvient.
 Ne jamais partager ce jeton. En cas de perte ou de départ d'une personne, le supprimer dans GitHub et en créer un nouveau.
 
-> Les menus de l'outil sont en anglais (*Save*, *New*…), mais tous les champs des fiches sont en français.
+> Les menus de l'outil suivent la langue du navigateur (en français : *Enregistrer*, *Nouveau*…).
+> **Thème clair ou sombre** : menu du compte (en haut à droite) → *Paramètres* → *Apparence*.
+> **Trouver un véhicule** : les listes sont groupées par marque (vente) ; *Filtrer* montre seulement les publiés, les masqués ou une gamme ; *Grouper* et *Trier* changent la présentation. Le bouton *Afficher sur le site en ligne* ouvre la page publique du véhicule.
 
 ## Ajouter un véhicule en vente
 1. Menu **Véhicules en vente** → **Nouveau**.

@@ -17,7 +17,7 @@ options:
   - Livraison gratuite dans le Grand Lomé
 nouveau: false
 a_la_une: true
-ordre: 21
+ordre: 20
 resume: Grand SUV spacieux, idéal pour les familles, les délégations et les longs trajets.
 resume_en: Large, spacious SUV, ideal for families, delegations and long journeys.
 description_en: 'A big SUV that keeps everyone comfortable: the Changan CS95 is made for families, delegations and long journeys. With or without a driver, delivered free in Greater Lomé.'
