@@ -14,7 +14,7 @@ Hors périmètre V1 : paiement en ligne, calendrier de disponibilités, espace c
 - Catalogue PDF de vente : `public/catalogue/` (chemin dans `site.json` → `catalogue_pdf`), version allégée du PDF client.
 - Visuels : `src/assets/vente/` (photos du catalogue constructeur), `src/assets/location/` (photos réelles de la flotte), `src/assets/accueil/` (diaporama, intérieurs Changan).
 - Coordonnées, avantages, services, avis : `src/data/site.json` ; FAQ : `src/data/faq.json`.
-- Admin client : Sveltia CMS sur `/admin/` (`public/admin/config.yml`). **Tout champ ajouté au schéma doit l'être aussi dans `config.yml`**, et inversement. `npm run build` le vérifie (`scripts/verifier-admin.mjs`, YAML valide + champs alignés). L'admin n'écrit pas les champs facultatifs vides : `site.json` et `faq.json` se lisent toujours via `src/lib/site.ts` (valeurs vides par défaut), jamais en import direct.
+- Admin client : accueil IMAVAITA sur `/admin/` (connexion e-mail + mot de passe via `connexion.php`, gros boutons), éditeur Sveltia CMS sur `/admin/editer/` (`public/admin/config.yml`). **Tout champ ajouté au schéma doit l'être aussi dans `config.yml`**, et inversement. `npm run build` le vérifie (`scripts/verifier-admin.mjs`, YAML valide + champs alignés). L'admin n'écrit pas les champs facultatifs vides : `site.json` et `faq.json` se lisent toujours via `src/lib/site.ts` (valeurs vides par défaut), jamais en import direct.
 - Hébergement : Infomaniak (Apache, `public/.htaccess`). L'action GitHub `build.yml` construit puis envoie `dist/` par rsync/SSH à chaque push sur `main`, y compris les enregistrements de l'admin.
 
 ## Règles impératives
